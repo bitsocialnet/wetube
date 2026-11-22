@@ -29,8 +29,8 @@
   "dependencies": {
     "@bitsocial/bitsocial-react-hooks": "0.5.0",
     "@pkcprotocol/pkc-js": "0.0.171",
-    "@ui-sdk/core": "0.1.0-beta.1",
-    "@ui-sdk/react": "0.1.0-beta.1",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/react": "0.1.0-beta.25",
     "assert": "2.1.0",
     "buffer": "6.0.3",
     "crypto-browserify": "3.12.1",

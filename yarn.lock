@@ -4077,25 +4077,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ui-sdk/core@npm:0.1.0-beta.1":
-  version: 0.1.0-beta.1
-  resolution: "@ui-sdk/core@npm:0.1.0-beta.1"
-  checksum: 10c0/b5d3cfa4d392734bd24d2740425385693ac0ccbceb68597dc152a76fd5142d55c2d900a3f5f0dd7a2a16342e1982188550e9cfa60696fc5f8cc5e49ebb293351
+"@ui-sdk/core@npm:0.1.0-beta.25":
+  version: 0.1.0-beta.25
+  resolution: "@ui-sdk/core@npm:0.1.0-beta.25"
+  checksum: 10c0/62bf9d6fb9fd71707395aec7f92cf0dd6ea72ad2bc2ad8e5b3753edb059e0f8ad8040787e7500a2f92745c55b316ddf029a5d28353c63f37ff98420b4db3cff9
   languageName: node
   linkType: hard
 
-"@ui-sdk/react@npm:0.1.0-beta.1":
-  version: 0.1.0-beta.1
-  resolution: "@ui-sdk/react@npm:0.1.0-beta.1"
+"@ui-sdk/react@npm:0.1.0-beta.25":
+  version: 0.1.0-beta.25
+  resolution: "@ui-sdk/react@npm:0.1.0-beta.25"
   peerDependencies:
     "@types/react": ">=19.2.10"
-    "@ui-sdk/core": ^0.1.0-beta.1
+    "@ui-sdk/core": ^0.1.0-beta.25
     react: ">=19"
     react-dom: ">=19"
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/755ca3fd108050dc2930f8421e9bc1ae63e9da9d83ce94ef1e2437a8151d217920ff3d37da3fe621a689f96997aabb149db71d522f8a74805be73d2aedb861f1
+  checksum: 10c0/ac3ba88071385454596c4e91fef0f4d2b2c0aaa9c464446190185c81c7b4629a831d34816b9d7cb5750b51c1eaff943bbf589f2d0c2ac17e388abeab8d54af3d
   languageName: node
   linkType: hard
 
@@ -10815,8 +10815,8 @@ __metadata:
     "@types/node": "npm:22.20.5"
     "@types/react": "npm:19.3.0"
     "@types/react-dom": "npm:19.3.0"
-    "@ui-sdk/core": "npm:0.1.0-beta.1"
-    "@ui-sdk/react": "npm:0.1.0-beta.1"
+    "@ui-sdk/core": "npm:0.1.0-beta.25"
+    "@ui-sdk/react": "npm:0.1.0-beta.25"
     "@vitejs/plugin-react": "npm:6.1.2"
     agentation: "npm:3.1.2"
     assert: "npm:2.1.0"
