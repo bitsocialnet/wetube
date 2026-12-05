@@ -9,11 +9,20 @@ import styles from './watch-later.module.css';
 
 const SavedVideoCard = ({ video }: { video: SavedVideo }) => {
   const { t } = useTranslation();
-  const community = useMemo(() => getChannelIdentifier(video.channelAddress), [video.channelAddress]);
-  const post = useComment({ commentCid: video.cid, community, autoUpdate: false });
-  if (!post.timestamp) return <div className={styles.loading} aria-label={t('loading_video')} />;
-  // The saved channel address wins, so the card links where the video was saved from.
-  return <VideoCard post={{ ...post, communityAddress: post.communityAddress ?? video.channelAddress }} />;
+  const { channelAddress, cid } = video;
+  const community = useMemo(() => (/\.eth$/i.test(channelAddress) ? undefined : getChannelIdentifier(channelAddress)), [channelAddress]);
+  const post = useComment(community ? { commentCid: cid, community, autoUpdate: false } : undefined);
+  if (!post.timestamp) {
+    const error = community ? post.error?.message : channelAddress;
+    return error ? (
+      <p className={styles.note} role='status'>
+        {t('could_not_load_video', { error })}
+      </p>
+    ) : (
+      <div className={styles.loading} aria-label={t('loading_video')} />
+    );
+  }
+  return <VideoCard post={{ ...post, communityAddress: post.communityAddress ?? channelAddress }} />;
 };
 
 const WatchLater = () => {
