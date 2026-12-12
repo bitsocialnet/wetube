@@ -9,7 +9,7 @@ interface FeedStatusProps {
   result: UseFeedResult;
   channelCount: number;
   showNewVideos?: boolean;
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 export const FeedStatus = ({ result, channelCount, showNewVideos, children }: FeedStatusProps) => {
