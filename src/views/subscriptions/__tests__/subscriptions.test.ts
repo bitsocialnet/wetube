@@ -63,6 +63,18 @@ describe('Subscriptions', () => {
     expect(html).not.toContain('loading_videos');
   });
 
+  it('counts a listed channel and its key once when checking unavailable sorts', () => {
+    const { address, publicKey } = HOME_CHANNELS.find((channel) => channel.publicKey)!;
+    useAccount.mockReturnValue({ subscriptions: [address, publicKey] });
+    useFeed.mockReturnValue({ ...ready, communityKeysWithUnavailableSort: [publicKey] });
+    const html = render();
+    expect(html).toContain('sort_unavailable');
+    expect(html).not.toContain('no_videos_yet');
+
+    useAccount.mockReturnValue({ subscriptions: [address, publicKey, 'other.bso'] });
+    expect(render()).toContain('no_videos_yet');
+  });
+
   it('keeps partial results, offers new videos and counts distinct sources on the cards', () => {
     useAccount.mockReturnValue({ subscriptions: ['other.bso', 'silent.bso'] });
     useFeed.mockReturnValue({

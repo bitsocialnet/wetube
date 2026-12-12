@@ -24,6 +24,8 @@ const ChannelLink = ({ address }: { address: string }) => {
 const SubscribedVideos = ({ addresses }: { addresses: string[] }) => {
   const { t } = useTranslation();
   const communities = useMemo(() => addresses.map(getChannelIdentifier), [addresses]);
+  // Subscriptions use exact addresses, but useFeed groups known names and keys into a single channel.
+  const channelCount = useMemo(() => new Set(communities.map(({ publicKey, name }) => publicKey ?? name)).size, [communities]);
   const result = useFeed({ communities, sortType: 'new', postsPerPage: 24, filter: videoPostsFilter });
   return (
     <>
@@ -33,7 +35,7 @@ const SubscribedVideos = ({ addresses }: { addresses: string[] }) => {
         ))}
       </nav>
       <h2 className={styles.latest}>{t('latest')}</h2>
-      <VideoGrid result={result} channelCount={communities.length} showNewVideos emptyMessage={t('no_videos_yet')} />
+      <VideoGrid result={result} channelCount={channelCount} showNewVideos emptyMessage={t('no_videos_yet')} />
     </>
   );
 };
