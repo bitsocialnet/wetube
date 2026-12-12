@@ -2,17 +2,15 @@ import { useCallback, useRef, useState } from 'react';
 import { useAccount, useReplies, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { Check, ListFilter, ThumbsDown, ThumbsUp } from 'lucide-react';
-import type { TFunction } from 'i18next';
 import { useDismiss } from '../../hooks/use-dismiss';
 import { useFormat } from '../../hooks/use-format';
-import { channelHue, shortAddress } from '../../lib/channels';
+import { channelHue } from '../../lib/channels';
+import { getReplyAuthor } from '../../lib/reply-author';
 import { SignInPrompt } from '../sign-in-prompt';
 import styles from './comments.module.css';
 
 const SORTS = ['best', 'new'] as const;
 type Sort = (typeof SORTS)[number];
-
-const authorName = (comment: Comment, t: TFunction) => comment.author?.displayName || shortAddress(comment.author?.address) || t('anonymous');
 
 const Avatar = ({ seed, name, size = 36 }: { seed: string; name: string; size?: number }) => (
   <span className={styles.avatar} style={{ width: size, height: size, background: `hsl(${channelHue(seed)} 45% 40%)` }} aria-hidden='true'>
@@ -22,8 +20,7 @@ const Avatar = ({ seed, name, size = 36 }: { seed: string; name: string; size?: 
 
 const CommentItem = ({ comment }: { comment: Comment }) => {
   const { t, timeAgo, count } = useFormat();
-  const name = authorName(comment, t);
-  const address: string = comment.author?.address ?? '';
+  const { address, name } = getReplyAuthor(comment.author, t('anonymous'));
   return (
     <li className={styles.comment}>
       <Avatar seed={address || name} name={name} />
