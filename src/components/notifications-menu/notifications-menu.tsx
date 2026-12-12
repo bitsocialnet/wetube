@@ -4,7 +4,8 @@ import { useNotifications, type Notification } from '@bitsocial/bitsocial-react-
 import { Bell } from 'lucide-react';
 import { useDismiss } from '../../hooks/use-dismiss';
 import { useFormat } from '../../hooks/use-format';
-import { shortAddress, videoPath } from '../../lib/channels';
+import { videoPath } from '../../lib/channels';
+import { getReplyAuthor } from '../../lib/reply-author';
 import { ReplySummary } from './reply-summary';
 import styles from './notifications-menu.module.css';
 
@@ -13,7 +14,7 @@ const MAX_SHOWN = 20;
 // A notification is a reply to one of the account's comments; it opens the video it was posted under.
 const NotificationItem = ({ notification, onOpen }: { notification: Notification; onOpen: () => void }) => {
   const { t, timeAgo } = useFormat();
-  const author: string = notification.author?.displayName || shortAddress(notification.author?.address) || t('someone');
+  const { name: author } = getReplyAuthor(notification.author, t('someone'));
   const text: string = notification.content || notification.title || '';
   const content = (
     <>
