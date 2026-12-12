@@ -47,7 +47,7 @@ A well-sourced video mixes all three: fast embeds first, peer-to-peer sources as
 
 **Now (decided 2026-11-11):** a video is an ordinary post. `title` is the video title, `link` is the primary source, and `content` is the description followed by an optional `Mirrors:` line with one URL per line. Every Bitsocial client already renders it: 5chan and Seedit show the link as a video and the mirrors as plain links. The client parses it in [src/lib/video-sources.ts](src/lib/video-sources.ts).
 
-A post's `link` cannot change after publishing, but its author can edit `content` (BSIP-7), so the mirror list is the part that rotates: the owner adds a mirror, drops a dead one, or reorders them, and the post keeps its CID, comments and likes. The Open Movies demo channel did this to its Sintel post on 2026-11-11.
+A post's `link` cannot change after publishing, but its author can edit `content` (BSIP-7), so the mirror list is the part that rotates: the author can choose **Edit mirrors** on the watch page to add a source, drop a dead link, or change their order. The post keeps its CID, comments and likes. The Open Movies demo channel did this to its Sintel post on 2026-11-11.
 
 **Later: a video post BSIP with an editable `comment.sources`.** The BSIP (Application category, `bitsocialnet/BSIPs`) will standardize sources, thumbnails and video metadata so every client renders video posts the same way instead of parsing text. It will propose a structured `comment.sources` field that authors can edit like `content`, checked only as `https` or `ipfs://` URLs. Adding a field to comments and comment edits is a pkc-js change, so it goes to a pkc-js issue once the demo shows the need; whether to add it is the pkc-js maintainers' call.
 
@@ -62,9 +62,11 @@ A channel posts videos and feed posts, as a YouTube channel has videos and posts
 
 ## Source Types and Availability
 
-The client plays YouTube and Invidious, Vimeo, PeerTube (any instance, recognized by its URL shapes), Odysee, Bitchute and Streamable embeds, direct video files, and `ipfs://` links. A file reports its own load error. Embeds show their errors inside the iframe without telling the page, so before playing a YouTube, Vimeo or PeerTube source the client asks the host's oEmbed or API whether the video still exists; a 404 skips it. A check that cannot answer (network error, rate limit) lets the source play.
+The client plays YouTube and Invidious, Vimeo, PeerTube (any instance, recognized by its URL shapes), Odysee, Bitchute and Streamable embeds, direct video files, and `ipfs://` links. When a direct video file reports an error during playback or its playback clock stops advancing for eight seconds, WeTube tries the next available source. With another direct file or an IPFS mirror, it seeks to the interrupted playback time and resumes. This works across encodings of the same cut. A video opened before pressing Play stays paused when its first source fails. Embeds show their errors inside the iframe without telling the page, so before playing a YouTube, Vimeo or PeerTube source the client asks the host's oEmbed or API whether the video still exists; a 404 skips it. A check that cannot answer (network error, rate limit) lets the source play.
 
-Known gaps are tracked in [roadmap.md](roadmap.md): `ipfs://` sources go through a public gateway, which cannot find content provided only to Bitsocial's routers, and Blender's PeerTube embed fails at some player widths.
+For an owner-hosted video, the creator can pick a file in WeTube to pin it on the Kubo node they already run for Bitsocial. WeTube uses a wrapped directory and a standard filename such as `video.webm` so the published URL preserves the media extension. For a new post, the form fills in the HTTPS gateway URL and the portable IPFS mirror after confirming the directory pin. For an existing post, **Edit mirrors** appends the pinned file’s IPFS URL to the draft and preserves the primary link. The channel requires HTTPS for the primary link. An `ipfs://` mirror carries the CID independently of the creator's gateway. Viewers retrieve that mirror through the WeTube build's configured gateway, which must be able to reach a peer with the file. Keeping the source list available and keeping the media pinned are separate operations.
+
+Direct browser retrieval through Bitsocial's routers and the PeerTube embed width issue remain on the [roadmap](roadmap.md).
 
 ## View Counts
 

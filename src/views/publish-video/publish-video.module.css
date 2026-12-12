@@ -1,0 +1,133 @@
+.page {
+  max-width: 38rem;
+  margin: clamp(24px, 5vw, 56px) auto;
+}
+
+.page h1 {
+  margin: 0 0 28px;
+  line-height: 1.2;
+}
+
+.form,
+.field,
+.empty {
+  display: grid;
+  gap: 8px;
+}
+
+.form {
+  gap: 22px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.selectTrigger {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.selectTrigger,
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selectTrigger {
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: start;
+}
+
+.channel {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.channel a {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.channel a:hover {
+  text-decoration: underline;
+}
+
+.options {
+  z-index: 10;
+  max-width: calc(100vw - 32px);
+  min-width: var(--anchor-width);
+  max-height: min(18rem, var(--available-height));
+  padding: 4px;
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--raised);
+  border-radius: var(--radius-small);
+  box-shadow: var(--popover-shadow);
+}
+
+.option {
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.option[data-highlighted] {
+  background: var(--surface-hover);
+}
+
+.caption,
+.hint,
+.option small,
+.empty p {
+  color: var(--muted);
+}
+
+.caption,
+.hint {
+  font-size: 0.875rem;
+}
+
+.primary {
+  justify-self: start;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 22px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.primary:disabled {
+  color: var(--muted);
+  background: var(--surface);
+  cursor: default;
+}
+
+.error,
+.hint {
+  margin: 0;
+}
+
+.error {
+  color: var(--offline);
+}

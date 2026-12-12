@@ -1,14 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { useTranslation } from 'react-i18next';
-import { Plus, SquarePen, SquarePlay } from 'lucide-react';
+import { Clapperboard, Plus, SquarePen, SquarePlay } from 'lucide-react';
+import { getForgeRpcUrl } from '../../lib/forge-config';
 import styles from './create-menu.module.css';
 
-/**
- * YouTube's Create button, with what a WeTube channel owner can publish: a video or a feed post
- * (how-it-works.md). Both pages say what they will do until channel creation and uploads exist.
- */
-export const CreateMenu = () => {
+export const CreateMenu = ({ uploadPath }: { uploadPath: string }) => {
   const { t } = useTranslation();
 
   return (
@@ -18,9 +15,15 @@ export const CreateMenu = () => {
         <span className={styles.triggerText}>{t('create')}</span>
       </MenuTrigger>
       <MenuContent className={styles.menu} aria-label={t('create')} align='end' sideOffset={6}>
-        <MenuItem className={styles.item} render={<Link to='/upload' />}>
+        {getForgeRpcUrl() && (
+          <MenuItem className={styles.item} render={<Link to='/create-channel' />}>
+            <Clapperboard size={20} aria-hidden='true' />
+            {t('create_channel')}
+          </MenuItem>
+        )}
+        <MenuItem className={styles.item} render={<Link to={uploadPath} />}>
           <SquarePlay size={20} aria-hidden='true' />
-          {t('upload_video')}
+          {t('publish_video')}
         </MenuItem>
         <MenuItem className={styles.item} render={<Link to='/create-post' />}>
           <SquarePen size={20} aria-hidden='true' />

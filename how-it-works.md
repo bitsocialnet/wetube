@@ -59,7 +59,7 @@ A WeTube channel uses the "reply-able profile" configuration of [BSIP-14](https:
 
 `requirePostLink` makes every post carry a link, so the owner can post videos, images and links but not text alone ([open-questions.md](open-questions.md#channel-posts-and-playlists)).
 
-The Open Movies demo channel runs this configuration, and a fresh signer's video post was rejected while its comment got the spam-blocker challenge (2026-11-11). Each Bitsocial client has community defaults that fit its UX, and Forge RPC will apply this one to channels created from WeTube, the way it applies board defaults for 5chan.
+The Open Movies demo channel runs this configuration, and a fresh signer's video post was rejected while its comment got the spam-blocker challenge (2026-11-11). WeTube sends the channel rules when creating a channel through Forge RPC. Forge supplies its own spam-blocker service options and disables server-side fetching of thumbnails.
 
 ## Connecting: Pure Peer-to-Peer, With an RPC Escape Hatch
 

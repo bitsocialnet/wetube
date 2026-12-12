@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useMatch, useNavigate, useSearchParams } from 'react-router-dom';
 import { Menu, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import logoOnDark from '../../../design/logo/wetube-logo-on-dark.svg';
 import logoOnLight from '../../../design/logo/wetube-logo-on-light.svg';
 import { useTheme } from '../../hooks/use-theme';
-import { channelPath, looksLikeChannelAddress } from '../../lib/channels';
+import { channelPath, getChannelAddressFromHandle, looksLikeChannelAddress } from '../../lib/channels';
 import { AccountMenu } from '../account-menu';
 import { CreateMenu } from '../create-menu';
 import { NotificationsMenu } from '../notifications-menu';
@@ -20,6 +20,8 @@ interface AppHeaderProps {
 
 export const AppHeader = ({ onToggleSidebar, solid = false }: AppHeaderProps) => {
   const navigate = useNavigate();
+  const channel = getChannelAddressFromHandle(useMatch('/:channelHandle/*')?.params.channelHandle);
+  const uploadPath = channel ? '/upload?' + new URLSearchParams({ channel }) : '/upload';
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
   const { resolved } = useTheme();
@@ -71,9 +73,9 @@ export const AppHeader = ({ onToggleSidebar, solid = false }: AppHeaderProps) =>
         <VoiceSearch />
       </div>
       <div className={styles.end}>
-        <CreateMenu />
+        <CreateMenu uploadPath={uploadPath} />
         <NotificationsMenu />
-        <AccountMenu />
+        <AccountMenu uploadPath={uploadPath} />
       </div>
     </header>
   );

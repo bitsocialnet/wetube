@@ -136,6 +136,89 @@
   color: var(--bg);
 }
 
+.editorBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+}
+
+.editorDialog {
+  position: fixed;
+  inset: 0;
+  width: min(34rem, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  background: var(--raised);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--popover-shadow);
+}
+
+.editorForm,
+.editorField {
+  display: grid;
+  gap: 8px;
+}
+
+.editorForm {
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.editorField textarea {
+  width: 100%;
+  padding: 10px 12px;
+  resize: vertical;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-small);
+  font: inherit;
+}
+
+.editorHint,
+.editorStatus {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.editorStatus:empty {
+  position: absolute;
+}
+
+.editorError {
+  margin: 0;
+  color: var(--accent);
+}
+
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editorSave {
+  height: 36px;
+  padding: 0 16px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editorActions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .description {
   margin-top: 12px;
   padding: 12px;

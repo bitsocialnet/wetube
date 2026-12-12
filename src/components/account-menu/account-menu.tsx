@@ -14,7 +14,7 @@ import {
   MenuTrigger,
 } from '@ui-sdk/react/menu';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronRight, Clapperboard, Code, Languages, MessageSquareWarning, Moon, Settings, UserRound } from 'lucide-react';
+import { Check, ChevronRight, Clapperboard, Code, Languages, MessageSquareWarning, Moon, Settings, SquarePlay, UserRound } from 'lucide-react';
 import { REPOSITORY_URL } from '../../data/navigation';
 import { useTheme } from '../../hooks/use-theme';
 import { channelHue, shortAddress } from '../../lib/channels';
@@ -27,7 +27,7 @@ const version = import.meta.env.VITE_APP_VERSION;
 const commitRef = import.meta.env.VITE_COMMIT_REF;
 
 /** The account button in the header and its YouTube-style menu, limited to what WeTube has or plans. */
-export const AccountMenu = () => {
+export const AccountMenu = ({ uploadPath }: { uploadPath: string }) => {
   const account = useAccount();
   const { preference } = useTheme();
   const { t, i18n } = useTranslation();
@@ -62,7 +62,6 @@ export const AccountMenu = () => {
           </div>
         </div>
         <MenuSeparator className={styles.divider} />
-        {/* Profiles are author communities (BSIP-14); channels are hosted through Forge RPC, on by default. */}
         <MenuItem className={styles.item} label={t('your_profile')} disabled>
           <UserRound size={20} aria-hidden='true' />
           <span className={styles.label}>
@@ -70,14 +69,15 @@ export const AccountMenu = () => {
             <span className={styles.hint}>{t('coming_soon')}</span>
           </span>
         </MenuItem>
-        <MenuItem className={styles.item} label={t('create_channel')} disabled>
+        <MenuItem className={styles.item} label={t('create_channel')} render={<Link to='/create-channel' />}>
           <Clapperboard size={20} aria-hidden='true' />
-          <span className={styles.label}>
-            {t('create_channel')}
-            <span className={styles.hint}>{t('create_channel_hint')}</span>
-          </span>
+          <span className={styles.label}>{t('create_channel')}</span>
         </MenuItem>
         <MenuSeparator className={styles.divider} />
+        <MenuItem className={styles.item} label={t('publish_video')} render={<Link to={uploadPath} />}>
+          <SquarePlay size={20} aria-hidden='true' />
+          <span className={styles.label}>{t('publish_video')}</span>
+        </MenuItem>
         <MenuSub>
           <MenuSubTrigger className={styles.item}>
             <Moon size={20} aria-hidden='true' />

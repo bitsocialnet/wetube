@@ -4,7 +4,7 @@
 
 WeTube is part of [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#master-plan-phase-5): decentralize all social media. Phase 5 explicitly names "creator video and a credible YouTube alternative" as one of the formats Bitsocial apps will rival. WeTube is that app.
 
-> **Status: early preview.** A read-only web client is in `src/`: it browses channels and plays videos peer-to-peer, falling back between each video's sources, with no uploads, view counts or monetization yet. Progress is tracked in [roadmap.md](roadmap.md). The full product targets Phase 5 and depends on infrastructure from earlier master plan phases (public RPCs, Bitsocial Chain, pubsub voting).
+> **Status: early preview.** The web client browses channels and plays videos from multiple sources. Creators can create a channel on a configured Forge host and publish videos by URL or pick a file to pin on their local Kubo node. View counts and monetization are upcoming. Progress is tracked in [roadmap.md](roadmap.md). The full product targets Phase 5 and depends on infrastructure from earlier master plan phases (public RPCs, Bitsocial Chain, pubsub voting).
 
 ## Development
 
@@ -29,7 +29,36 @@ https://vimeo.com/76979871
 ipfs://bafy…/video.mp4
 ```
 
-Authors can edit `content` but not `link`, so the mirror list is the part that can change after posting.
+After publishing, open the video with the account that posted it and choose **Edit mirrors**. Add, remove, or reorder URLs, one per line. To add a file from your computer, choose **Video file**. Once your local Kubo node confirms the pin, its IPFS URL appears at the end of the list. Choose **Save changes** to publish the list. Anyone with the original watch URL can use the updated sources.
+
+### Create a channel on Forge
+
+Set `VITE_FORGE_RPC_URL` to the host's public WebSocket endpoint when building the app. For the local Forge alpha, include WeTube's origin (for example `http://127.0.0.1:5180`) in the alpha's `FORGE_ALPHA_APP_ORIGINS`, then run `VITE_FORGE_RPC_URL=ws://127.0.0.1:9876 PORTLESS=0 corepack yarn start` and choose **Create → Create a channel**. Remote endpoints use `wss://`. The host runs the channel, and viewers continue to fetch posts from peers.
+
+The creator's browser signs the channel's ownership record and stores its key in the local Bitsocial account. Reopen **Account → Create a channel** to find your channels and download an account backup. Keep the backup private. Clearing browser storage without a backup loses the key.
+
+This worktree uses a locally packed build of `@bitsocial/bitsocial-react-hooks` (`0.6.2-local.0`). With this build, subscribing in a tab opened before channel creation preserves the ownership key. Reload any tabs still running the earlier build before using them.
+
+This first integration supports hosts that accept Forge's account-key proof without an additional interactive verification step. Channel creation stays unavailable when no endpoint is configured.
+
+### Publish a video
+
+Choose **Create → Publish video** (on a phone, **Account → Publish video**), select one of your channels, and enter a title and a playable HTTPS video URL. You can add one mirror per line, in playback order. When the channel confirms the post, WeTube opens its watch page. Viewers can find the post on the channel's **Videos** tab.
+
+To publish a local file, open the form on a loopback origin and choose **Video file**. WeTube pins the file on your Kubo node and fills the HTTPS video URL and the first `ipfs://` mirror. Review the title, add any other mirrors, then click **Publish video**. Keep the pin on a reachable node for viewers. Replacing a file or leaving the form after pinning keeps the completed pin on your node.
+
+For example, start the local app with the following settings, substituting your own read-only HTTPS gateway:
+
+```sh
+VITE_LOCAL_KUBO_RPC_URL=http://127.0.0.1:5001/api/v0 \
+VITE_IPFS_PUBLISH_GATEWAY=https://media.example.org \
+VITE_FORGE_RPC_URL=ws://127.0.0.1:9876 \
+PORTLESS=0 corepack yarn start
+```
+
+Open WeTube at `http://127.0.0.1:5180` and allow that exact origin in Kubo's API CORS configuration. Keep the Kubo RPC API on loopback. The publish gateway must serve `/ipfs/<CID>/<filename>` over HTTPS and reach the pinned file. Use a gateway reachable by your viewers.
+
+`VITE_IPFS_VIDEO_GATEWAY` selects the gateway viewers use for IPFS mirrors and also supplies the publishing gateway when it is HTTPS and `VITE_IPFS_PUBLISH_GATEWAY` is unset. Both default to `https://ipfs.io` when neither is configured. For an isolated swarm, connect the client node to the Forge host's Kubo peer. You can use a loopback HTTP gateway for mirror playback and a separate local HTTPS gateway for the published link.
 
 ## Look and Feel
 

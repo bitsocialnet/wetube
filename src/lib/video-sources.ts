@@ -47,8 +47,23 @@ export interface Video {
   thumbnailUrls: string[];
 }
 
-// ipfs:// sources load through a public gateway for now; verified in-browser IPFS playback comes later.
-export const IPFS_GATEWAY_URL = 'https://ipfs.io';
+/** The deployment can use a read-only gateway peered with the channel owners' nodes. */
+export const getIpfsVideoGateway = (value?: string): string => {
+  if (value) {
+    try {
+      const url = new URL(value);
+      const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+      if ((url.protocol === 'https:' || (loopback && url.protocol === 'http:')) && url.pathname === '/' && !url.search && !url.hash && !url.username && !url.password) {
+        return url.origin;
+      }
+    } catch {
+      // Use the default when the build setting is malformed.
+    }
+  }
+  return 'https://ipfs.io';
+};
+
+export const IPFS_GATEWAY_URL = getIpfsVideoGateway(import.meta.env.VITE_IPFS_VIDEO_GATEWAY);
 
 const YOUTUBE_HOSTS = new Set([
   'youtube.com',
@@ -72,7 +87,12 @@ const STREAMABLE_HOSTS = new Set(['streamable.com', 'www.streamable.com']);
 const PEERTUBE_PATH = /^\/(?:w|videos\/watch|videos\/embed)\/([1-9A-HJ-NP-Za-km-z]{22}|[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})\/?$/i;
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
-const VIDEO_FILE_EXTENSION = /\.(mp4|webm|m4v|mov|ogv)$/i;
+const VIDEO_FILE_EXTENSIONS = ['.mp4', '.webm', '.m4v', '.mov', '.ogv'];
+export const VIDEO_FILE_ACCEPT = VIDEO_FILE_EXTENSIONS.join(',');
+export const getVideoFileExtension = (filename: string): string | undefined => {
+  const lower = filename.toLowerCase();
+  return VIDEO_FILE_EXTENSIONS.find((extension) => lower.endsWith(extension));
+};
 
 const hostLabel = (url: URL) => url.hostname.replace(/^www\./, '');
 
@@ -100,7 +120,10 @@ const parseIpfsSource = (rawUrl: string): VideoSource | undefined => {
   const path = rawUrl.slice('ipfs://'.length).replace(/^ipfs\//, '');
   const cid = path.split(/[/?#]/)[0];
   if (!cid || !/^[a-z0-9]+$/i.test(cid)) return undefined;
-  return { url: rawUrl, kind: 'file', playUrl: `${IPFS_GATEWAY_URL}/ipfs/${path}`, label: 'IPFS' };
+  const playUrl = new URL(`/ipfs/${path}`, IPFS_GATEWAY_URL);
+  const root = `/ipfs/${cid}`;
+  if (playUrl.pathname !== root && !playUrl.pathname.startsWith(`${root}/`)) return undefined;
+  return { url: rawUrl, kind: 'file', playUrl: playUrl.href, label: 'IPFS' };
 };
 
 /** Returns a playable source for a URL, or undefined when WeTube cannot play it. */
@@ -179,7 +202,7 @@ export const parseVideoSource = (rawUrl: string, options: { linkHtmlTagName?: st
     };
   }
 
-  if (VIDEO_FILE_EXTENSION.test(url.pathname) || options.linkHtmlTagName === 'video') {
+  if (getVideoFileExtension(url.pathname) || options.linkHtmlTagName === 'video') {
     return { url: trimmed, kind: 'file', playUrl: trimmed, label: url.pathname.startsWith('/ipfs/') ? `IPFS (${label})` : label };
   }
 
@@ -190,13 +213,9 @@ const MIRRORS_HEADING = /^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:mirrors|sources)(?:\*\*)?
 const URL_IN_LINE = /(?:https?|ipfs):\/\/[^\s<>()"'\]]+/i;
 const TRAILING_PUNCTUATION = /[.,;:!?]+$/;
 
-/** Splits a video post's content into its description and the URLs listed under "Mirrors:". */
-export const splitVideoContent = (content: string | undefined): { description: string; mirrorUrls: string[] } => {
-  if (!content) return { description: '', mirrorUrls: [] };
-  const lines = content.split(/\r?\n/);
+const findMirrorSection = (lines: string[]) => {
   const headingIndex = lines.findIndex((line) => MIRRORS_HEADING.test(line));
-  if (headingIndex === -1) return { description: content.trim(), mirrorUrls: [] };
-
+  if (headingIndex === -1) return undefined;
   const mirrorUrls: string[] = [];
   let end = headingIndex + 1;
   for (; end < lines.length; end++) {
@@ -205,13 +224,45 @@ export const splitVideoContent = (content: string | undefined): { description: s
       if (mirrorUrls.length > 0) break;
       continue;
     }
+    // The publisher writes bare URLs. Preserve signed queries and filenames with parentheses;
+    // the forgiving extractor below is for decorated links in older free-form mirror lists.
+    if (/^(?:https?|ipfs):\/\/[^\s<>]+$/i.test(line) && parseVideoSource(line)) {
+      mirrorUrls.push(line);
+      continue;
+    }
     const match = line.match(URL_IN_LINE);
     if (!match) break;
     mirrorUrls.push(match[0].replace(TRAILING_PUNCTUATION, ''));
   }
 
-  const description = [...lines.slice(0, headingIndex), ...lines.slice(end)].join('\n').trim();
-  return { description, mirrorUrls };
+  return { headingIndex, end, mirrorUrls };
+};
+
+/** Splits a video post's content into its description and the URLs listed under "Mirrors:". */
+export const splitVideoContent = (content = ''): { description: string; mirrorUrls: string[] } => {
+  const lines = content.split(/\r?\n/);
+  const section = findMirrorSection(lines);
+  if (!section) return { description: content.trim(), mirrorUrls: [] };
+  const description = [...lines.slice(0, section.headingIndex), ...lines.slice(section.end)].join('\n').trim();
+  return { description, mirrorUrls: section.mirrorUrls };
+};
+
+/** Replace the recognized list in place, leaving text on either side of it in the post. */
+export const replaceVideoMirrors = (content: string, mirrorUrls: string[]): string => {
+  const newline = content.includes('\r\n') ? '\r\n' : '\n';
+  const lines = content.split(/\r?\n/);
+  const section = findMirrorSection(lines);
+  if (!section) {
+    if (!mirrorUrls.length) return content;
+    return [...(content ? [content, ''] : []), 'Mirrors:', ...mirrorUrls].join(newline);
+  }
+  const before = lines.slice(0, section.headingIndex);
+  const after = lines.slice(section.end);
+  const replacement = mirrorUrls.length ? [lines[section.headingIndex], ...mirrorUrls] : [];
+  // pkc-js applies an edit's content only when truthy. An empty section clears the last mirror
+  // on a descriptionless video and still parses as an empty description and no mirrors.
+  const edited = [...before, ...replacement, ...after].join(newline);
+  return edited.trim() ? edited : 'Mirrors:';
 };
 
 /** Every playable source of a post, the post link first, without duplicates. */

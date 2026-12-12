@@ -15,7 +15,6 @@ const Planned = () => {
     '/feed/playlists': { title: t('playlists'), description: t('playlists_description') },
     '/settings': { title: t('settings'), description: t('settings_description') },
     '/signin': { title: t('sign_in'), description: t('sign_in_description') },
-    '/upload': { title: t('upload_video'), description: t('upload_video_description') },
     '/create-post': { title: t('create_post'), description: t('create_post_description') },
   };
   const page = PLANNED_PAGE_PATHS.find((path) => path === pathname);

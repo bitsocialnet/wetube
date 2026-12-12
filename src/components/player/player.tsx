@@ -2,7 +2,8 @@ import { useCallback, useReducer, type ReactNode } from 'react';
 import { useFormat } from '../../hooks/use-format';
 import { useSourceAvailability } from '../../hooks/use-source-availability';
 import type { VideoSource } from '../../lib/video-sources';
-import { getSourceStatus, initialPlayerState, playerReducer } from './player-state';
+import { FilePlayer } from './file-player';
+import { getPlayingSource, getSourceStatus, initialPlayerState, playerReducer } from './player-state';
 import { SourcesDialog } from './sources-dialog';
 import styles from './player.module.css';
 
@@ -24,11 +25,12 @@ const EMBED_ALLOW = 'accelerometer; autoplay; clipboard-write; encrypted-media; 
  */
 export const Player = ({ sources, title, children }: PlayerProps) => {
   const { t, language } = useFormat();
-  const [state, dispatch] = useReducer(playerReducer, initialPlayerState);
-  const source = sources[state.selectedIndex];
-  const markFailed = useCallback((failed: VideoSource) => dispatch({ type: 'fail', playUrl: failed.playUrl, sources }), [sources]);
+  const [state, dispatch] = useReducer(playerReducer, { ...initialPlayerState, selectedUrl: sources[0]?.playUrl });
+  const source = getPlayingSource(state, sources);
+  if (source?.playUrl !== state.selectedUrl) dispatch({ type: 'playing', playUrl: source?.playUrl });
+  const markFailed = useCallback((failed: VideoSource) => dispatch({ type: 'fail', playUrl: failed.playUrl }), []);
   const markAvailable = useCallback((available: VideoSource) => dispatch({ type: 'available', playUrl: available.playUrl }), []);
-  const selectSource = useCallback((index: number) => dispatch({ type: 'select', index, playUrl: sources[index].playUrl }), [sources]);
+  const selectSource = useCallback((index: number) => dispatch({ type: 'select', playUrl: sources[index].playUrl }), [sources]);
   useSourceAvailability(source, markFailed, markAvailable);
 
   if (!source) {
@@ -51,15 +53,12 @@ export const Player = ({ sources, title, children }: PlayerProps) => {
             {sources.length === 1 ? t('source_failed') : t('all_sources_failed', { number: sources.length })}
           </div>
         ) : source.kind === 'file' ? (
-          <video
-            key={source.playUrl}
-            className={styles.media}
-            src={source.playUrl}
-            controls
-            playsInline
-            preload='metadata'
-            onLoadedMetadata={() => markAvailable(source)}
-            onError={() => markFailed(source)}
+          <FilePlayer
+            key={state.manualSelection}
+            source={source}
+            hasAlternative={sources.some((candidate) => candidate !== source && !state.failedUrls.includes(candidate.playUrl))}
+            onAvailable={markAvailable}
+            onFailed={markFailed}
           />
         ) : (
           <iframe
@@ -88,7 +87,7 @@ export const Player = ({ sources, title, children }: PlayerProps) => {
         {children}
         <SourcesDialog
           sources={sources}
-          getStatus={(index) => getSourceStatus(state, sources, index)}
+          getStatus={(index) => getSourceStatus(state, sources[index])}
           onSelect={selectSource}
           onUnavailable={markFailed}
           onAvailable={markAvailable}

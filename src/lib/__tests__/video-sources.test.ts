@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { getPreviewSource, getVideo, getVideoSources, isPlayableVideoPost, parseVideoSource, splitVideoContent, type VideoSource } from '../video-sources';
+import {
+  getIpfsVideoGateway,
+  IPFS_GATEWAY_URL,
+  getPreviewSource,
+  getVideo,
+  getVideoSources,
+  isPlayableVideoPost,
+  parseVideoSource,
+  splitVideoContent,
+  type VideoSource,
+} from '../video-sources';
 
 describe('parseVideoSource', () => {
   it('embeds YouTube watch, short, shorts and live links through youtube-nocookie', () => {
@@ -69,9 +79,18 @@ describe('parseVideoSource', () => {
     expect(parseVideoSource('ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4')).toMatchObject({
       kind: 'file',
       label: 'IPFS',
-      playUrl: 'https://ipfs.io/ipfs/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4',
+      playUrl: `${IPFS_GATEWAY_URL}/ipfs/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4`,
     });
     expect(parseVideoSource('https://cdn.example.org/stream', { linkHtmlTagName: 'video' })?.kind).toBe('file');
+  });
+
+  it('uses a configured read-only gateway origin for IPFS video', () => {
+    expect(getIpfsVideoGateway('https://media.example/')).toBe('https://media.example');
+    expect(getIpfsVideoGateway('http://127.0.0.1:8280')).toBe('http://127.0.0.1:8280');
+    for (const invalid of [undefined, 'broken', 'http://media.example', 'https://u:p@host', 'https://host/api/v0']) {
+      expect(getIpfsVideoGateway(invalid)).toBe('https://ipfs.io');
+    }
+    expect(parseVideoSource('ipfs://QmTest/%2e%2e/other.mp4')).toBeUndefined();
   });
 
   it('ignores pages it cannot play', () => {
@@ -93,6 +112,10 @@ describe('splitVideoContent', () => {
 
   it('accepts a markdown heading and stops at the first line without a URL', () => {
     expect(splitVideoContent('## Sources\n\nhttps://a.example/v.mp4\nnot a link\nhttps://b.example/v.mp4').mirrorUrls).toEqual(['https://a.example/v.mp4']);
+  });
+
+  it('recovers legacy bare file links that ended in prose punctuation', () => {
+    expect(getVideoSources({ content: 'Mirrors:\nhttps://cdn.example/movie.mp4.' })[0]?.url).toBe('https://cdn.example/movie.mp4');
   });
 
   it('keeps content without a mirror heading as the description', () => {

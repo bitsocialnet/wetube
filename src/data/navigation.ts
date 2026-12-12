@@ -11,7 +11,6 @@ export const PLANNED_PAGE_PATHS = [
   '/feed/playlists',
   '/settings',
   '/signin',
-  '/upload',
   '/create-post',
 ] as const;
 export type PlannedPagePath = (typeof PLANNED_PAGE_PATHS)[number];

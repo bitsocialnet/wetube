@@ -17,6 +17,10 @@ interface ElementSourceApi {
 declare global {
   interface ImportMetaEnv {
     readonly VITE_APP_VERSION: string;
+    readonly VITE_FORGE_RPC_URL?: string;
+    readonly VITE_IPFS_VIDEO_GATEWAY?: string;
+    readonly VITE_IPFS_PUBLISH_GATEWAY?: string;
+    readonly VITE_LOCAL_KUBO_RPC_URL?: string;
     readonly VITE_COMMIT_REF: string;
   }
 

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useLayoutEffect, useState, type ReactNode } from 'react';
 import { Route, Routes, useLocation, useMatch, useParams } from 'react-router-dom';
 import { AppHeader } from './components/app-header';
 import { Sidebar } from './components/sidebar';
@@ -12,6 +12,9 @@ import Post from './views/post';
 import Watch from './views/watch';
 import WatchLater from './views/watch-later';
 import styles from './app.module.css';
+
+const CreateChannel = lazy(() => import('./views/create-channel'));
+const PublishVideo = lazy(() => import('./views/publish-video'));
 
 const SIDEBAR_EXPANDED_KEY = 'wetube:sidebar-expanded';
 const SMALL_SCREEN_QUERY = '(max-width: 768px)';
@@ -72,6 +75,22 @@ const App = () => {
           <Routes>
             <Route path='/' element={<Home />} />
             <Route path='/feed/watch-later' element={<WatchLater />} />
+            <Route
+              path='/create-channel'
+              element={
+                <Suspense fallback={null}>
+                  <CreateChannel />
+                </Suspense>
+              }
+            />
+            <Route
+              path='/upload'
+              element={
+                <Suspense fallback={null}>
+                  <PublishVideo />
+                </Suspense>
+              }
+            />
             {PLANNED_PAGE_PATHS.map((path) => (
               <Route key={path} path={path} element={<Planned />} />
             ))}
