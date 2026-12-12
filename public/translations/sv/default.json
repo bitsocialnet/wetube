@@ -37,7 +37,7 @@
   "page_not_found": "Sidan hittades inte",
   "back_to_wetube": "Tillbaka till WeTube",
   "watch_later_note": "Sparade i den här webbläsaren. Ditt konto synkar dem när inloggning finns.",
-  "watch_later_empty": "Inga sparade videor. Använd ”{{button}}” under en video för att spara den här.",
+  "watch_later_empty": "Använd ”{{button}}” för att spara videor här.",
   "loading_video": "Läser in video",
   "connecting_to_channel": "Ansluter till kanalens noder…",
   "could_not_load_channel": "Det gick inte att läsa in kanalen: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Publicera en video på din kanal: en titel, en beskrivning och de platser den spelas upp från, till exempel YouTube, PeerTube, en videofil eller IPFS. WeTube är aldrig värd för själva videon, och du kan ändra dess källor senare utan att förlora kommentarer och gilla-markeringar.",
   "create_post_description": "Dela text, en bild eller en länk med dina prenumeranter på fliken Inlägg på din kanal. Bara du kan publicera på din kanal; tittarna svarar i kommentarerna.",
   "search_with_voice": "Sök med rösten",
-  "voice_search_unavailable": "Röstsökning är inte tillgänglig ännu."
+  "voice_search_unavailable": "Röstsökning är inte tillgänglig ännu.",
+  "feed_failed": "Det gick inte att läsa in det här flödet.",
+  "sort_unavailable": "Vissa kanaler erbjuder inte den här sorteringsordningen.",
+  "try_again": "Försök igen",
+  "subscriptions_empty": "Prenumerera på en kanal så ser du kanalens senaste videor här.",
+  "browse_videos": "Utforska videor",
+  "new_videos": "Visa nya videor",
+  "one_source": "1 källa",
+  "remove_watch_later": "Ta bort från ”Titta senare”"
 }

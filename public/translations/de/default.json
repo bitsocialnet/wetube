@@ -37,7 +37,7 @@
   "page_not_found": "Seite nicht gefunden",
   "back_to_wetube": "Zurück zu WeTube",
   "watch_later_note": "In diesem Browser gespeichert. Sobald die Anmeldung verfügbar ist, synchronisiert dein Konto sie.",
-  "watch_later_empty": "Keine gespeicherten Videos. Nutze „{{button}}“ unter einem Video, um es hier zu speichern.",
+  "watch_later_empty": "Nutze „{{button}}“, um Videos hier zu speichern.",
   "loading_video": "Video wird geladen",
   "connecting_to_channel": "Verbindung zu den Peers des Kanals wird hergestellt…",
   "could_not_load_channel": "Dieser Kanal konnte nicht geladen werden: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Veröffentliche ein Video auf deinem Kanal: einen Titel, eine Beschreibung und die Orte, von denen es abgespielt wird, etwa YouTube, PeerTube, eine Videodatei oder IPFS. WeTube hostet das Video selbst nie, und du kannst seine Quellen später ändern, ohne Kommentare und Likes zu verlieren.",
   "create_post_description": "Teile Text, ein Bild oder einen Link mit deinen Abonnenten im Tab „Beiträge“ deines Kanals. Nur du kannst auf deinem Kanal posten; Zuschauer antworten in den Kommentaren.",
   "search_with_voice": "Mit deiner Stimme suchen",
-  "voice_search_unavailable": "Die Sprachsuche ist noch nicht verfügbar."
+  "voice_search_unavailable": "Die Sprachsuche ist noch nicht verfügbar.",
+  "feed_failed": "Dieser Feed konnte nicht geladen werden.",
+  "sort_unavailable": "Einige Kanäle bieten diese Sortierung nicht an.",
+  "try_again": "Erneut versuchen",
+  "subscriptions_empty": "Abonniere einen Kanal, um hier seine neuesten Videos zu sehen.",
+  "browse_videos": "Videos entdecken",
+  "new_videos": "Neue Videos anzeigen",
+  "one_source": "1 Quelle",
+  "remove_watch_later": "Aus „Später ansehen“ entfernen"
 }

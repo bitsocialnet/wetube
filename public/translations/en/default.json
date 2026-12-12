@@ -37,7 +37,7 @@
   "page_not_found": "Page not found",
   "back_to_wetube": "Back to WeTube",
   "watch_later_note": "Saved in this browser. Your account will sync them once sign-in exists.",
-  "watch_later_empty": "No saved videos. Use “{{button}}” under a video to save it here.",
+  "watch_later_empty": "Use “{{button}}” to save videos here.",
   "loading_video": "Loading video",
   "connecting_to_channel": "Connecting to the channel's peers…",
   "could_not_load_channel": "Could not load this channel: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Publish a video to your channel: a title, a description and the places it plays from, such as YouTube, PeerTube, a video file or IPFS. WeTube never hosts the video itself, and you can change its sources later without losing its comments and likes.",
   "create_post_description": "Share text, an image or a link with your subscribers in your channel’s Posts tab. Only you can post in your channel; viewers reply in the comments.",
   "search_with_voice": "Search with your voice",
-  "voice_search_unavailable": "Voice search isn’t available yet."
+  "voice_search_unavailable": "Voice search isn’t available yet.",
+  "feed_failed": "Couldn’t load this feed.",
+  "sort_unavailable": "Some channels don’t offer this sort order.",
+  "try_again": "Try again",
+  "subscriptions_empty": "Subscribe to a channel to see its latest videos here.",
+  "browse_videos": "Browse videos",
+  "new_videos": "Show new videos",
+  "one_source": "1 source",
+  "remove_watch_later": "Remove from Watch later"
 }

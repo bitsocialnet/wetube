@@ -37,7 +37,7 @@
   "page_not_found": "Fant ikke siden",
   "back_to_wetube": "Tilbake til WeTube",
   "watch_later_note": "Lagret i denne nettleseren. Kontoen din synkroniserer dem når pålogging er på plass.",
-  "watch_later_empty": "Ingen lagrede videoer. Bruk «{{button}}» under en video for å lagre den her.",
+  "watch_later_empty": "Bruk «{{button}}» for å lagre videoer her.",
   "loading_video": "Laster inn videoen",
   "connecting_to_channel": "Kobler til kanalens noder…",
   "could_not_load_channel": "Kunne ikke laste inn denne kanalen: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Publiser en video på kanalen din: en tittel, en beskrivelse og stedene den spilles av fra, for eksempel YouTube, PeerTube, en videofil eller IPFS. WeTube er aldri vert for selve videoen, og du kan endre kildene senere uten å miste kommentarene og liker-merkene.",
   "create_post_description": "Del tekst, et bilde eller en lenke med abonnentene dine i Innlegg-fanen på kanalen din. Bare du kan publisere på kanalen din; seerne svarer i kommentarene.",
   "search_with_voice": "Søk med stemmen",
-  "voice_search_unavailable": "Talesøk er ikke tilgjengelig ennå."
+  "voice_search_unavailable": "Talesøk er ikke tilgjengelig ennå.",
+  "feed_failed": "Kunne ikke laste inn denne feeden.",
+  "sort_unavailable": "Noen kanaler tilbyr ikke denne sorteringen.",
+  "try_again": "Prøv igjen",
+  "subscriptions_empty": "Abonner på en kanal for å se de nyeste videoene fra kanalen her.",
+  "browse_videos": "Bla gjennom videoer",
+  "new_videos": "Vis nye videoer",
+  "one_source": "1 kilde",
+  "remove_watch_later": "Fjern fra «Se senere»"
 }

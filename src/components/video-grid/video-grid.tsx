@@ -1,21 +1,29 @@
 import type { ReactNode } from 'react';
-import type { Comment } from '@bitsocial/bitsocial-react-hooks';
+import type { UseFeedResult } from '@bitsocial/bitsocial-react-hooks';
 import { useLoadMore } from '../../hooks/use-load-more';
 import { useTranslation } from 'react-i18next';
+import { FeedStatus } from '../feed-status';
 import { VideoCard } from '../video-card';
 import styles from './video-grid.module.css';
 
 interface VideoGridProps {
-  posts: Comment[];
-  hasMore: boolean;
-  loadMore: () => Promise<void>;
+  result: UseFeedResult;
+  channelCount: number;
+  showNewVideos?: boolean;
   showChannel?: boolean;
   emptyMessage: ReactNode;
 }
 
 const SKELETON_COUNT = 8;
 
-export const VideoGrid = ({ posts, hasMore, loadMore, showChannel = true, emptyMessage }: VideoGridProps) => {
+export const VideoGrid = ({ result, channelCount, showNewVideos, showChannel, emptyMessage }: VideoGridProps) => (
+  <FeedStatus result={result} channelCount={channelCount} showNewVideos={showNewVideos}>
+    <Grid result={result} showChannel={showChannel} emptyMessage={emptyMessage} />
+  </FeedStatus>
+);
+
+const Grid = ({ result, showChannel = true, emptyMessage }: Pick<VideoGridProps, 'result' | 'showChannel' | 'emptyMessage'>) => {
+  const { feed: posts, hasMore, loadMore } = result;
   const { t } = useTranslation();
   const sentinelRef = useLoadMore(hasMore, loadMore);
 

@@ -192,7 +192,50 @@
   font-size: 14px;
 }
 
-@media (max-width: 640px) {
+.phoneSearch {
+  display: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+}
+
+.searchDialog {
+  position: fixed;
+  inset: 0 0 auto;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.searchDialog .input {
+  font-size: 16px;
+}
+
+@media (max-width: 540px) {
+  .center {
+    display: none;
+  }
+
+  .phoneSearch {
+    display: inline-flex;
+  }
+
+  .end {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 760px) {
   .header {
     gap: 8px;
     padding: 0 8px;

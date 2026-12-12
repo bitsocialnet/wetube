@@ -37,7 +37,7 @@
   "page_not_found": "Halaman tidak ditemukan",
   "back_to_wetube": "Kembali ke WeTube",
   "watch_later_note": "Disimpan di browser ini. Akun Anda akan menyinkronkannya setelah fitur login tersedia.",
-  "watch_later_empty": "Tidak ada video tersimpan. Gunakan “{{button}}” di bawah video untuk menyimpannya di sini.",
+  "watch_later_empty": "Gunakan “{{button}}” untuk menyimpan video di sini.",
   "loading_video": "Memuat video",
   "connecting_to_channel": "Menghubungkan ke peer channel…",
   "could_not_load_channel": "Tidak dapat memuat channel ini: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Publikasikan video ke channel Anda: judul, deskripsi, dan tempat video diputar, seperti YouTube, PeerTube, file video, atau IPFS. WeTube tidak pernah menghosting video itu sendiri, dan Anda dapat mengubah sumbernya nanti tanpa kehilangan komentar dan suka.",
   "create_post_description": "Bagikan teks, gambar, atau link kepada subscriber Anda di tab Postingan channel Anda. Hanya Anda yang dapat memposting di channel Anda; penonton membalas di komentar.",
   "search_with_voice": "Telusuri dengan suara",
-  "voice_search_unavailable": "Penelusuran suara belum tersedia."
+  "voice_search_unavailable": "Penelusuran suara belum tersedia.",
+  "feed_failed": "Tidak dapat memuat feed ini.",
+  "sort_unavailable": "Beberapa channel tidak menyediakan opsi pengurutan ini.",
+  "try_again": "Coba lagi",
+  "subscriptions_empty": "Subscribe ke channel untuk melihat video terbarunya di sini.",
+  "browse_videos": "Jelajahi video",
+  "new_videos": "Tampilkan video baru",
+  "one_source": "1 sumber",
+  "remove_watch_later": "Hapus dari “Tonton nanti”"
 }

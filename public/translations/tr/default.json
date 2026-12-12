@@ -37,7 +37,7 @@
   "page_not_found": "Sayfa bulunamadı",
   "back_to_wetube": "WeTube'a dön",
   "watch_later_note": "Bu tarayıcıya kaydedildi. Oturum açma özelliği geldiğinde hesabınız bunları senkronize edecek.",
-  "watch_later_empty": "Kaydedilmiş video yok. Bir videoyu buraya kaydetmek için altındaki “{{button}}” seçeneğini kullanın.",
+  "watch_later_empty": "Videoları buraya kaydetmek için “{{button}}” seçeneğini kullanın.",
   "loading_video": "Video yükleniyor",
   "connecting_to_channel": "Kanalın eşlerine bağlanılıyor…",
   "could_not_load_channel": "Bu kanal yüklenemedi: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Kanalınızda bir video yayınlayın: bir başlık, bir açıklama ve oynatıldığı yerler; örneğin YouTube, PeerTube, bir video dosyası veya IPFS. WeTube videonun kendisini asla barındırmaz ve kaynaklarını daha sonra yorumlarını ve beğenilerini kaybetmeden değiştirebilirsiniz.",
   "create_post_description": "Kanalınızın Gönderiler sekmesinde abonelerinizle metin, resim veya bağlantı paylaşın. Kanalınızda yalnızca siz paylaşım yapabilirsiniz; izleyiciler yorumlarda yanıt verir.",
   "search_with_voice": "Sesinizle arayın",
-  "voice_search_unavailable": "Sesli arama henüz kullanılamıyor."
+  "voice_search_unavailable": "Sesli arama henüz kullanılamıyor.",
+  "feed_failed": "Bu akış yüklenemedi.",
+  "sort_unavailable": "Bazı kanallar bu sıralama seçeneğini sunmuyor.",
+  "try_again": "Tekrar dene",
+  "subscriptions_empty": "Bir kanalın en yeni videolarını burada görmek için o kanala abone olun.",
+  "browse_videos": "Videolara göz at",
+  "new_videos": "Yeni videoları göster",
+  "one_source": "1 kaynak",
+  "remove_watch_later": "“Daha sonra izle” listesinden kaldır"
 }

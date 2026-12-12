@@ -44,12 +44,7 @@ export const ChannelHeader = ({ channelAddress, channel }: ChannelHeaderProps) =
             <span className={styles.address} title={channelAddress}>
               {shortAddress(channelAddress)}
             </span>
-            <span title={t('subscribers_unavailable')}>{t('unknown_subscribers')}</span>
-            {videoCount === undefined ? (
-              <span title={t('video_count_unavailable')}>{t('unknown_videos')}</span>
-            ) : (
-              <span>{videoCount === 1 ? t('one_video') : t('x_videos', { number: count(videoCount) })}</span>
-            )}
+            {videoCount !== undefined && <span>{videoCount === 1 ? t('one_video') : t('x_videos', { number: count(videoCount) })}</span>}
           </p>
           {/* One line that fades out before "…more", which opens the channel's About dialog. */}
           <div className={styles.description}>

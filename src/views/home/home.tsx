@@ -65,7 +65,7 @@ const Home = () => {
   const communities = useMemo(() => (filters.channel ? [getChannelIdentifier(filters.channel)] : HOME_COMMUNITIES), [filters.channel]);
   const { source, feature, query } = filters;
   const feedFilter = useMemo(() => getHomeFeedFilter({ source, feature, query }), [source, feature, query]);
-  const { feed, hasMore, loadMore } = useFeed({ communities, sortType: filters.sort, newerThan: getNewerThanSeconds(filters), postsPerPage: 24, filter: feedFilter });
+  const result = useFeed({ communities, sortType: filters.sort, newerThan: getNewerThanSeconds(filters), postsPerPage: 24, filter: feedFilter });
 
   const setParam = (param: string, value: string | undefined) =>
     setSearchParams((current) => {
@@ -139,9 +139,9 @@ const Home = () => {
       )}
       <VideoGrid
         key={`${filters.channel ?? 'all'}:${filters.sort}:${filters.date ?? ''}:${feedFilter.key}`}
-        posts={feed}
-        hasMore={hasMore}
-        loadMore={loadMore}
+        result={result}
+        channelCount={communities.length}
+        showNewVideos={filters.sort === 'new'}
         emptyMessage={filters.query || hasActiveFilters(filters) ? t('no_videos_match') : t('no_videos_yet')}
       />
     </>

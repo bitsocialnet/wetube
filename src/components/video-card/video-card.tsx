@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Button } from '@ui-sdk/react/button';
+import { Check, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Comment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { useChannel } from '../../hooks/use-channel';
 import { useFormat } from '../../hooks/use-format';
 import { useHoverPreview } from '../../hooks/use-hover-preview';
+import { useIsSaved } from '../../hooks/use-watch-later';
 import { useYouTubePlaying } from '../../hooks/use-youtube-playing';
 import { channelPath, shortAddress, videoPath } from '../../lib/channels';
 import { preconnect } from '../../lib/preconnect';
+import { toggleWatchLater } from '../../lib/watch-later';
 import { withYouTubeJsApi } from '../../lib/youtube-embed';
 import { getPreviewSource, getVideo, type PreviewSource } from '../../lib/video-sources';
 import { ChannelAvatar } from '../channel-avatar';
@@ -119,8 +123,25 @@ const Preview = ({ source, title, visible }: { source: PreviewSource; title: str
   );
 };
 
+const SaveButton = ({ cid, channelAddress, title }: { cid: string; channelAddress: string; title: string }) => {
+  const { t } = useTranslation();
+  const saved = useIsSaved(cid);
+  const action = saved ? t('remove_watch_later') : t('watch_later');
+  return (
+    <Button
+      className={styles.save}
+      data-saved={saved || undefined}
+      title={action}
+      aria-label={action + ' · ' + title}
+      onClick={() => toggleWatchLater({ cid, channelAddress })}
+    >
+      {saved ? <Check size={20} aria-hidden='true' /> : <Clock size={20} aria-hidden='true' />}
+    </Button>
+  );
+};
+
 export const VideoCard = ({ post, showChannel = true, layout = 'grid' }: VideoCardProps) => {
-  const { t, timeAgo } = useFormat();
+  const { t, timeAgo, count } = useFormat();
   const video = useMemo(() => getVideo(post), [post]);
   const channelAddress: string = post.communityAddress;
   const channel = useChannel(showChannel ? channelAddress : undefined, { onlyIfCached: true });
@@ -141,11 +162,14 @@ export const VideoCard = ({ post, showChannel = true, layout = 'grid' }: VideoCa
 
   return (
     <article className={styles[layout === 'grid' ? 'card' : layout]}>
-      {/* The title link is the accessible one; the thumbnail repeats it for pointer users. */}
-      <Link to={href} className={styles.thumbnail} tabIndex={-1} aria-hidden='true' onPointerEnter={preview.onPointerEnter} onPointerLeave={preview.onPointerLeave}>
-        <Thumbnail urls={video.thumbnailUrls} frameUrl={video.sources.find((source) => source.kind === 'file')?.playUrl} label={video.sources[0]?.label} />
-        {preview.loading && previewSource && <Preview source={previewSource} title={title} visible={preview.visible} />}
-      </Link>
+      <div className={styles.media}>
+        {/* The title link is the accessible one; the thumbnail repeats it for pointer users. */}
+        <Link to={href} className={styles.thumbnail} tabIndex={-1} aria-hidden='true' onPointerEnter={preview.onPointerEnter} onPointerLeave={preview.onPointerLeave}>
+          <Thumbnail urls={video.thumbnailUrls} frameUrl={video.sources.find((source) => source.kind === 'file')?.playUrl} label={video.sources[0]?.label} />
+          {preview.loading && previewSource && <Preview source={previewSource} title={title} visible={preview.visible} />}
+        </Link>
+        <SaveButton cid={post.cid} channelAddress={channelAddress} title={title} />
+      </div>
       <div className={styles.details}>
         {showChannel && layout === 'grid' && (
           <Link to={channelPath(channelAddress)} className={styles.avatarLink} tabIndex={-1} aria-hidden='true'>
@@ -162,8 +186,7 @@ export const VideoCard = ({ post, showChannel = true, layout = 'grid' }: VideoCa
             </Link>
           )}
           <p className={styles.stats}>
-            {/* View counts come from view providers, which are not built yet (views.md). */}
-            <span title={t('views_unavailable')}>{t('unknown_views')}</span>
+            {video.sources.length === 1 ? t('one_source') : t('x_sources', { number: count(video.sources.length) })}
             {post.timestamp ? ` · ${timeAgo(post.timestamp)}` : ''}
           </p>
           {layout === 'list' && video.description && <p className={styles.description}>{video.description}</p>}

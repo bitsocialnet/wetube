@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useFeed } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
+import { FeedStatus } from '../../components/feed-status';
 import { VideoCard } from '../../components/video-card';
 import { getChannelIdentifier, HOME_COMMUNITIES } from '../../lib/channels';
 import { videoPostsFilter } from '../../lib/video-sources';
@@ -23,7 +24,8 @@ export const RelatedVideos = ({ channelAddress, channelTitle, videoCid }: Relate
   const { t } = useTranslation();
   const [tab, setTab] = useState<'all' | 'channel'>('all');
   const communities = useMemo(() => (tab === 'all' ? HOME_COMMUNITIES : [getChannelIdentifier(channelAddress)]), [tab, channelAddress]);
-  const { feed, hasMore, loadMore } = useFeed({ communities, sortType: tab === 'all' ? 'hot' : 'new', postsPerPage: PAGE_SIZE, filter: videoPostsFilter });
+  const result = useFeed({ communities, sortType: tab === 'all' ? 'hot' : 'new', postsPerPage: PAGE_SIZE, filter: videoPostsFilter });
+  const { feed, hasMore, loadMore } = result;
   const videos = feed.filter((candidate) => candidate.cid !== videoCid);
 
   return (
@@ -36,17 +38,19 @@ export const RelatedVideos = ({ channelAddress, channelTitle, videoCid }: Relate
           {t('from_channel', { channel: channelTitle })}
         </button>
       </div>
-      <div className={styles.relatedList}>
-        {videos.map((candidate) => (
-          <VideoCard key={candidate.cid} post={candidate} layout='compact' showChannel={tab === 'all'} />
-        ))}
-        {videos.length === 0 && !hasMore && <p className={styles.relatedEmpty}>{t('no_other_videos')}</p>}
-      </div>
-      {hasMore && videos.length > 0 && (
-        <button type='button' className={styles.showMore} onClick={() => void loadMore()}>
-          {t('show_more')}
-        </button>
-      )}
+      <FeedStatus result={result} channelCount={communities.length}>
+        <div className={styles.relatedList}>
+          {videos.map((candidate) => (
+            <VideoCard key={candidate.cid} post={candidate} layout='compact' showChannel={tab === 'all'} />
+          ))}
+          {videos.length === 0 && !hasMore && <p className={styles.relatedEmpty}>{t('no_other_videos')}</p>}
+        </div>
+        {hasMore && videos.length > 0 && (
+          <button type='button' className={styles.showMore} onClick={() => void loadMore()}>
+            {t('show_more')}
+          </button>
+        )}
+      </FeedStatus>
     </aside>
   );
 };

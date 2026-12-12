@@ -1,0 +1,94 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import Subscriptions from '../subscriptions';
+import { HOME_CHANNELS } from '../../../data/channels';
+
+const { useAccount, useFeed } = vi.hoisted(() => ({ useAccount: vi.fn(), useFeed: vi.fn() }));
+vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useAccount, useFeed }));
+vi.mock('../../../hooks/use-channel', () => ({ useChannel: () => ({}) }));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string, values?: { number?: string }) => (values?.number ? key + ' ' + values.number : key), i18n: { language: 'en' } }),
+}));
+
+const render = () => renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Subscriptions)));
+const post = { cid: 'QmVideo', communityAddress: 'other.bso', link: 'https://example.org/movie.mp4', title: 'Film' };
+const ready = { feed: [], hasMore: false, state: 'succeeded', communityKeysWithUnavailableSort: [], communityKeysWithNewerPosts: [] };
+
+describe('Subscriptions', () => {
+  beforeEach(() => {
+    useAccount.mockReset().mockReturnValue({ id: 'one', subscriptions: ['other.bso'] });
+    useFeed.mockReset().mockReturnValue(ready);
+  });
+
+  it('waits for the account, then offers browsing when there are no subscriptions', () => {
+    useAccount.mockReturnValueOnce(undefined).mockReturnValueOnce({ subscriptions: [] });
+    expect(render()).toContain('loading_videos');
+    const html = render();
+    expect(html).toContain('subscriptions_empty');
+    expect(html).toContain('href="/"');
+    expect(useFeed).not.toHaveBeenCalled();
+  });
+
+  it('loads only the active subscriptions, including raw keys and channels outside Home', () => {
+    const key = HOME_CHANNELS[0].address;
+    useAccount.mockReturnValue({ subscriptions: [key, 'other.bso'] });
+    const html = render();
+    const options = useFeed.mock.calls[0][0];
+    expect(options.communities).toEqual([{ publicKey: key }, { name: 'other.bso' }]);
+    expect(options.sortType).toBe('new');
+    expect(options.filter.filter(post)).toBe(true);
+    expect(options.filter.filter({ ...post, removed: true })).toBe(false);
+    expect(options.filter.filter({ title: 'text only' })).toBe(false);
+    expect(html).toContain('href="/@other.bso"');
+    expect(html).toContain('no_videos_yet');
+  });
+
+  it('distinguishes a terminal first-load failure from retrying peers even when both have more pages', () => {
+    useFeed.mockReturnValueOnce({ ...ready, state: 'failed', hasMore: true }).mockReturnValueOnce({ ...ready, state: 'fetching-ipns', hasMore: true });
+    const failed = render();
+    expect(failed).toContain('try_again');
+    expect(failed).not.toContain('loading_videos');
+    const loading = render();
+    expect(loading).toContain('loading_videos');
+    expect(loading).not.toContain('try_again');
+  });
+
+  it('does not report an empty channel or endless loading when its sort is unavailable', () => {
+    useFeed.mockReturnValue({ ...ready, communityKeysWithUnavailableSort: ['other.bso'] });
+    const html = render();
+    expect(html).toContain('sort_unavailable');
+    expect(html).not.toContain('no_videos_yet');
+    expect(html).not.toContain('loading_videos');
+  });
+
+  it('counts a listed channel and its key once when checking unavailable sorts', () => {
+    const { address, publicKey } = HOME_CHANNELS.find((channel) => channel.publicKey)!;
+    useAccount.mockReturnValue({ subscriptions: [address, publicKey] });
+    useFeed.mockReturnValue({ ...ready, communityKeysWithUnavailableSort: [publicKey] });
+    const html = render();
+    expect(html).toContain('sort_unavailable');
+    expect(html).not.toContain('no_videos_yet');
+
+    useAccount.mockReturnValue({ subscriptions: [address, publicKey, 'other.bso'] });
+    expect(render()).toContain('no_videos_yet');
+  });
+
+  it('keeps partial results, offers new videos and counts distinct sources on the cards', () => {
+    useAccount.mockReturnValue({ subscriptions: ['other.bso', 'silent.bso'] });
+    useFeed.mockReturnValue({
+      ...ready,
+      communityKeysWithUnavailableSort: ['silent.bso'],
+      communityKeysWithNewerPosts: ['other.bso'],
+      feed: [post, { ...post, cid: 'QmTwo', title: 'Second', content: 'Mirrors:\nhttps://example.org/movie.mp4\nhttps://example.net/movie.mp4' }],
+    });
+    const html = render();
+    expect(html).toContain('sort_unavailable');
+    expect(html).toContain('new_videos');
+    expect(html).toContain('href="/@other.bso/v/QmVideo"');
+    expect(html).toContain('one_source');
+    expect(html).toContain('x_sources 2');
+    expect(html).toContain('watch_later · Film');
+  });
+});

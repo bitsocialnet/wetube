@@ -16,8 +16,38 @@
   gap: 32px 16px;
 }
 
-.loading {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
+.unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
   background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.unavailable p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.remove,
+.browse {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 24px;
+  color: var(--ink);
+  font-weight: 600;
+  border: 0;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.remove:hover,
+.browse:hover {
+  background: var(--surface-hover);
 }

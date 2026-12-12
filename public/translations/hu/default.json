@@ -37,7 +37,7 @@
   "page_not_found": "Az oldal nem található",
   "back_to_wetube": "Vissza a WeTube-ra",
   "watch_later_note": "Ebben a böngészőben mentve. A fiókod szinkronizálja őket, amint elérhető lesz a bejelentkezés.",
-  "watch_later_empty": "Nincsenek mentett videók. Ha ide szeretnél menteni egy videót, használd az alatta lévő „{{button}}” gombot.",
+  "watch_later_empty": "A „{{button}}” gombbal menthetsz ide videókat.",
   "loading_video": "Videó betöltése",
   "connecting_to_channel": "Kapcsolódás a csatorna társaihoz…",
   "could_not_load_channel": "Nem sikerült betölteni a csatornát: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Tegyél közzé egy videót a csatornádon: egy címet, egy leírást és a helyeket, ahonnan lejátszható, például YouTube, PeerTube, videofájl vagy IPFS. A WeTube soha nem tárolja magát a videót, és a forrásait később is módosíthatod anélkül, hogy elveszítenéd a hozzászólásokat és kedveléseket.",
   "create_post_description": "Ossz meg szöveget, képet vagy linket a feliratkozóiddal a csatornád Bejegyzések lapján. A csatornádon csak te tehetsz közzé bejegyzést; a nézők hozzászólásokban válaszolnak.",
   "search_with_voice": "Keresés hanggal",
-  "voice_search_unavailable": "A hangalapú keresés még nem érhető el."
+  "voice_search_unavailable": "A hangalapú keresés még nem érhető el.",
+  "feed_failed": "Nem sikerült betölteni ezt a hírfolyamot.",
+  "sort_unavailable": "Egyes csatornákon nem érhető el ez a rendezési mód.",
+  "try_again": "Újrapróbálkozás",
+  "subscriptions_empty": "Iratkozz fel egy csatornára, és itt láthatod a legújabb videóit.",
+  "browse_videos": "Videók böngészése",
+  "new_videos": "Új videók megjelenítése",
+  "one_source": "1 forrás",
+  "remove_watch_later": "Eltávolítás a „Megnézendő” listáról"
 }

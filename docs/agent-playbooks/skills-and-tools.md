@@ -39,7 +39,7 @@ The AI directories use LF line endings through `.gitattributes` so generated tex
 | `readme` | Maintain verified project documentation |
 | `translate` | Generate translations, then apply maps through a single writer |
 | `context7` | Retrieve version-appropriate library documentation |
-| `ui-sdk` | Build interactive components on UI SDK; copied from `vercel-labs/ui` `packages/core/skills/ui-sdk` at `220c1a0`, refresh it when bumping `@ui-sdk/*` |
+| `ui-sdk` | Build interactive components on UI SDK; copied from `skills/ui-sdk` in `@ui-sdk/core@0.1.0-beta.25`, refresh it when bumping `@ui-sdk/*` |
 | `find-skills` | Find additional skills when explicitly requested |
 
 ## Roles and models

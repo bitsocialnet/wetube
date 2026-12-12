@@ -37,7 +37,7 @@
   "page_not_found": "Faqja nuk u gjet",
   "back_to_wetube": "Kthehu te WeTube",
   "watch_later_note": "Ruajtur në këtë shfletues. Llogaria jote do t'i sinkronizojë sapo të ketë identifikim.",
-  "watch_later_empty": "Nuk ka video të ruajtura. Përdor “{{button}}” poshtë një videoje për ta ruajtur këtu.",
+  "watch_later_empty": "Përdor “{{button}}” për të ruajtur video këtu.",
   "loading_video": "Videoja po ngarkohet",
   "connecting_to_channel": "Po lidhet me nyjet e kanalit…",
   "could_not_load_channel": "Ky kanal nuk mund të ngarkohej: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Publiko një video në kanalin tënd: një titull, një përshkrim dhe vendet nga luhet, si YouTube, PeerTube, një skedar video ose IPFS. WeTube nuk e strehon kurrë vetë videon dhe mund t’i ndryshosh burimet më vonë pa humbur komentet dhe pëlqimet.",
   "create_post_description": "Ndaj tekst, një imazh ose një lidhje me abonentët e tu te skeda Postimet e kanalit tënd. Vetëm ti mund të postosh në kanalin tënd; shikuesit përgjigjen te komentet.",
   "search_with_voice": "Kërko me zë",
-  "voice_search_unavailable": "Kërkimi me zë nuk është ende i disponueshëm."
+  "voice_search_unavailable": "Kërkimi me zë nuk është ende i disponueshëm.",
+  "feed_failed": "Kjo prurje nuk mund të ngarkohej.",
+  "sort_unavailable": "Disa kanale nuk e ofrojnë këtë mënyrë renditjeje.",
+  "try_again": "Provo sërish",
+  "subscriptions_empty": "Abonohu në një kanal për të parë këtu videot e tij më të fundit.",
+  "browse_videos": "Shfleto videot",
+  "new_videos": "Shfaq videot e reja",
+  "one_source": "1 burim",
+  "remove_watch_later": "Hiqe nga “Shiko më vonë”"
 }

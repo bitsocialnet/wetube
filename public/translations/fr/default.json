@@ -37,7 +37,7 @@
   "page_not_found": "Page introuvable",
   "back_to_wetube": "Retour à WeTube",
   "watch_later_note": "Enregistrées dans ce navigateur. Votre compte les synchronisera dès que la connexion sera disponible.",
-  "watch_later_empty": "Aucune vidéo enregistrée. Utilisez « {{button}} » sous une vidéo pour l'enregistrer ici.",
+  "watch_later_empty": "Utilisez « {{button}} » pour enregistrer des vidéos ici.",
   "loading_video": "Chargement de la vidéo",
   "connecting_to_channel": "Connexion aux pairs de la chaîne…",
   "could_not_load_channel": "Impossible de charger cette chaîne : {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Publiez une vidéo sur votre chaîne : un titre, une description et les endroits d’où elle est lue, comme YouTube, PeerTube, un fichier vidéo ou IPFS. WeTube n’héberge jamais la vidéo elle-même, et vous pouvez modifier ses sources plus tard sans perdre ses commentaires ni ses J’aime.",
   "create_post_description": "Partagez du texte, une image ou un lien avec vos abonnés dans l’onglet Posts de votre chaîne. Vous seul pouvez publier sur votre chaîne ; les spectateurs répondent dans les commentaires.",
   "search_with_voice": "Rechercher avec la voix",
-  "voice_search_unavailable": "La recherche vocale n’est pas encore disponible."
+  "voice_search_unavailable": "La recherche vocale n’est pas encore disponible.",
+  "feed_failed": "Impossible de charger ce flux.",
+  "sort_unavailable": "Certaines chaînes ne proposent pas ce mode de tri.",
+  "try_again": "Réessayer",
+  "subscriptions_empty": "Abonnez-vous à une chaîne pour voir ses dernières vidéos ici.",
+  "browse_videos": "Parcourir les vidéos",
+  "new_videos": "Afficher les nouvelles vidéos",
+  "one_source": "1 source",
+  "remove_watch_later": "Retirer de la liste « À regarder plus tard »"
 }

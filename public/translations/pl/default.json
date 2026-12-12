@@ -37,7 +37,7 @@
   "page_not_found": "Nie znaleziono strony",
   "back_to_wetube": "Wróć do WeTube",
   "watch_later_note": "Zapisane w tej przeglądarce. Twoje konto zsynchronizuje je, gdy będzie dostępne logowanie.",
-  "watch_later_empty": "Brak zapisanych filmów. Użyj opcji „{{button}}” pod filmem, aby zapisać go tutaj.",
+  "watch_later_empty": "Użyj opcji „{{button}}”, aby zapisać tutaj filmy.",
   "loading_video": "Wczytywanie filmu",
   "connecting_to_channel": "Łączenie z peerami kanału…",
   "could_not_load_channel": "Nie udało się wczytać tego kanału: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Opublikuj film na swoim kanale: tytuł, opis i miejsca, z których jest odtwarzany, takie jak YouTube, PeerTube, plik wideo lub IPFS. WeTube nigdy nie hostuje samego filmu, a jego źródła możesz później zmienić bez utraty komentarzy i polubień.",
   "create_post_description": "Udostępniaj subskrybentom tekst, obraz lub link na karcie Posty swojego kanału. Tylko Ty możesz publikować na swoim kanale; widzowie odpowiadają w komentarzach.",
   "search_with_voice": "Szukaj głosem",
-  "voice_search_unavailable": "Wyszukiwanie głosowe nie jest jeszcze dostępne."
+  "voice_search_unavailable": "Wyszukiwanie głosowe nie jest jeszcze dostępne.",
+  "feed_failed": "Nie udało się wczytać tych treści.",
+  "sort_unavailable": "Niektóre kanały nie oferują tego sposobu sortowania.",
+  "try_again": "Spróbuj ponownie",
+  "subscriptions_empty": "Zasubskrybuj kanał, aby zobaczyć tutaj najnowsze filmy z tego kanału.",
+  "browse_videos": "Przeglądaj filmy",
+  "new_videos": "Pokaż nowe filmy",
+  "one_source": "1 źródło",
+  "remove_watch_later": "Usuń z listy „Do obejrzenia”"
 }

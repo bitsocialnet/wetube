@@ -3,17 +3,7 @@ export const SIDEBAR_PATHS = ['/', '/feed/subscriptions', '/feed/liked', '/feed/
 export type SidebarPath = (typeof SIDEBAR_PATHS)[number];
 
 // Pages that are not built yet, from the sidebar, sign-in and the Create menu; views/planned says what each will do.
-export const PLANNED_PAGE_PATHS = [
-  '/feed/subscriptions',
-  '/feed/liked',
-  '/feed/history',
-  '/categories',
-  '/feed/playlists',
-  '/settings',
-  '/signin',
-  '/upload',
-  '/create-post',
-] as const;
+export const PLANNED_PAGE_PATHS = ['/feed/liked', '/feed/history', '/categories', '/feed/playlists', '/settings', '/signin', '/upload', '/create-post'] as const;
 export type PlannedPagePath = (typeof PLANNED_PAGE_PATHS)[number];
 
 export const REPOSITORY_URL = 'https://github.com/bitsocialnet/wetube';

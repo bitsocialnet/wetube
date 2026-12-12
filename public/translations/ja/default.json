@@ -37,7 +37,7 @@
   "page_not_found": "ページが見つかりません",
   "back_to_wetube": "WeTube に戻る",
   "watch_later_note": "このブラウザに保存されています。ログイン機能の提供後は、アカウントで同期されます。",
-  "watch_later_empty": "保存した動画はありません。動画の下にある「{{button}}」を使うと、ここに保存できます。",
+  "watch_later_empty": "「{{button}}」を使うと、ここに動画を保存できます。",
   "loading_video": "動画を読み込んでいます",
   "connecting_to_channel": "チャンネルのピアに接続しています…",
   "could_not_load_channel": "このチャンネルを読み込めませんでした: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "チャンネルに動画を公開します。タイトル、説明、そして YouTube、PeerTube、動画ファイル、IPFS など再生元の場所を指定します。WeTube が動画そのものをホストすることはなく、あとからコメントや高評価を失わずにソースを変更できます。",
   "create_post_description": "チャンネルの［投稿］タブで、テキスト、画像、リンクを登録者と共有します。チャンネルに投稿できるのはあなただけで、視聴者はコメントで返信します。",
   "search_with_voice": "音声で検索",
-  "voice_search_unavailable": "音声検索はまだ利用できません。"
+  "voice_search_unavailable": "音声検索はまだ利用できません。",
+  "feed_failed": "このフィードを読み込めませんでした。",
+  "sort_unavailable": "一部のチャンネルではこの並べ替え方法を利用できません。",
+  "try_again": "再試行",
+  "subscriptions_empty": "チャンネルに登録すると、そのチャンネルの最新動画がここに表示されます。",
+  "browse_videos": "動画を探す",
+  "new_videos": "新しい動画を表示",
+  "one_source": "ソース 1 件",
+  "remove_watch_later": "「後で見る」から削除"
 }
