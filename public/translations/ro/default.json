@@ -37,7 +37,7 @@
   "page_not_found": "Pagina nu a fost găsită",
   "back_to_wetube": "Înapoi la WeTube",
   "watch_later_note": "Salvate în acest browser. Contul dumneavoastră le va sincroniza după ce va fi disponibilă conectarea.",
-  "watch_later_empty": "Niciun videoclip salvat. Folosiți „{{button}}” sub un videoclip pentru a-l salva aici.",
+  "watch_later_empty": "Folosiți „{{button}}” pentru a salva videoclipuri aici.",
   "loading_video": "Se încarcă videoclipul",
   "connecting_to_channel": "Se conectează la nodurile canalului…",
   "could_not_load_channel": "Canalul nu a putut fi încărcat: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Publică un videoclip pe canalul tău: un titlu, o descriere și locurile de unde se redă, cum ar fi YouTube, PeerTube, un fișier video sau IPFS. WeTube nu găzduiește niciodată videoclipul în sine și îi poți schimba sursele mai târziu fără să pierzi comentariile și aprecierile.",
   "create_post_description": "Distribuie text, o imagine sau un link abonaților tăi în fila Postări a canalului. Numai tu poți posta pe canalul tău; spectatorii răspund în comentarii.",
   "search_with_voice": "Caută cu vocea",
-  "voice_search_unavailable": "Căutarea vocală nu este încă disponibilă."
+  "voice_search_unavailable": "Căutarea vocală nu este încă disponibilă.",
+  "feed_failed": "Acest flux nu a putut fi încărcat.",
+  "sort_unavailable": "Unele canale nu oferă această opțiune de sortare.",
+  "try_again": "Încercați din nou",
+  "subscriptions_empty": "Abonați-vă la un canal pentru a vedea aici cele mai recente videoclipuri ale acestuia.",
+  "browse_videos": "Explorați videoclipurile",
+  "new_videos": "Afișați videoclipurile noi",
+  "one_source": "1 sursă",
+  "remove_watch_later": "Elimină din lista „Vizionează mai târziu”"
 }

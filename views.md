@@ -53,4 +53,4 @@ Views meet the chain through money. If ads or revenue sharing ever pay per view,
 
 ## Until Then
 
-Cards and the watch page show "? views". The count is a placeholder, not a zero.
+WeTube hides view counts until a provider supplies them. Cards show the number of distinct playback sources listed for each video and when it was posted.

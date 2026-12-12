@@ -10,7 +10,7 @@ import { SignInPrompt } from '../../components/sign-in-prompt';
 import { SubscribeButton } from '../../components/subscribe-button';
 import { useChannel } from '../../hooks/use-channel';
 import { useFormat } from '../../hooks/use-format';
-import { useWatchLater } from '../../hooks/use-watch-later';
+import { useIsSaved } from '../../hooks/use-watch-later';
 import { channelPath, getChannelAddressFromHandle, getChannelIdentifier, shortAddress } from '../../lib/channels';
 import { copyText } from '../../lib/clipboard';
 import { getVideo } from '../../lib/video-sources';
@@ -45,7 +45,7 @@ const Watch = () => {
   const post = useComment({ commentCid: videoCid, community });
   const channel = useChannel(channelAddress);
   const video = useMemo(() => getVideo(post), [post]);
-  const savedForLater = useWatchLater().some((saved) => saved.cid === videoCid);
+  const savedForLater = useIsSaved(videoCid);
   const loaded = Boolean(post.timestamp);
   const channelTitle = channel.title || shortAddress(channelAddress);
 
@@ -69,14 +69,8 @@ const Watch = () => {
               <div className={styles.owner}>
                 <Link to={channelPath(channelAddress)} className={styles.ownerLink}>
                   <ChannelAvatar address={channelAddress} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} size={40} />
-                  <span className={styles.ownerText}>
-                    <span className={styles.ownerName} title={channelAddress}>
-                      {channelTitle}
-                    </span>
-                    {/* Bitsocial has no subscriber count yet: a subscription is a list kept by each account. */}
-                    <span className={styles.ownerSubscribers} title={t('subscribers_unavailable')}>
-                      {t('unknown_subscribers')}
-                    </span>
+                  <span className={styles.ownerName} title={channelAddress}>
+                    {channelTitle}
                   </span>
                 </Link>
                 <SubscribeButton channelAddress={channelAddress} channelTitle={channelTitle} />

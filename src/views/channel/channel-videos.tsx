@@ -20,7 +20,7 @@ export const ChannelVideos = ({ channelAddress, communities }: ChannelVideosProp
   const { t } = useTranslation();
   const labels: Record<Sort, string> = { new: t('latest'), topAll: t('popular') };
   const [sort, setSort] = useState<Sort>('new');
-  const { feed, hasMore, loadMore } = useFeed({ communities, sortType: sort, postsPerPage: 24, filter: videoPostsFilter });
+  const result = useFeed({ communities, sortType: sort, postsPerPage: 24, filter: videoPostsFilter });
 
   return (
     <>
@@ -31,7 +31,14 @@ export const ChannelVideos = ({ channelAddress, communities }: ChannelVideosProp
           </button>
         ))}
       </div>
-      <VideoGrid key={`${channelAddress}:${sort}`} posts={feed} hasMore={hasMore} loadMore={loadMore} showChannel={false} emptyMessage={t('channel_no_videos')} />
+      <VideoGrid
+        key={`${channelAddress}:${sort}`}
+        result={result}
+        channelCount={1}
+        showNewVideos={sort === 'new'}
+        showChannel={false}
+        emptyMessage={t('channel_no_videos')}
+      />
     </>
   );
 };

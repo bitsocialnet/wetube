@@ -37,7 +37,7 @@
   "page_not_found": "Sivua ei löytynyt",
   "back_to_wetube": "Takaisin WeTubeen",
   "watch_later_note": "Tallennettu tähän selaimeen. Tilisi synkronoi ne, kun kirjautuminen on käytettävissä.",
-  "watch_later_empty": "Ei tallennettuja videoita. Tallenna video tänne valitsemalla sen alta ”{{button}}”.",
+  "watch_later_empty": "Voit tallentaa videoita tänne valitsemalla ”{{button}}”.",
   "loading_video": "Ladataan videota",
   "connecting_to_channel": "Yhdistetään kanavan vertaisiin…",
   "could_not_load_channel": "Kanavaa ei voitu ladata: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Julkaise video kanavallasi: otsikko, kuvaus ja paikat, joista se toistetaan, kuten YouTube, PeerTube, videotiedosto tai IPFS. WeTube ei koskaan isännöi itse videota, ja voit myöhemmin vaihtaa sen lähteitä menettämättä kommentteja ja tykkäyksiä.",
   "create_post_description": "Jaa tekstiä, kuva tai linkki tilaajillesi kanavasi Julkaisut-välilehdellä. Vain sinä voit julkaista kanavallasi; katsojat vastaavat kommenteissa.",
   "search_with_voice": "Hae puheella",
-  "voice_search_unavailable": "Puhehaku ei ole vielä käytettävissä."
+  "voice_search_unavailable": "Puhehaku ei ole vielä käytettävissä.",
+  "feed_failed": "Tätä syötettä ei voitu ladata.",
+  "sort_unavailable": "Kaikilla kanavilla ei ole tätä lajitteluvaihtoehtoa.",
+  "try_again": "Yritä uudelleen",
+  "subscriptions_empty": "Tilaa kanava, niin näet sen uusimmat videot täällä.",
+  "browse_videos": "Selaa videoita",
+  "new_videos": "Näytä uudet videot",
+  "one_source": "1 lähde",
+  "remove_watch_later": "Poista Katso myöhemmin ‑listalta"
 }

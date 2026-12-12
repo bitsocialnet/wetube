@@ -1,5 +1,5 @@
 import { useId, useState, type RefObject } from 'react';
-import { AtSign, CalendarDays, Check, Copy, PlaySquare, UsersRound, X } from 'lucide-react';
+import { AtSign, CalendarDays, Check, Copy, PlaySquare, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useFormat } from '../../hooks/use-format';
 import { copyText } from '../../lib/clipboard';
@@ -70,14 +70,12 @@ export const ChannelAbout = ({ dialogRef, channelAddress, title, description, cr
             <span className={styles.aboutAddress}>{channelAddress}</span>
             <CopyAddressButton address={channelAddress} />
           </li>
-          <li>
-            <UsersRound size={20} aria-hidden='true' />
-            <span title={t('subscribers_unavailable')}>{t('unknown_subscribers')}</span>
-          </li>
-          <li>
-            <PlaySquare size={20} aria-hidden='true' />
-            <span>{videoCount === undefined ? t('unknown_videos') : videoCount === 1 ? t('one_video') : t('x_videos', { number: count(videoCount) })}</span>
-          </li>
+          {videoCount !== undefined && (
+            <li>
+              <PlaySquare size={20} aria-hidden='true' />
+              <span>{videoCount === 1 ? t('one_video') : t('x_videos', { number: count(videoCount) })}</span>
+            </li>
+          )}
           {createdAt ? (
             <li>
               <CalendarDays size={20} aria-hidden='true' />

@@ -37,7 +37,7 @@
   "page_not_found": "Pagina niet gevonden",
   "back_to_wetube": "Terug naar WeTube",
   "watch_later_note": "Opgeslagen in deze browser. Je account synchroniseert ze zodra inloggen beschikbaar is.",
-  "watch_later_empty": "Geen opgeslagen video's. Gebruik ‘{{button}}’ onder een video om hem hier op te slaan.",
+  "watch_later_empty": "Gebruik ‘{{button}}’ om hier video's op te slaan.",
   "loading_video": "Video laden",
   "connecting_to_channel": "Verbinden met de peers van het kanaal…",
   "could_not_load_channel": "Kan dit kanaal niet laden: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Publiceer een video op je kanaal: een titel, een beschrijving en de plekken waarvandaan hij wordt afgespeeld, zoals YouTube, PeerTube, een videobestand of IPFS. WeTube host de video zelf nooit, en je kunt de bronnen later wijzigen zonder de reacties en likes kwijt te raken.",
   "create_post_description": "Deel tekst, een afbeelding of een link met je abonnees op het tabblad Posts van je kanaal. Alleen jij kunt op je kanaal posten; kijkers reageren in de reacties.",
   "search_with_voice": "Zoeken met je stem",
-  "voice_search_unavailable": "Gesproken zoeken is nog niet beschikbaar."
+  "voice_search_unavailable": "Gesproken zoeken is nog niet beschikbaar.",
+  "feed_failed": "Kan deze feed niet laden.",
+  "sort_unavailable": "Sommige kanalen bieden deze sorteervolgorde niet aan.",
+  "try_again": "Opnieuw proberen",
+  "subscriptions_empty": "Abonneer je op een kanaal om hier de nieuwste video's van dat kanaal te zien.",
+  "browse_videos": "Video's verkennen",
+  "new_videos": "Nieuwe video's weergeven",
+  "one_source": "1 bron",
+  "remove_watch_later": "Verwijderen uit ‘Later bekijken’"
 }

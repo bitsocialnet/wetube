@@ -21,9 +21,8 @@ export const VideoDescription = ({ post, video }: VideoDescriptionProps) => {
   return (
     <div className={styles.description} data-expanded={expanded || undefined}>
       <p className={styles.descriptionMeta}>
-        <span title={t('views_unavailable')}>{t('unknown_views')}</span>
         {post.timestamp ? <span>{timeAgo(post.timestamp)}</span> : null}
-        {video.sources.length > 1 && <span>{t('mirrored_on_hosts', { number: count(video.sources.length) })}</span>}
+        {video.sources.length > 1 && <span>{t('x_sources', { number: count(video.sources.length) })}</span>}
       </p>
       {video.description && (
         <p className={styles.descriptionText} data-clamped={!expanded || undefined} dir='auto'>

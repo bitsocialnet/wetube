@@ -4,7 +4,7 @@ import { HOME_CHANNELS } from '../data/channels';
 /** A channel address from a route or a post, as the identifier the Bitsocial hooks expect. */
 export const getChannelIdentifier = (address: string): CommunityIdentifier => {
   const listed = HOME_CHANNELS.find((channel) => channel.address === address || channel.publicKey === address);
-  if (listed) return listed.publicKey ? { name: listed.address, publicKey: listed.publicKey } : { name: listed.address };
+  if (listed?.publicKey) return { name: listed.address, publicKey: listed.publicKey };
   return address.includes('.') ? { name: address } : { publicKey: address };
 };
 

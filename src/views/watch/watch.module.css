@@ -55,23 +55,12 @@
   min-width: 0;
 }
 
-.ownerText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
 .ownerName {
   font-size: 16px;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.ownerSubscribers {
-  color: var(--muted);
-  font-size: 12px;
 }
 
 .actions {

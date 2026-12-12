@@ -37,7 +37,7 @@
   "page_not_found": "Siden blev ikke fundet",
   "back_to_wetube": "Tilbage til WeTube",
   "watch_later_note": "Gemt i denne browser. Din konto synkroniserer dem, når login er tilgængeligt.",
-  "watch_later_empty": "Ingen gemte videoer. Brug “{{button}}” under en video for at gemme den her.",
+  "watch_later_empty": "Brug “{{button}}” for at gemme videoer her.",
   "loading_video": "Indlæser video",
   "connecting_to_channel": "Opretter forbindelse til kanalens peers…",
   "could_not_load_channel": "Kanalen kunne ikke indlæses: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Udgiv en video på din kanal: en titel, en beskrivelse og de steder, den afspilles fra, f.eks. YouTube, PeerTube, en videofil eller IPFS. WeTube hoster aldrig selve videoen, og du kan senere ændre dens kilder uden at miste kommentarer og likes.",
   "create_post_description": "Del tekst, et billede eller et link med dine abonnenter under fanen Opslag på din kanal. Kun du kan slå op på din kanal; seerne svarer i kommentarerne.",
   "search_with_voice": "Søg med din stemme",
-  "voice_search_unavailable": "Stemmesøgning er ikke tilgængelig endnu."
+  "voice_search_unavailable": "Stemmesøgning er ikke tilgængelig endnu.",
+  "feed_failed": "Dette feed kunne ikke indlæses.",
+  "sort_unavailable": "Nogle kanaler tilbyder ikke denne sortering.",
+  "try_again": "Prøv igen",
+  "subscriptions_empty": "Abonner på en kanal for at se dens seneste videoer her.",
+  "browse_videos": "Gå på opdagelse i videoer",
+  "new_videos": "Vis nye videoer",
+  "one_source": "1 kilde",
+  "remove_watch_later": "Fjern fra “Se senere”"
 }

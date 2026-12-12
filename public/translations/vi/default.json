@@ -37,7 +37,7 @@
   "page_not_found": "Không tìm thấy trang",
   "back_to_wetube": "Quay lại WeTube",
   "watch_later_note": "Đã lưu trong trình duyệt này. Tài khoản của bạn sẽ đồng bộ hóa các video này khi có tính năng đăng nhập.",
-  "watch_later_empty": "Không có video nào đã lưu. Hãy dùng “{{button}}” bên dưới video để lưu video đó vào đây.",
+  "watch_later_empty": "Hãy dùng “{{button}}” để lưu video vào đây.",
   "loading_video": "Đang tải video",
   "connecting_to_channel": "Đang kết nối với các nút ngang hàng của kênh…",
   "could_not_load_channel": "Không thể tải kênh này: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Đăng video lên kênh của bạn: tiêu đề, nội dung mô tả và những nơi phát video, chẳng hạn YouTube, PeerTube, tệp video hoặc IPFS. WeTube không bao giờ tự lưu trữ video, và sau này bạn có thể thay đổi nguồn mà không mất bình luận và lượt thích.",
   "create_post_description": "Chia sẻ văn bản, hình ảnh hoặc đường liên kết với người đăng ký trong thẻ Bài đăng của kênh. Chỉ bạn mới có thể đăng trên kênh của mình; người xem trả lời trong phần bình luận.",
   "search_with_voice": "Tìm kiếm bằng giọng nói",
-  "voice_search_unavailable": "Tính năng tìm kiếm bằng giọng nói chưa có."
+  "voice_search_unavailable": "Tính năng tìm kiếm bằng giọng nói chưa có.",
+  "feed_failed": "Không thể tải bảng tin này.",
+  "sort_unavailable": "Một số kênh không hỗ trợ cách sắp xếp này.",
+  "try_again": "Thử lại",
+  "subscriptions_empty": "Đăng ký một kênh để xem các video mới nhất của kênh đó tại đây.",
+  "browse_videos": "Khám phá video",
+  "new_videos": "Hiện video mới",
+  "one_source": "1 nguồn",
+  "remove_watch_later": "Xóa khỏi “Xem sau”"
 }

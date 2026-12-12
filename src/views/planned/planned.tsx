@@ -8,7 +8,6 @@ const Planned = () => {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const pages: Record<PlannedPagePath, { title: string; description: string }> = {
-    '/feed/subscriptions': { title: t('subscriptions'), description: t('subscriptions_description') },
     '/feed/liked': { title: t('liked_videos'), description: t('liked_videos_description') },
     '/feed/history': { title: t('history'), description: t('history_description') },
     '/categories': { title: t('categories'), description: t('categories_description') },

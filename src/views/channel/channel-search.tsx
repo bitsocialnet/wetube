@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useFeed, type CommunityIdentifier } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
+import { FeedStatus } from '../../components/feed-status';
 import { PostCard } from '../../components/post-card';
 import { VideoCard } from '../../components/video-card';
 import { useLoadMore } from '../../hooks/use-load-more';
@@ -16,23 +17,28 @@ interface ChannelSearchProps {
 const SearchResults = ({ communities, query }: ChannelSearchProps) => {
   const { t } = useTranslation();
   const filter = useMemo(() => channelSearchFilter(query), [query]);
-  const { feed, hasMore, loadMore } = useFeed({ communities, sortType: 'new', postsPerPage: 20, filter });
+  const result = useFeed({ communities, sortType: 'new', postsPerPage: 20, filter });
+  const { feed, hasMore, loadMore } = result;
   const sentinelRef = useLoadMore(hasMore, loadMore);
 
-  if (feed.length === 0 && !hasMore) return <p className={styles.empty}>{t('no_channel_results', { query })}</p>;
-
   return (
-    <div className={styles.results}>
-      {feed.map((post) =>
-        isPlayableVideoPost(post) ? <VideoCard key={post.cid} post={post} layout='list' showChannel={false} /> : <PostCard key={post.cid} post={post} />,
+    <FeedStatus result={result} channelCount={1}>
+      {feed.length === 0 && !hasMore ? (
+        <p className={styles.empty}>{t('no_channel_results', { query })}</p>
+      ) : (
+        <div className={styles.results}>
+          {feed.map((post) =>
+            isPlayableVideoPost(post) ? <VideoCard key={post.cid} post={post} layout='list' showChannel={false} /> : <PostCard key={post.cid} post={post} />,
+          )}
+          {feed.length === 0 && (
+            <p className={styles.loading} role='status'>
+              {t('searching_channel')}
+            </p>
+          )}
+          {hasMore && <div key={feed.length} ref={sentinelRef} className={styles.sentinel} />}
+        </div>
       )}
-      {feed.length === 0 && (
-        <p className={styles.loading} role='status'>
-          {t('searching_channel')}
-        </p>
-      )}
-      {hasMore && <div key={feed.length} ref={sentinelRef} className={styles.sentinel} />}
-    </div>
+    </FeedStatus>
   );
 };
 

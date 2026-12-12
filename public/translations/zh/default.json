@@ -37,7 +37,7 @@
   "page_not_found": "找不到页面",
   "back_to_wetube": "返回 WeTube",
   "watch_later_note": "已保存在此浏览器中。登录功能推出后，你的账号会同步这些视频。",
-  "watch_later_empty": "没有已保存的视频。使用视频下方的“{{button}}”即可将视频保存到这里。",
+  "watch_later_empty": "使用“{{button}}”即可将视频保存到这里。",
   "loading_video": "正在加载视频",
   "connecting_to_channel": "正在连接频道的节点…",
   "could_not_load_channel": "无法加载此频道：{{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "在你的频道发布视频：填写标题、说明，以及视频的播放来源，例如 YouTube、PeerTube、视频文件或 IPFS。WeTube 从不托管视频本身，之后你可以更改视频来源，而不会丢失评论和点赞。",
   "create_post_description": "在频道的“帖子”标签页中与订阅者分享文字、图片或链接。只有你可以在自己的频道发帖，观众在评论中回复。",
   "search_with_voice": "语音搜索",
-  "voice_search_unavailable": "语音搜索暂不可用。"
+  "voice_search_unavailable": "语音搜索暂不可用。",
+  "feed_failed": "无法加载此动态消息流。",
+  "sort_unavailable": "部分频道不支持这种排序方式。",
+  "try_again": "重试",
+  "subscriptions_empty": "订阅频道后，即可在此看到该频道的最新视频。",
+  "browse_videos": "浏览视频",
+  "new_videos": "显示新视频",
+  "one_source": "1 个来源",
+  "remove_watch_later": "从“稍后观看”中移除"
 }

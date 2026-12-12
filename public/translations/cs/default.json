@@ -37,7 +37,7 @@
   "page_not_found": "Stránka nenalezena",
   "back_to_wetube": "Zpět na WeTube",
   "watch_later_note": "Uloženo v tomto prohlížeči. Jakmile bude k dispozici přihlášení, váš účet je synchronizuje.",
-  "watch_later_empty": "Žádná uložená videa. Video sem uložíte pomocí tlačítka „{{button}}“ pod ním.",
+  "watch_later_empty": "Videa sem uložíte pomocí tlačítka „{{button}}“.",
   "loading_video": "Načítání videa",
   "connecting_to_channel": "Připojování k peerům kanálu…",
   "could_not_load_channel": "Tento kanál nelze načíst: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Zveřejněte na svém kanálu video: název, popis a místa, odkud se přehrává, například YouTube, PeerTube, videosoubor nebo IPFS. WeTube samotné video nikdy nehostuje a jeho zdroje můžete později změnit, aniž byste přišli o komentáře a To se mi líbí.",
   "create_post_description": "Sdílejte se svými odběrateli text, obrázek nebo odkaz na kartě Příspěvky svého kanálu. Na vašem kanálu můžete přispívat jen vy; diváci odpovídají v komentářích.",
   "search_with_voice": "Hledat hlasem",
-  "voice_search_unavailable": "Hlasové vyhledávání zatím není k dispozici."
+  "voice_search_unavailable": "Hlasové vyhledávání zatím není k dispozici.",
+  "feed_failed": "Tento přehled se nepodařilo načíst.",
+  "sort_unavailable": "Některé kanály tento způsob řazení nenabízejí.",
+  "try_again": "Zkusit znovu",
+  "subscriptions_empty": "Začněte odebírat kanál a tady uvidíte jeho nejnovější videa.",
+  "browse_videos": "Procházet videa",
+  "new_videos": "Zobrazit nová videa",
+  "one_source": "1 zdroj",
+  "remove_watch_later": "Odebrat ze seznamu „Na později“"
 }

@@ -1,5 +1,6 @@
 import { useFeed, type CommunityIdentifier } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
+import { FeedStatus } from '../../components/feed-status';
 import { PostCard } from '../../components/post-card';
 import { VideoCard } from '../../components/video-card';
 import { feedPostsFilter } from '../../lib/channel-posts';
@@ -22,12 +23,11 @@ export const ChannelHome = ({ channelAddress, communities }: ChannelHomeProps) =
   const posts = useFeed({ communities, sortType: 'new', postsPerPage: 6, filter: feedPostsFilter });
   const loadingVideos = videos.feed.length === 0 && videos.hasMore;
 
-  if (videos.feed.length === 0 && !videos.hasMore && posts.feed.length === 0 && !posts.hasMore) {
-    return <p className={styles.empty}>{t('channel_no_videos_or_posts')}</p>;
-  }
+  const empty = videos.feed.length === 0 && !videos.hasMore && posts.feed.length === 0 && !posts.hasMore;
 
   return (
-    <>
+    <FeedStatus result={videos} channelCount={1}>
+      {empty && <p className={styles.empty}>{t('channel_no_videos_or_posts')}</p>}
       {(videos.feed.length > 0 || loadingVideos) && (
         <Shelf title={t('videos')} to={channelSectionPath(channelAddress, 'videos')} variant='videos'>
           {videos.feed.map((post) => (
@@ -53,6 +53,6 @@ export const ChannelHome = ({ channelAddress, communities }: ChannelHomeProps) =
           ))}
         </Shelf>
       )}
-    </>
+    </FeedStatus>
   );
 };

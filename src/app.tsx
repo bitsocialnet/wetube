@@ -9,6 +9,7 @@ import Home from './views/home';
 import NotFound from './views/not-found';
 import Planned from './views/planned';
 import Post from './views/post';
+import Subscriptions from './views/subscriptions';
 import Watch from './views/watch';
 import WatchLater from './views/watch-later';
 import styles from './app.module.css';
@@ -71,6 +72,7 @@ const App = () => {
         <main className={styles.main} data-watch={onWatchPage || undefined}>
           <Routes>
             <Route path='/' element={<Home />} />
+            <Route path='/feed/subscriptions' element={<Subscriptions />} />
             <Route path='/feed/watch-later' element={<WatchLater />} />
             {PLANNED_PAGE_PATHS.map((path) => (
               <Route key={path} path={path} element={<Planned />} />

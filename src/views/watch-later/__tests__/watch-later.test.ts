@@ -27,6 +27,7 @@ describe('Watch Later', () => {
 
     expect(html).toContain('could_not_load_video videos-posting.ETH');
     expect(html).not.toContain('loading_video');
+    expect(html).toContain('remove_watch_later');
     expect(useComment).toHaveBeenCalledWith(undefined);
   });
 
@@ -35,8 +36,17 @@ describe('Watch Later', () => {
     expect(renderToStaticMarkup(createElement(WatchLater))).toContain('loading_video');
     expect(useComment).toHaveBeenCalledWith({ commentCid: cid, community: { name: 'other-channel.bso' }, autoUpdate: false });
 
-    useComment.mockReturnValue({ timestamp: 123 });
+    useComment.mockReturnValue({ timestamp: 123, link: 'https://video.example/test.mp4' });
     expect(renderToStaticMarkup(createElement(WatchLater))).toContain('loaded video');
+  });
+
+  it('lets the viewer remove a saved post that lost its playable sources', () => {
+    save('other-channel.bso');
+    useComment.mockReturnValue({ timestamp: 123 });
+    const html = renderToStaticMarkup(createElement(WatchLater));
+    expect(html).toContain('no_playable_source');
+    expect(html).toContain('remove_watch_later');
+    expect(html).not.toContain('loaded video');
   });
 
   it('shows a load error when the current channel lookup fails', () => {

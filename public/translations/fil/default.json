@@ -37,7 +37,7 @@
   "page_not_found": "Hindi nakita ang page",
   "back_to_wetube": "Bumalik sa WeTube",
   "watch_later_note": "Naka-save sa browser na ito. Masi-sync ng account mo ang mga ito kapag may sign-in na.",
-  "watch_later_empty": "Walang naka-save na video. Gamitin ang “{{button}}” sa ilalim ng isang video para i-save ito rito.",
+  "watch_later_empty": "Gamitin ang “{{button}}” para mag-save ng mga video rito.",
   "loading_video": "Nilo-load ang video",
   "connecting_to_channel": "Kumokonekta sa mga peer ng channel…",
   "could_not_load_channel": "Hindi ma-load ang channel na ito: {{error}}",
@@ -199,5 +199,13 @@
   "upload_video_description": "Mag-publish ng video sa iyong channel: isang pamagat, isang paglalarawan at ang mga lugar kung saan ito nagpe-play, gaya ng YouTube, PeerTube, isang video file o IPFS. Hindi kailanman hino-host ng WeTube ang video mismo, at puwede mong palitan ang mga source nito sa ibang pagkakataon nang hindi nawawala ang mga komento at like nito.",
   "create_post_description": "Magbahagi ng text, larawan o link sa iyong mga subscriber sa tab na Mga Post ng iyong channel. Ikaw lang ang puwedeng mag-post sa iyong channel; sumasagot ang mga manonood sa mga komento.",
   "search_with_voice": "Maghanap gamit ang iyong boses",
-  "voice_search_unavailable": "Hindi pa available ang paghahanap gamit ang boses."
+  "voice_search_unavailable": "Hindi pa available ang paghahanap gamit ang boses.",
+  "feed_failed": "Hindi ma-load ang feed na ito.",
+  "sort_unavailable": "Hindi available sa ilang channel ang ganitong paraan ng pag-sort.",
+  "try_again": "Subukan ulit",
+  "subscriptions_empty": "Mag-subscribe sa isang channel para makita rito ang mga pinakabagong video nito.",
+  "browse_videos": "Mag-browse ng mga video",
+  "new_videos": "Ipakita ang mga bagong video",
+  "one_source": "1 pinagmulan",
+  "remove_watch_later": "Alisin sa “Panoorin sa ibang pagkakataon”"
 }

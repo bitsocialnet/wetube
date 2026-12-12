@@ -1,0 +1,68 @@
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { useAccount, useFeed } from '@bitsocial/bitsocial-react-hooks';
+import { Users } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { ChannelAvatar } from '../../components/channel-avatar';
+import { VideoGrid } from '../../components/video-grid';
+import { useChannel } from '../../hooks/use-channel';
+import { channelPath, getChannelIdentifier, shortAddress } from '../../lib/channels';
+import { videoPostsFilter } from '../../lib/video-sources';
+import styles from './subscriptions.module.css';
+
+const ChannelLink = ({ address }: { address: string }) => {
+  const channel = useChannel(address, { onlyIfCached: true });
+  const title = channel.title || shortAddress(address);
+  return (
+    <Link className={styles.channel} to={channelPath(address)} title={address}>
+      <ChannelAvatar address={address} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} size={56} />
+      <span dir='auto'>{title}</span>
+    </Link>
+  );
+};
+
+const SubscribedVideos = ({ addresses }: { addresses: string[] }) => {
+  const { t } = useTranslation();
+  const communities = useMemo(() => addresses.map(getChannelIdentifier), [addresses]);
+  const result = useFeed({ communities, sortType: 'new', postsPerPage: 24, filter: videoPostsFilter });
+  return (
+    <>
+      <nav className={styles.channels} aria-label={t('subscriptions')}>
+        {addresses.map((address) => (
+          <ChannelLink key={address} address={address} />
+        ))}
+      </nav>
+      <h2 className={styles.latest}>{t('latest')}</h2>
+      <VideoGrid result={result} channelCount={communities.length} showNewVideos emptyMessage={t('no_videos_yet')} />
+    </>
+  );
+};
+
+const Subscriptions = () => {
+  const { t } = useTranslation();
+  const account = useAccount();
+  const addresses: string[] | undefined = account?.subscriptions;
+
+  return (
+    <section>
+      <h1 className={styles.title}>{t('subscriptions')}</h1>
+      {!account ? (
+        <p className={styles.message} role='status'>
+          {t('loading_videos')}
+        </p>
+      ) : addresses?.length ? (
+        <SubscribedVideos key={account.id} addresses={addresses} />
+      ) : (
+        <div className={styles.empty}>
+          <Users size={52} strokeWidth={1.5} aria-hidden='true' />
+          <p className={styles.message}>{t('subscriptions_empty')}</p>
+          <Link className={styles.browse} to='/'>
+            {t('browse_videos')}
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default Subscriptions;
