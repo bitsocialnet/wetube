@@ -10,6 +10,8 @@ WeTube is part of [Phase 5 of the Bitsocial master plan](https://bitsocial.net/#
 
 The client is a static React app using the same stack as 5chan: Vite, TypeScript, `@bitsocial/bitsocial-react-hooks` and pkc-js running in the browser. Agents working on it follow [AGENTS.md](AGENTS.md), the same workflow as the other Bitsocial clients.
 
+Use Node 22.24.0 (see `.nvmrc`) and Corepack.
+
 ```sh
 corepack yarn install
 corepack yarn start   # https://wetube.localhost through Portless; PORTLESS=0 serves http://localhost:5180
