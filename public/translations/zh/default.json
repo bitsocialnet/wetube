@@ -220,5 +220,11 @@
   "optional": "可选的",
   "remove": "删除",
   "submit": "提交",
-  "upload_failed": "上传失败"
+  "upload_failed": "上传失败",
+  "bug_images_service": "Forge Images",
+  "bug_images_url": "Forge Images URL",
+  "bug_images_example": "https://forgeimg.net/…",
+  "bug_spamblocker": "Bitsocial SpamBlocker",
+  "bug_receipt_service": "Seedit",
+  "bug_connection": "无法连接到 Bitsocial。请重试。"
 }

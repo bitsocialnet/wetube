@@ -220,5 +220,11 @@
   "optional": "isteğe bağlı",
   "remove": "Kaldır",
   "submit": "Gönder",
-  "upload_failed": "Yükleme başarısız"
+  "upload_failed": "Yükleme başarısız",
+  "bug_images_service": "Forge Images",
+  "bug_images_url": "Forge Images URL",
+  "bug_images_example": "https://forgeimg.net/…",
+  "bug_spamblocker": "Bitsocial SpamBlocker",
+  "bug_receipt_service": "Seedit",
+  "bug_connection": "Bitsocial’a bağlanılamadı. Lütfen tekrar dene."
 }

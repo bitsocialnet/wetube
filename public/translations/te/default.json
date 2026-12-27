@@ -220,5 +220,11 @@
   "optional": "ఐచ్ఛికం",
   "remove": "తొలగించు",
   "submit": "సబ్మిట్",
-  "upload_failed": "అప్‌లోడ్ విఫలమైంది"
+  "upload_failed": "అప్‌లోడ్ విఫలమైంది",
+  "bug_images_service": "Forge Images",
+  "bug_images_url": "Forge Images URL",
+  "bug_images_example": "https://forgeimg.net/…",
+  "bug_spamblocker": "Bitsocial SpamBlocker",
+  "bug_receipt_service": "Seedit",
+  "bug_connection": "Bitsocialకు కనెక్ట్ కాలేదు. మళ్లీ ప్రయత్నించండి."
 }

@@ -1,15 +1,18 @@
+import { useBugReportStore, type Draft } from '../stores/use-bug-report-store';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { getDetails, makeReport } from '../lib/bug-report';
+import { getDetails, inbox, makeReport } from '../lib/bug-report';
 import { publishReport, spamOrigin, type Check, type Receipt } from '../lib/bug-report-publish';
 import { canonicalScreenshot, screenshotTypes, sitekey, uploadScreenshots, validScreenshots } from '../lib/bug-report-images';
 import { connectReporter } from '../lib/report-client';
 import './bug-report-base.css';
 import styles from './bug-report.module.css';
-import { Dialog, DialogTitle, DialogContent, DialogClose } from '@ui-sdk/react/dialog';
+import { Dialog, DialogBackdrop, DialogTitle, DialogContent, DialogClose } from '@ui-sdk/react/dialog';
 import i18next from 'i18next';
 import { Trans } from 'react-i18next';
 const t = (key: keyof typeof import('../../public/translations/en/default.json')) => i18next.t(key);
+
+const reportsUrl = 'https://seedit.app/#/s/' + inbox;
 
 type Challenge = { check: Check; answer: (value: string) => void };
 type State = { kind: 'edit'; error?: string } | { kind: 'sending' } | { kind: 'check'; challenge: Challenge } | { kind: 'done'; receipt: Receipt };
@@ -57,15 +60,12 @@ const CommunityCheck = ({ check, answer }: Challenge) => {
   // Only the pinned, cross-origin SpamBlocker endpoint is allowed here.
   // Its own origin is required for origin-checked challenge messages.
   return (
-    <iframe ref={frame} title='Bitsocial SpamBlocker' src={check.url} sandbox='allow-scripts allow-same-origin allow-forms allow-popups' referrerPolicy='no-referrer' />
+    <iframe ref={frame} title={t('bug_spamblocker')} src={check.url} sandbox='allow-scripts allow-same-origin allow-forms allow-popups' referrerPolicy='no-referrer' />
   );
 };
 
 // Only unfinished reports live in memory. Preview URLs and challenge data
 // belong to a single open dialog and are discarded on every close.
-type Draft = { message: string; files: File[]; link: string };
-const empty = (): Draft => ({ message: '', files: [], link: '' });
-let saved = empty();
 const Preview = ({ file, remove }: { file: File; remove: () => void }) => {
   const image = useRef<HTMLImageElement>(null);
   useEffect(() => {
@@ -99,7 +99,7 @@ function Attachments({ draft, update, error }: { draft: Draft; update: (patch: P
         {showLink && (
           <div className='bug-attach'>
             <a href='https://images.bitsocialforge.com/' target='_blank' rel='noopener noreferrer'>
-              Forge Images ↗
+              {t('bug_images_service')} ↗
             </a>
             <button
               type='button'
@@ -112,10 +112,10 @@ function Attachments({ draft, update, error }: { draft: Draft; update: (patch: P
             </button>
             <input
               type='url'
-              aria-label='Forge Images URL'
+              aria-label={t('bug_images_url')}
               autoComplete='off'
               value={draft.link}
-              placeholder='https://forgeimg.net/…'
+              placeholder={t('bug_images_example')}
               maxLength={1024}
               onChange={(event) => update({ link: event.target.value })}
             />
@@ -162,32 +162,44 @@ function Attachments({ draft, update, error }: { draft: Draft; update: (patch: P
 type Attempt = { draft: Draft; details: ReturnType<typeof getDetails>; slot: HTMLElement; controller: AbortController };
 async function submit({ draft, details, slot, controller }: Attempt, show: (state: State) => void) {
   const { signal } = controller;
-  let uploading = draft.files.length > 0;
+  let failure: 'bug_connection' | 'upload_failed' | 'bug_unconfirmed' = 'bug_connection';
   show({ kind: 'sending' });
-  const timer = setTimeout(() => {
-    controller.abort();
-    show({ kind: 'edit', error: t(uploading ? 'upload_failed' : 'bug_unconfirmed') });
-  }, 210000);
+  // Give each network phase its own deadline. Reading consent and
+  // answering the community challenge should not consume that time.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const startDeadline = (ms = 210000) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      controller.abort();
+      show({ kind: 'edit', error: t(failure) });
+    }, ms);
+  };
   signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
   try {
-    const links = await uploadScreenshots(draft.files, slot, signal);
-    signal.throwIfAborted();
-    const link = canonicalScreenshot(draft.link);
-    if (link) links.push(link);
-    const report = makeReport(draft.message, details, links);
-    if (!report) throw new Error('upload');
-    uploading = false;
+    startDeadline();
     const client = await connectReporter();
     try {
       signal.throwIfAborted();
+      clearTimeout(timer);
+      failure = 'upload_failed';
+      const links = await uploadScreenshots(draft.files, slot, signal, () => startDeadline(300000));
+      signal.throwIfAborted();
+      const link = canonicalScreenshot(draft.link);
+      if (link) links.push(link);
+      const report = makeReport(draft.message, details, links);
+      if (!report) throw new Error('upload');
+      failure = 'bug_unconfirmed';
+      startDeadline();
       const receipt = await publishReport(client.pkc, report, signal, (check, answer) => {
         if (signal.aborted) return;
+        clearTimeout(timer);
         show({
           kind: 'check',
           challenge: {
             check,
             answer(value) {
               if (signal.aborted) return;
+              startDeadline();
               show({ kind: 'sending' });
               answer(value);
             },
@@ -195,7 +207,7 @@ async function submit({ draft, details, slot, controller }: Attempt, show: (stat
         });
       });
       if (!signal.aborted) {
-        saved = empty();
+        useBugReportStore.getState().clearDraft();
         show({ kind: 'done', receipt });
       }
     } finally {
@@ -205,8 +217,7 @@ async function submit({ draft, details, slot, controller }: Attempt, show: (stat
         .catch(() => {});
     }
   } catch (e) {
-    if (!signal.aborted)
-      show({ kind: 'edit', error: t(uploading ? 'upload_failed' : e instanceof Error && e.message === 'declined' ? 'bug_declined' : 'bug_unconfirmed') });
+    if (!signal.aborted) show({ kind: 'edit', error: t(e instanceof Error && e.message === 'declined' ? 'bug_declined' : failure) });
   } finally {
     clearTimeout(timer);
     controller.abort();
@@ -214,7 +225,7 @@ async function submit({ draft, details, slot, controller }: Attempt, show: (stat
 }
 
 function Report({ dismiss }: { dismiss: () => void }) {
-  const [draft, setDraft] = useState(saved);
+  const draft = useBugReportStore((state) => state.draft);
   const [details] = useState(getDetails);
   const [state, show] = useState<State>({ kind: 'edit' });
   const active = useRef<AbortController | null>(null);
@@ -226,14 +237,13 @@ function Report({ dismiss }: { dismiss: () => void }) {
   };
 
   const update = (patch: Partial<Draft>) => {
-    saved = { ...draft, ...patch };
-    setDraft(saved);
+    useBugReportStore.getState().updateDraft(patch);
     if (state.kind === 'edit' && state.error) show({ kind: 'edit' });
   };
   const send = () => {
     if (active.current && !active.current.signal.aborted) return;
     if (!makeReport(draft.message, details)) return show({ kind: 'edit', error: t('bug_invalid') });
-    if (draft.link.trim() && !canonicalScreenshot(draft.link)) return show({ kind: 'edit', error: 'Forge Images · https://forgeimg.net/…' });
+    if (draft.link.trim() && !canonicalScreenshot(draft.link)) return show({ kind: 'edit', error: t('bug_images_url') + ' · ' + t('bug_images_example') });
     if (!slot.current) return;
     active.current = new AbortController();
     void submit({ draft, details, slot: slot.current, controller: active.current }, show);
@@ -246,6 +256,7 @@ function Report({ dismiss }: { dismiss: () => void }) {
         if (!open) close();
       }}
     >
+      <DialogBackdrop className={styles.backdrop} />
       <DialogContent className={'bug-report ' + styles.report} initialFocus='content'>
         <header>
           <DialogTitle>{t('report_a_bug')}</DialogTitle>
@@ -283,7 +294,19 @@ function Report({ dismiss }: { dismiss: () => void }) {
                 ))}
               </dl>
             </details>
-            {state.error && <p role='alert'>{state.error}</p>}
+            {state.error && (
+              <p role='alert'>
+                {state.error}
+                {state.error === t('bug_unconfirmed') && (
+                  <>
+                    {' '}
+                    <a href={reportsUrl} target='_blank' rel='noopener noreferrer'>
+                      {t('bug_receipt_service')} ↗
+                    </a>
+                  </>
+                )}
+              </p>
+            )}
             <footer>
               <span>
                 <Trans
@@ -303,7 +326,17 @@ function Report({ dismiss }: { dismiss: () => void }) {
           <div className='bug-progress'>
             {state.kind === 'sending' && <p role='status'>{t('bug_sending')}</p>}
             {state.kind === 'check' && <CommunityCheck {...state.challenge} />}
-            {state.kind === 'done' && <p role='status'>{state.receipt.status === 'pending' ? t('bug_pending') : t('bug_sent')}</p>}
+            {state.kind === 'done' && (
+              <p role='status'>
+                {state.receipt.status === 'pending' ? (
+                  t('bug_pending')
+                ) : (
+                  <a href={reportsUrl + '/comments/' + encodeURIComponent(state.receipt.cid)} target='_blank' rel='noopener noreferrer'>
+                    {t('bug_sent')}
+                  </a>
+                )}
+              </p>
+            )}
             <div className='bug-actions'>
               <DialogClose>{t(state.kind === 'done' ? 'close' : 'cancel')}</DialogClose>
             </div>
@@ -314,19 +347,18 @@ function Report({ dismiss }: { dismiss: () => void }) {
   );
 }
 
-let visible = false;
 export function openDialog() {
-  if (visible) return;
+  if (useBugReportStore.getState().visible) return;
   const container = document.createElement('div');
   document.body.append(container);
   const root = createRoot(container);
-  visible = true;
+  useBugReportStore.setState({ visible: true });
   root.render(
     <Report
       dismiss={() => {
         root.unmount();
         container.remove();
-        visible = false;
+        useBugReportStore.setState({ visible: false });
       }}
     />,
   );

@@ -220,5 +220,11 @@
   "optional": "선택",
   "remove": "삭제",
   "submit": "제출",
-  "upload_failed": "업로드 실패"
+  "upload_failed": "업로드 실패",
+  "bug_images_service": "Forge Images",
+  "bug_images_url": "Forge Images URL",
+  "bug_images_example": "https://forgeimg.net/…",
+  "bug_spamblocker": "Bitsocial SpamBlocker",
+  "bug_receipt_service": "Seedit",
+  "bug_connection": "Bitsocial에 연결할 수 없습니다. 다시 시도해 주세요."
 }

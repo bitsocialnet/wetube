@@ -11,7 +11,16 @@
   font: 14px/1.45 var(--font-body);
 }
 
-.report::backdrop {
+.report:not([data-presentation='sheet']) {
+  position: fixed;
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
   background: var(--overlay);
 }
 
