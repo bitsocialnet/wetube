@@ -14,12 +14,13 @@ import {
   MenuTrigger,
 } from '@ui-sdk/react/menu';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronRight, Clapperboard, Code, Languages, MessageSquareWarning, Moon, Settings, UserRound } from 'lucide-react';
+import { Bug, Check, ChevronRight, Clapperboard, Code, Languages, Moon, Settings, UserRound } from 'lucide-react';
 import { REPOSITORY_URL } from '../../data/navigation';
 import { useTheme } from '../../hooks/use-theme';
 import { channelHue, shortAddress } from '../../lib/channels';
 import { getLanguageName, saveLanguage, SUPPORTED_LANGUAGES } from '../../lib/languages';
 import { setThemePreference, type ThemePreference } from '../../lib/theme';
+import { openBugReport } from '../bug-report-button';
 import styles from './account-menu.module.css';
 
 const THEME_OPTIONS: ThemePreference[] = ['system', 'dark', 'light'];
@@ -130,9 +131,9 @@ export const AccountMenu = () => {
           <span className={styles.label}>{t('settings')}</span>
         </MenuItem>
         <MenuSeparator className={styles.divider} />
-        <MenuItem className={styles.item} render={<a href={`${REPOSITORY_URL}/issues/new`} target='_blank' rel='noopener noreferrer' />}>
-          <MessageSquareWarning size={20} aria-hidden='true' />
-          <span className={styles.label}>{t('send_feedback')}</span>
+        <MenuItem className={styles.item} aria-haspopup='dialog' onSelect={() => void openBugReport()}>
+          <Bug size={20} aria-hidden='true' />
+          <span className={styles.label}>{t('report_a_bug')}</span>
         </MenuItem>
         <MenuItem className={styles.item} render={<a href={REPOSITORY_URL} target='_blank' rel='noopener noreferrer' />}>
           <Code size={20} aria-hidden='true' />

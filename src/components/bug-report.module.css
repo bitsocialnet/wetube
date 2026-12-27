@@ -1,0 +1,118 @@
+.report {
+  --bug-gap: 16px;
+  width: 460px;
+  margin: auto;
+  padding: clamp(16px, 5vw, 24px);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--popover-shadow);
+  color: var(--ink);
+  font: 14px/1.45 var(--font-body);
+}
+
+.report::backdrop {
+  background: var(--overlay);
+}
+
+.report > header {
+  margin-bottom: var(--bug-gap);
+}
+
+.report h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.report :is(p, dt, footer > span, :global(.bug-attach) > span) {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.report a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.report a:hover {
+  text-decoration: underline;
+}
+
+.report :is(textarea, input:not([type='file'])) {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--field);
+  color: var(--ink);
+  font: 16px/1.45 var(--font-body);
+}
+
+.report button {
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report :global(.bug-attach) button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--accent);
+}
+
+.report :global(.bug-close) {
+  width: 36px;
+  padding: 0;
+  background: transparent;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.report button:enabled:hover {
+  background: var(--surface-hover);
+}
+
+.report button[type='submit'] {
+  background: var(--brand);
+  color: white;
+}
+
+.report button[type='submit']:enabled:hover {
+  background: var(--brand);
+  filter: brightness(0.9);
+}
+
+.report button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.report :global(.bug-images) button {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.report details {
+  padding: 10px 14px;
+  background: var(--surface);
+  border-radius: var(--radius-small);
+}
+
+.report summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report dl {
+  font-family: var(--font-mono);
+}
+
+.report [role='alert'] {
+  color: var(--offline);
+}
