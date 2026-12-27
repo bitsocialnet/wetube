@@ -126,7 +126,14 @@
   gap: 4px 10px;
 }
 
-.footerLinks a:hover {
+.footerLinks button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.footerLinks :is(a, button):hover {
   color: var(--ink);
 }
 

@@ -46,7 +46,8 @@
     "react-i18next": "17.1.5",
     "react-router-dom": "7.18.7",
     "stream-browserify": "3.0.0",
-    "util": "0.12.5"
+    "util": "0.12.5",
+    "zustand": "5.0.16"
   },
   "devDependencies": {
     "@playwright/cli": "0.1.22",

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { CircleUserRound, Clock, History, House, LayoutGrid, ListVideo, Settings, ThumbsUp, Users, type LucideIcon } from 'lucide-react';
 import bitsocialLogo from '../../assets/bitsocial-logo.png';
 import { REPOSITORY_URL, SIDEBAR_PATHS, type SidebarPath } from '../../data/navigation';
+import { openBugReport } from '../bug-report-button';
 import styles from './sidebar.module.css';
 
 const ICONS: Record<SidebarPath, LucideIcon> = {
@@ -47,7 +48,6 @@ export const Sidebar = ({ expanded, overlay, drawerOpen, onCloseDrawer }: Sideba
     { href: `${REPOSITORY_URL}#readme`, label: t('about') },
     { href: `${REPOSITORY_URL}/blob/master/how-it-works.md`, label: t('how_wetube_works') },
     { href: `${REPOSITORY_URL}/blob/master/roadmap.md`, label: t('roadmap') },
-    { href: `${REPOSITORY_URL}/issues/new`, label: t('feedback') },
     { href: 'https://t.me/bitsocialnet', label: t('contact_us') },
     { href: REPOSITORY_URL, label: t('source_code') },
     { href: `${REPOSITORY_URL}/blob/master/LICENSE`, label: 'GPL-3.0' },
@@ -93,6 +93,9 @@ export const Sidebar = ({ expanded, overlay, drawerOpen, onCloseDrawer }: Sideba
                 {link.label}
               </a>
             ))}
+            <button type='button' aria-haspopup='dialog' onClick={openBugReport}>
+              {t('report_a_bug')}
+            </button>
           </nav>
           <a className={styles.poweredBy} href='https://bitsocial.net' target='_blank' rel='noopener noreferrer'>
             {t('powered_by_bitsocial')}

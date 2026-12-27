@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Button } from '@ui-sdk/react/button';
 import { Link } from 'react-router-dom';
+import { useReportError } from '../../hooks/use-report-error';
 import { useComment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { VideoCard } from '../../components/video-card';
@@ -15,6 +16,7 @@ const SavedVideoCard = ({ video }: { video: SavedVideo }) => {
   const { channelAddress, cid } = video;
   const community = useMemo(() => (/\.eth$/i.test(channelAddress) ? undefined : getChannelIdentifier(channelAddress)), [channelAddress]);
   const post = useComment(community ? { commentCid: cid, community, autoUpdate: false } : undefined);
+  useReportError(post.error);
   if (post.timestamp && isPlayableVideoPost(post)) {
     return <VideoCard post={{ ...post, cid, communityAddress: post.communityAddress ?? channelAddress }} />;
   }
