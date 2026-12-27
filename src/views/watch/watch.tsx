@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useReportError } from '../../hooks/use-report-error';
 import { useComment } from '@bitsocial/bitsocial-react-hooks';
 import { Check, Clock, Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -43,6 +44,7 @@ const Watch = () => {
   const channelAddress = getChannelAddressFromHandle(channelHandle) ?? '';
   const community = useMemo(() => getChannelIdentifier(channelAddress), [channelAddress]);
   const post = useComment({ commentCid: videoCid, community });
+  useReportError(post.error);
   const channel = useChannel(channelAddress);
   const video = useMemo(() => getVideo(post), [post]);
   const savedForLater = useIsSaved(videoCid);

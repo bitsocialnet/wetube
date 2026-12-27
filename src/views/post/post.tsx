@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
+import { useReportError } from '../../hooks/use-report-error';
 import { useComment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { Comments } from '../../components/comments';
@@ -15,6 +16,7 @@ const Post = () => {
   const channelAddress = getChannelAddressFromHandle(channelHandle) ?? '';
   const community = useMemo(() => getChannelIdentifier(channelAddress), [channelAddress]);
   const post = useComment({ commentCid: postCid, community });
+  useReportError(post.error);
   const loaded = Boolean(post.timestamp);
 
   // A video's page is the watch page.
