@@ -162,6 +162,7 @@ function Attachments({ draft, update, error }: { draft: Draft; update: (patch: P
 type Attempt = { draft: Draft; details: ReturnType<typeof getDetails>; slot: HTMLElement; controller: AbortController };
 async function submit({ draft, details, slot, controller }: Attempt, show: (state: State) => void) {
   const { signal } = controller;
+  if (draft.unconfirmed) useBugReportStore.getState().updateDraft({ unconfirmed: false });
   let failure: 'bug_connection' | 'upload_failed' | 'bug_unconfirmed' = 'bug_connection';
   show({ kind: 'sending' });
   // Give each network phase its own deadline. Reading consent and
@@ -176,12 +177,14 @@ async function submit({ draft, details, slot, controller }: Attempt, show: (stat
   };
   // Closing cannot retract a publication already sent. Warn on reopen,
   // but not if we stopped before publishing or while still answering.
-  let awaitingReceipt = false;
-  const onAbort = () => {
-    clearTimeout(timer);
-    if (awaitingReceipt) {
+  const rememberDelivery = () => {
+    if (failure === 'bug_unconfirmed') {
       useBugReportStore.getState().updateDraft({ unconfirmed: true });
     }
+  };
+  const onAbort = () => {
+    clearTimeout(timer);
+    rememberDelivery();
   };
   signal.addEventListener('abort', onAbort, { once: true });
   try {
@@ -199,10 +202,6 @@ async function submit({ draft, details, slot, controller }: Attempt, show: (stat
       if (!report) throw new Error('upload');
       failure = 'bug_connection';
       startDeadline();
-      const sent = () => {
-        awaitingReceipt = true;
-        failure = 'bug_unconfirmed';
-      };
       const receipt = await publishReport(
         client.pkc,
         report,
@@ -210,14 +209,12 @@ async function submit({ draft, details, slot, controller }: Attempt, show: (stat
         (check, answer) => {
           if (signal.aborted) return;
           clearTimeout(timer);
-          awaitingReceipt = false;
           show({
             kind: 'check',
             challenge: {
               check,
               answer(value) {
                 if (signal.aborted) return;
-                sent();
                 startDeadline();
                 show({ kind: 'sending' });
                 answer(value);
@@ -225,7 +222,9 @@ async function submit({ draft, details, slot, controller }: Attempt, show: (stat
             },
           });
         },
-        sent,
+        (waiting) => {
+          failure = waiting ? 'bug_unconfirmed' : 'bug_connection';
+        },
       );
       if (!signal.aborted) {
         useBugReportStore.getState().clearDraft();
@@ -238,7 +237,10 @@ async function submit({ draft, details, slot, controller }: Attempt, show: (stat
         .catch(() => {});
     }
   } catch (e) {
-    if (!signal.aborted) show({ kind: 'edit', error: t(e instanceof Error && e.message === 'declined' ? 'bug_declined' : failure) });
+    if (signal.aborted) return;
+    const declined = e instanceof Error && e.message === 'declined';
+    if (!declined) rememberDelivery();
+    show({ kind: 'edit', error: t(declined ? 'bug_declined' : failure) });
   } finally {
     signal.removeEventListener('abort', onAbort);
     clearTimeout(timer);
