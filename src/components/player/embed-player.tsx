@@ -31,6 +31,7 @@ export const EmbedPlayer = ({ source, title, playbackRef, hasAlternative, onAvai
   const frame = useRef<HTMLIFrameElement>(null);
   const heard = useRef(false);
   const duration = useRef(0);
+  const hasMoved = useRef(false);
   const [loaded, setLoaded] = useState(false);
   const [unreachable, setUnreachable] = useState(false);
   const reports = reportsToPage(source);
@@ -50,7 +51,9 @@ export const EmbedPlayer = ({ source, title, playbackRef, hasAlternative, onAvai
       if (update.failed) return onFailed(source);
       if (update.duration) duration.current = update.duration;
       if (update.state) playbackRef.current.playing = update.state === 'playing';
-      if (update.currentTime) {
+      // A player says 0 until it has reached its start time, so 0 means "back to the beginning" only after that.
+      if (update.currentTime || (update.currentTime === 0 && hasMoved.current)) {
+        hasMoved.current = true;
         playbackRef.current.time = update.currentTime;
         onProgress(update.currentTime, duration.current);
       }

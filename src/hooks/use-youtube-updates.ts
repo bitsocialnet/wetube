@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useEffectEvent, type RefObject } from 'react';
 import { readYouTubeMessage, youTubeListeningMessages, type YouTubeUpdate } from '../lib/youtube-embed';
 
 // The embed only answers once its player script runs, so "listening" is repeated until it does.
@@ -7,9 +7,10 @@ const LISTEN_ATTEMPTS = 40;
 
 /**
  * Calls onUpdate with everything the YouTube embed in `frameRef` (loaded with enablejsapi=1) reports about
- * its player. `enabled` should turn on when the frame has loaded. onUpdate must be stable.
+ * its player. `enabled` should turn on when the frame has loaded.
  */
 export const useYouTubeUpdates = (frameRef: RefObject<HTMLIFrameElement | null>, enabled: boolean, onUpdate: (update: YouTubeUpdate) => void) => {
+  const report = useEffectEvent(onUpdate);
   useEffect(() => {
     const frame = frameRef.current;
     if (!enabled || !frame?.src) return;
@@ -32,12 +33,12 @@ export const useYouTubeUpdates = (frameRef: RefObject<HTMLIFrameElement | null>,
       if (!update) return;
       // Any answer means the player has registered this page; it keeps sending updates on its own.
       window.clearInterval(interval);
-      onUpdate(update);
+      report(update);
     };
     window.addEventListener('message', onMessage);
     return () => {
       window.clearInterval(interval);
       window.removeEventListener('message', onMessage);
     };
-  }, [enabled, frameRef, onUpdate]);
+  }, [enabled, frameRef]);
 };

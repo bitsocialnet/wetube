@@ -44,9 +44,9 @@ export const recordWatch = (video: Pick<WatchedVideo, 'cid' | 'channelAddress'>,
   store.set([{ ...getWatchedVideo(video.cid), ...video, watchedAt: now }, ...store.get().filter((entry) => entry.cid !== video.cid)].slice(0, MAX_ENTRIES));
 };
 
-/** Remembers how far a video in the history has played. */
+/** Remembers how far a video in the history has played, unless the viewer paused the history. */
 export const recordPosition = (cid: string, position: number, duration: number) => {
-  if (!getWatchedVideo(cid) || !Number.isFinite(position) || !Number.isFinite(duration) || duration <= 0) return;
+  if (!getPreferences().keepHistory || !getWatchedVideo(cid) || !Number.isFinite(position) || !Number.isFinite(duration) || duration <= 0) return;
   store.set(store.get().map((entry) => (entry.cid === cid ? { ...entry, position: Math.floor(position), duration: Math.round(duration) } : entry)));
 };
 

@@ -39,6 +39,7 @@ describe('watch history', () => {
     recordPosition('QmA', 30, Number.NaN);
     setPreferences({ keepHistory: false });
     recordWatch({ cid: 'QmB', channelAddress: 'bob.bso' }, 2);
+    recordPosition('QmA', 30, 600);
     expect(getHistory()).toEqual([{ cid: 'QmA', channelAddress: 'alice.bso', watchedAt: 1 }]);
   });
 });

@@ -56,7 +56,7 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
   useEffect(() => {
     const report = () => {
       const { time, duration } = progress.current;
-      if (time > 0) onProgress?.(time, duration);
+      if (duration > 0) onProgress?.(time, duration);
     };
     // Closing a tab does not unmount the page.
     window.addEventListener('pagehide', report);
