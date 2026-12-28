@@ -1,0 +1,56 @@
+.root {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--surface-hover);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.root[data-variant='plain'] {
+  margin-inline-start: -8px;
+}
+
+.root[data-variant='pill'] {
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+.root[data-variant='pill'] .button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.root[data-variant='pill'] .button:first-child {
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+  border-inline-end: 1px solid var(--line);
+}
+
+.root[data-variant='pill'] .button:last-child {
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
+}

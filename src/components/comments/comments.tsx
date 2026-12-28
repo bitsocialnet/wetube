@@ -4,49 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { Check, ListFilter } from 'lucide-react';
 import { useDismiss } from '../../hooks/use-dismiss';
 import { useFormat } from '../../hooks/use-format';
-import { channelHue } from '../../lib/channels';
-import { getReplyAuthor } from '../../lib/reply-author';
-import { VoteCounts } from '../vote-counts';
+import { CommentComposer } from './comment-composer';
+import { CommentItem, getCommentKey } from './comment-item';
 import styles from './comments.module.css';
 
 const SORTS = ['best', 'new'] as const;
 type Sort = (typeof SORTS)[number];
-
-const Avatar = ({ seed, name }: { seed: string; name: string }) => (
-  <span className={styles.avatar} style={{ background: `hsl(${channelHue(seed)} 45% 40%)` }} aria-hidden='true'>
-    {name.charAt(0).toUpperCase()}
-  </span>
-);
-
-const CommentItem = ({ comment }: { comment: Comment }) => {
-  const { t, timeAgo, count } = useFormat();
-  const { address, name } = getReplyAuthor(comment.author, t('anonymous'));
-  return (
-    <li className={styles.comment}>
-      <Avatar seed={address || name} name={name} />
-      <div className={styles.body}>
-        <p className={styles.meta}>
-          <span className={styles.author} title={address}>
-            {name}
-          </span>
-          {comment.timestamp && <span>{timeAgo(comment.timestamp)}</span>}
-        </p>
-        {comment.content && (
-          <p className={styles.content} dir='auto'>
-            {comment.content}
-          </p>
-        )}
-        <div className={styles.stats}>
-          <VoteCounts upvotes={comment.upvoteCount} downvotes={comment.downvoteCount} />
-          {(comment.replyCount ?? 0) > 0 && (
-            <span className={styles.replies}>{comment.replyCount === 1 ? t('one_reply') : t('x_replies', { number: count(comment.replyCount) })}</span>
-          )}
-        </div>
-      </div>
-    </li>
-  );
-};
-
 const SortMenu = ({ sort, onChange }: { sort: Sort; onChange: (sort: Sort) => void }) => {
   const { t } = useTranslation();
   const labels: Record<Sort, string> = { best: t('top_comments'), new: t('newest_first') };
@@ -84,26 +47,35 @@ const SortMenu = ({ sort, onChange }: { sort: Sort; onChange: (sort: Sort) => vo
   );
 };
 
-/** Top-level comments under a video, to read only: WeTube can't publish comments yet. */
-export const Comments = ({ post }: { post: Comment | undefined }) => {
+interface CommentsProps {
+  post: Comment;
+  /** The account can remove and pin comments on this channel. */
+  moderates?: boolean;
+}
+
+/** The comments under a video or a post, with a box to write one. */
+export const Comments = ({ post, moderates = false }: CommentsProps) => {
   const [sort, setSort] = useState<Sort>('best');
   const { t, count } = useFormat();
-  const { replies, hasMore, loadMore } = useReplies({ comment: post?.cid ? post : undefined, sortType: sort, repliesPerPage: 20 });
+  const { replies, hasMore, loadMore } = useReplies({ comment: post.cid ? post : undefined, sortType: sort, repliesPerPage: 20 });
   const visibleReplies = replies.filter((reply) => !reply.removed && !reply.deleted);
-  const replyCount: number = post?.replyCount ?? 0;
+  // The channel still counts answers to a comment it removed, though nobody can see them, so once every comment
+  // is here, count those. One the channel has not accepted yet has no CID and does not count.
+  const replyCount: number = hasMore ? (post.replyCount ?? 0) : visibleReplies.reduce((total, reply) => total + (reply.cid ? 1 + (reply.replyCount ?? 0) : 0), 0);
 
   return (
     <section className={styles.comments} aria-labelledby='comments-heading'>
       <div className={styles.header}>
-        <h2 id='comments-heading' className={styles.heading} data-empty={replyCount === 0 || undefined}>
-          {replyCount === 0 ? t('no_comments') : replyCount === 1 ? t('one_comment') : t('x_comments', { number: count(replyCount) })}
+        <h2 id='comments-heading' className={styles.heading}>
+          {replyCount === 0 ? t('comments') : replyCount === 1 ? t('one_comment') : t('x_comments', { number: count(replyCount) })}
         </h2>
         {replyCount > 1 && <SortMenu sort={sort} onChange={setSort} />}
       </div>
+      {post.locked ? <p className={styles.closed}>{t('comments_closed')}</p> : post.cid && <CommentComposer parent={post} />}
       {visibleReplies.length > 0 && (
         <ul className={styles.list}>
           {visibleReplies.map((reply) => (
-            <CommentItem key={reply.cid} comment={reply} />
+            <CommentItem key={getCommentKey(reply)} comment={reply} moderates={moderates} creatorAddress={post.author?.address} />
           ))}
         </ul>
       )}

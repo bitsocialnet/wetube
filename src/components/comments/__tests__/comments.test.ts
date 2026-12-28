@@ -4,7 +4,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { Comments } from '../comments';
 
 const { useReplies } = vi.hoisted(() => ({ useReplies: vi.fn() }));
-vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useAccount: () => undefined, useReplies }));
+vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useAccount: () => undefined, useIsAccountComment: () => false, useEditedComment: () => ({}), useReplies }));
+vi.mock('../comment-composer', () => ({ CommentComposer: () => null }));
+vi.mock('../comment-menu', () => ({ CommentMenu: () => null }));
+vi.mock('../../vote-buttons', () => ({ VoteButtons: () => null }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }) }));
 
 const publicKey = '12D3KooWGrpURz4BR1EWChGnwmAavSLkW2ie6YWoj2dZE3XLU7bw';

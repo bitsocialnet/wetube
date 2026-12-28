@@ -5,9 +5,9 @@ import { MessageSquare } from 'lucide-react';
 import { useChannel } from '../../hooks/use-channel';
 import { useFormat } from '../../hooks/use-format';
 import { getFeedPostMedia, type FeedPostMedia } from '../../lib/channel-posts';
-import { channelPath, postPath, shortAddress } from '../../lib/channels';
+import { channelPath, postPath, getChannelName } from '../../lib/channels';
 import { ChannelAvatar } from '../channel-avatar';
-import { VoteCounts } from '../vote-counts';
+import { VoteButtons } from '../vote-buttons';
 import styles from './post-card.module.css';
 
 // Lists clamp a long post to four lines, as YouTube does, and "Read more" opens it in place.
@@ -58,7 +58,7 @@ export const PostCard = ({ post, layout = 'list' }: PostCardProps) => {
   if (!post.cid || !channelAddress) return null;
 
   const href = postPath(channelAddress, post.cid);
-  const channelTitle = channel.title || shortAddress(channelAddress);
+  const channelTitle = getChannelName(channelAddress, channel.title);
   const media = getFeedPostMedia(post);
   const content: string = post.content?.trim() ?? '';
   const edited = Boolean((post.edit as { timestamp?: number } | undefined)?.timestamp);
@@ -70,7 +70,7 @@ export const PostCard = ({ post, layout = 'list' }: PostCardProps) => {
   return (
     <article className={styles.card} data-layout={layout}>
       <Link to={channelPath(channelAddress)} className={styles.avatarLink} tabIndex={-1} aria-hidden='true'>
-        <ChannelAvatar address={channelAddress} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} size={40} />
+        <ChannelAvatar address={channelAddress} title={channelTitle} avatarUrl={channel.suggested?.avatarUrl} size={40} />
       </Link>
       <div className={styles.body}>
         <p className={styles.meta}>
@@ -97,7 +97,7 @@ export const PostCard = ({ post, layout = 'list' }: PostCardProps) => {
         )}
         {media && <Media media={media} />}
         <div className={styles.actions}>
-          <VoteCounts upvotes={post.upvoteCount} downvotes={post.downvoteCount} />
+          <VoteButtons comment={post} />
           {layout !== 'page' && (
             <Link
               to={href}
