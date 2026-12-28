@@ -1,6 +1,8 @@
 # View Counts
 
-Views are one of the numbers people judge a video by, so WeTube needs them before it is distributed. They are also the one YouTube primitive with no peer-to-peer equivalent: a view is passive, nobody signs it, and a counter needs someone to keep it. This document is the plan.
+**Decided 2026-12-28: view counts are not required before distributing the app.** With few viewers they would read "3 views" under every video, which argues against staying, and an honest counter is a service someone has to run. They return when about 50 channels are active. Until then cards show how many places a video plays from.
+
+Views are one of the numbers people judge a video by, so WeTube will need them as it grows. They are also the one YouTube primitive with no peer-to-peer equivalent: a view is passive, nobody signs it, and a counter needs someone to keep it. This document is the plan.
 
 ## View Providers
 

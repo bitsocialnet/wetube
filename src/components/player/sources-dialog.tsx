@@ -3,6 +3,7 @@ import { ExternalLink, Layers, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSourceAvailability } from '../../hooks/use-source-availability';
 import type { VideoSource } from '../../lib/video-sources';
+import type { SourceAvailabilityStore } from '../../stores/source-availability-store';
 import type { SourceStatus } from './player-state';
 import styles from './player.module.css';
 
@@ -17,17 +18,15 @@ const getSourceType = (source: VideoSource): SourceType => {
 
 interface SourceRowProps {
   source: VideoSource;
-  index: number;
+  availability: SourceAvailabilityStore;
   status: SourceStatus;
-  onSelect: (index: number) => void;
-  onUnavailable: (source: VideoSource) => void;
-  onAvailable: (source: VideoSource) => void;
+  onSelect: (source: VideoSource) => void;
 }
 
-const SourceRow = ({ source, index, status, onSelect, onUnavailable, onAvailable }: SourceRowProps) => {
+const SourceRow = ({ source, availability, status, onSelect }: SourceRowProps) => {
   const { t } = useTranslation();
   // Opening the list asks each host it can about the sources not tried yet; the row unmounts when it closes.
-  useSourceAvailability(status === 'unchecked' ? source : undefined, onUnavailable, onAvailable);
+  useSourceAvailability(availability, status === 'unchecked' ? source : undefined);
   const statusLabels: Record<SourceStatus, string> = { playing: t('playing'), online: t('online'), offline: t('offline'), unchecked: t('not_checked') };
   const typeLabels: Record<SourceType, string> = { embed: t('source_type_embed'), file: t('source_type_file'), ipfs: t('source_type_ipfs') };
 
@@ -46,7 +45,7 @@ const SourceRow = ({ source, index, status, onSelect, onUnavailable, onAvailable
       <span className={styles.sourceStatus}>{statusLabels[status]}</span>
       {status !== 'playing' && (
         // Choosing a failed source retries it.
-        <DialogClose className={styles.playButton} action={() => onSelect(index)} aria-label={t('play_from', { source: source.label })}>
+        <DialogClose className={styles.playButton} action={() => onSelect(source)} aria-label={t('play_from', { source: source.label })}>
           {t('play')}
         </DialogClose>
       )}
@@ -66,21 +65,26 @@ const SourceRow = ({ source, index, status, onSelect, onUnavailable, onAvailable
 
 interface SourcesDialogProps {
   sources: VideoSource[];
-  getStatus: (index: number) => SourceStatus;
-  onSelect: (index: number) => void;
-  onUnavailable: (source: VideoSource) => void;
-  onAvailable: (source: VideoSource) => void;
+  /** The source in the player, named on the button; none once every source has failed. */
+  current: VideoSource | undefined;
+  availability: SourceAvailabilityStore;
+  getStatus: (source: VideoSource) => SourceStatus;
+  onSelect: (source: VideoSource) => void;
 }
 
-/** The button next to the video title, and the list it opens: every source, its status, and a way to switch. */
-export const SourcesDialog = ({ sources, getStatus, onSelect, onUnavailable, onAvailable }: SourcesDialogProps) => {
+/** The button that names where the video plays from, and the list it opens: every source, its status, and a way to switch. */
+export const SourcesDialog = ({ sources, current, availability, getStatus, onSelect }: SourcesDialogProps) => {
   const { t } = useTranslation();
 
   return (
     <Dialog presentation='auto'>
       <DialogTrigger className={styles.sourcesButton}>
         <Layers size={20} aria-hidden='true' />
-        {sources.length === 1 ? t('source') : t('x_sources', { number: sources.length })}
+        <span>
+          {current && <bdi>{current.label}</bdi>}
+          {current && sources.length > 1 && ' · '}
+          {sources.length > 1 ? t('x_sources', { number: sources.length }) : !current && t('source')}
+        </span>
       </DialogTrigger>
       <DialogBackdrop className={styles.backdrop} />
       <DialogContent className={styles.dialog} initialFocus='content'>
@@ -92,16 +96,8 @@ export const SourcesDialog = ({ sources, getStatus, onSelect, onUnavailable, onA
         </div>
         <DialogDescription className={styles.dialogNote}>{t('sources_note')}</DialogDescription>
         <ol className={styles.sourceList}>
-          {sources.map((source, index) => (
-            <SourceRow
-              key={source.playUrl}
-              source={source}
-              index={index}
-              status={getStatus(index)}
-              onSelect={onSelect}
-              onUnavailable={onUnavailable}
-              onAvailable={onAvailable}
-            />
+          {sources.map((source) => (
+            <SourceRow key={source.playUrl} source={source} availability={availability} status={getStatus(source)} onSelect={onSelect} />
           ))}
         </ol>
       </DialogContent>

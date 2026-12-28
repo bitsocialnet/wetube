@@ -1,0 +1,33 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 32px 16px;
+}
+
+.unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.unavailable p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+/* Phones show one column with the picture from edge to edge, as in YouTube's app; the card reads these. */
+@media (max-width: 640px) {
+  .grid {
+    --card-media-margin: calc(-1 * var(--page-gutter));
+    --card-media-radius: 0;
+    row-gap: 24px;
+  }
+}

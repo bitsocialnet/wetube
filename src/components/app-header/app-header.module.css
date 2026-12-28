@@ -48,6 +48,22 @@
   background: var(--surface);
 }
 
+.create {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 10px 16px;
+  background: var(--surface);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.create:hover {
+  background: var(--surface-hover);
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -84,14 +100,13 @@
   text-transform: uppercase;
 }
 
-/* The search box and the microphone beside it, centered as on YouTube. */
+/* The search box, centered as on YouTube. */
 .center {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 12px;
   min-width: 0;
-  max-width: 692px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
@@ -149,49 +164,6 @@
   background: var(--surface-hover);
 }
 
-.voiceButton {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  background: var(--surface);
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.voiceButton:hover,
-.voiceButton[data-open] {
-  background: var(--surface-hover);
-}
-
-/* UI SDK places the popover in the top layer under its trigger; only its size and look are set here. */
-.voicePopover {
-  width: 260px;
-  margin: 0;
-  padding: 14px 16px;
-  background: var(--raised);
-  border: 0;
-  border-radius: var(--radius);
-  box-shadow: var(--popover-shadow);
-  color: var(--ink);
-}
-
-.voiceTitle {
-  margin: 0 0 4px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.voiceText {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
 .phoneSearch {
   display: none;
 }
@@ -236,16 +208,24 @@
 }
 
 @media (max-width: 760px) {
+  .create {
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+    background: none;
+  }
+
+  .createLabel {
+    display: none;
+  }
+
   .header {
     gap: 8px;
     padding: 0 8px;
   }
 
   .previewTag {
-    display: none;
-  }
-
-  .voiceButton {
     display: none;
   }
 

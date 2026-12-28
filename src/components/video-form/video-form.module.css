@@ -1,0 +1,47 @@
+.mirrors {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.mirrors legend {
+  padding: 0;
+}
+
+.mirrors > div {
+  width: 100%;
+}
+
+.mirror {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mirror button {
+  width: 40px;
+  padding: 0;
+}
+
+.adult {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+
+.adult input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.adult span span {
+  display: block;
+}

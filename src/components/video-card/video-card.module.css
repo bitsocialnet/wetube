@@ -22,6 +22,31 @@
   min-width: 0;
 }
 
+.card .media {
+  margin-inline: var(--card-media-margin, 0);
+}
+
+.watched {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  overflow: hidden;
+  border-end-start-radius: var(--card-media-radius, var(--radius));
+  border-end-end-radius: var(--card-media-radius, var(--radius));
+  background: rgb(255 255 255 / 0.35);
+  pointer-events: none;
+}
+
+.compact .watched {
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+}
+
+.watchedBar {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
 .save {
   position: absolute;
   inset-block-start: 6px;
@@ -63,7 +88,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: var(--card-media-radius, var(--radius));
   background: var(--surface);
   transition: box-shadow 0.15s ease;
 }
@@ -185,6 +210,17 @@
   color: var(--ink);
 }
 
+.sources {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sources svg {
+  margin-inline-end: 4px;
+  color: var(--accent);
+  vertical-align: -2px;
+}
+
 .description {
   display: -webkit-box;
   margin: 8px 0 0;
@@ -201,4 +237,12 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
+}
+
+/* Why the video is in this list. */
+.note {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
 }

@@ -5,7 +5,7 @@ import { Search } from 'lucide-react';
 import { channelSearchPath, channelSectionPath, type ChannelSection } from '../../lib/channels';
 import styles from './channel.module.css';
 
-const TABS = ['home', 'videos', 'playlists', 'posts'] as const;
+const TABS = ['home', 'videos', 'posts'] as const;
 
 interface ChannelTabsProps {
   channelAddress: string;
@@ -16,7 +16,7 @@ interface ChannelTabsProps {
 /** The tab bar, and YouTube's search button that opens a field for searching this channel. */
 export const ChannelTabs = ({ channelAddress, section, query }: ChannelTabsProps) => {
   const { t } = useTranslation();
-  const labels: Record<(typeof TABS)[number], string> = { home: t('home'), videos: t('videos'), playlists: t('playlists'), posts: t('posts') };
+  const labels: Record<(typeof TABS)[number], string> = { home: t('home'), videos: t('videos'), posts: t('posts') };
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);

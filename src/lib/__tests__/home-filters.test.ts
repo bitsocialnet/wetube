@@ -11,8 +11,8 @@ const clip = { title: 'Kangaroo and dog', link: 'https://files.example.org/clip.
 
 describe('readHomeFilters', () => {
   it('reads known values and ignores unknown ones', () => {
-    const filters = readHomeFilters(new URLSearchParams('sort=new&date=week&source=peertube&feature=mirrored&q=%20dragon%20&c=alice.bso&bogus=1'));
-    expect(filters).toEqual({ sort: 'new', date: 'week', source: 'peertube', feature: 'mirrored', query: 'dragon', channel: 'alice.bso' });
+    const filters = readHomeFilters(new URLSearchParams('sort=new&date=week&source=peertube&feature=mirrored&q=%20dragon%20&c=videos-posting.bso&bogus=1'));
+    expect(filters).toEqual({ sort: 'new', date: 'week', source: 'peertube', feature: 'mirrored', query: 'dragon', channel: 'videos-posting.bso' });
     expect(readHomeFilters(new URLSearchParams('sort=views&date=decade'))).toEqual({
       sort: 'hot',
       date: undefined,
@@ -21,6 +21,10 @@ describe('readHomeFilters', () => {
       query: undefined,
       channel: undefined,
     });
+  });
+
+  it('shows no channel that nobody has reviewed', () => {
+    expect(readHomeFilters(new URLSearchParams('c=stranger.bso')).channel).toBeUndefined();
   });
 
   it('maps the date filter to a feed time window and tells when filters are set', () => {

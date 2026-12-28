@@ -97,20 +97,10 @@
   background: var(--surface-hover);
 }
 
-.item[data-disabled] {
-  color: var(--muted);
-  cursor: default;
-}
-
 .label {
   display: flex;
   flex: 1;
   flex-direction: column;
-}
-
-.hint {
-  color: var(--muted);
-  font-size: 12px;
 }
 
 /* Arrows point the way the menu moves, so they mirror in right-to-left languages. */

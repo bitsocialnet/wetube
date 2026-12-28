@@ -5,8 +5,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Subscriptions from '../subscriptions';
 import { HOME_CHANNELS } from '../../../data/channels';
 
-const { useAccount, useFeed } = vi.hoisted(() => ({ useAccount: vi.fn(), useFeed: vi.fn() }));
-vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useAccount, useFeed }));
+const { useAccount, useCommunities, useFeed } = vi.hoisted(() => ({ useAccount: vi.fn(), useCommunities: vi.fn(), useFeed: vi.fn() }));
+vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useAccount, useCommunities, useFeed, useEditedComment: () => ({}) }));
+// The page holds a mixed feed for a moment; what it shows afterwards is what these tests read.
+vi.mock('../../../hooks/use-settled-feed', () => ({ useSettledFeed: (feed: unknown) => feed }));
 vi.mock('../../../hooks/use-channel', () => ({ useChannel: () => ({}) }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string, values?: { number?: string }) => (values?.number ? key + ' ' + values.number : key), i18n: { language: 'en' } }),
@@ -19,6 +21,7 @@ const ready = { feed: [], hasMore: false, state: 'succeeded', communityKeysWithU
 describe('Subscriptions', () => {
   beforeEach(() => {
     useAccount.mockReset().mockReturnValue({ id: 'one', subscriptions: ['other.bso'] });
+    useCommunities.mockReset().mockReturnValue({ communities: [] });
     useFeed.mockReset().mockReturnValue(ready);
   });
 
@@ -43,6 +46,14 @@ describe('Subscriptions', () => {
     expect(options.filter.filter({ title: 'text only' })).toBe(false);
     expect(html).toContain('href="/@other.bso"');
     expect(html).toContain('no_videos_yet');
+  });
+
+  it('leaves out every video of a channel marked as adult', () => {
+    useCommunities.mockReturnValue({ communities: [undefined, { address: 'other.bso', features: { nsfw: true } }] });
+    render();
+    const { filter } = useFeed.mock.calls[0][0].filter;
+    expect(filter(post)).toBe(false);
+    expect(filter({ ...post, communityAddress: 'day.bso' })).toBe(true);
   });
 
   it('distinguishes a terminal first-load failure from retrying peers even when both have more pages', () => {
@@ -87,7 +98,8 @@ describe('Subscriptions', () => {
     expect(html).toContain('sort_unavailable');
     expect(html).toContain('new_videos');
     expect(html).toContain('href="/@other.bso/v/QmVideo"');
-    expect(html).toContain('one_source');
+    // One source is named by its host, several by their number.
+    expect(html).toContain('>example.org<');
     expect(html).toContain('x_sources 2');
     expect(html).toContain('watch_later · Film');
   });

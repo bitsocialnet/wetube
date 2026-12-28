@@ -1,11 +1,8 @@
 import { useRef, useState } from 'react';
 import { useSubscribe } from '@bitsocial/bitsocial-react-hooks';
 import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogTitle, createConfirm } from '@ui-sdk/react/alert-dialog';
-import { Menu, MenuContent, MenuItem, MenuItemIndicator, MenuRadioGroup, MenuRadioItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { useTranslation } from 'react-i18next';
-import { BellOff, BellRing, Check, ChevronDown, UserRoundMinus } from 'lucide-react';
-import { useChannelBell } from '../../hooks/use-channel-bell';
-import { setChannelBell } from '../../lib/channel-notifications';
+import { Check } from 'lucide-react';
 import styles from './subscribe-button.module.css';
 
 interface SubscribeButtonProps {
@@ -17,16 +14,15 @@ interface SubscribeButtonProps {
 }
 
 /**
- * YouTube's Subscribe button. Once subscribed it becomes a menu for the channel's notifications (all or
- * none; WeTube has no "personalized") and Unsubscribe, which asks first. The subscription is the account's
- * list of communities (useSubscribe), kept by this browser's Bitsocial account; nothing is published.
+ * YouTube's Subscribe button. Once subscribed it reads "Subscribed" and asks before unsubscribing. The
+ * subscription is the account's list of communities (useSubscribe), kept by this browser's Bitsocial account;
+ * nothing is published.
  */
 export const SubscribeButton = ({ channelAddress, channelTitle, size = 'medium' }: SubscribeButtonProps) => {
   const { t } = useTranslation();
   const { subscribed, subscribe, unsubscribe, state } = useSubscribe({ communityAddress: channelAddress });
-  const bellOn = useChannelBell(channelAddress);
   const [confirm] = useState(() => createConfirm());
-  // Unsubscribing replaces the menu button with Subscribe; focus follows it there once.
+  // Unsubscribing replaces the button with Subscribe; focus follows it there once.
   const focusSubscribe = useRef(false);
 
   const askToUnsubscribe = async () => {
@@ -38,41 +34,10 @@ export const SubscribeButton = ({ channelAddress, channelTitle, size = 'medium' 
   return (
     <span className={styles.root} data-size={size}>
       {subscribed ? (
-        <Menu>
-          <MenuTrigger className={styles.subscribed}>
-            {bellOn ? <BellRing size={20} aria-hidden='true' /> : <BellOff size={20} aria-hidden='true' />}
-            {t('subscribed')}
-            <ChevronDown size={18} aria-hidden='true' />
-          </MenuTrigger>
-          <MenuContent className={styles.menu} aria-label={t('subscribed')} align='start' sideOffset={6}>
-            <MenuRadioGroup
-              name='notifications'
-              aria-label={t('channel_notifications')}
-              value={bellOn ? 'all' : 'none'}
-              onValueChange={(value: string) => setChannelBell(channelAddress, value === 'all')}
-            >
-              <MenuRadioItem className={styles.item} value='all' closeOnSelect>
-                <BellRing size={20} aria-hidden='true' />
-                <span className={styles.label}>{t('notifications_all')}</span>
-                <MenuItemIndicator className={styles.check} keepMounted>
-                  <Check size={18} aria-hidden='true' />
-                </MenuItemIndicator>
-              </MenuRadioItem>
-              <MenuRadioItem className={styles.item} value='none' closeOnSelect>
-                <BellOff size={20} aria-hidden='true' />
-                <span className={styles.label}>{t('notifications_none')}</span>
-                <MenuItemIndicator className={styles.check} keepMounted>
-                  <Check size={18} aria-hidden='true' />
-                </MenuItemIndicator>
-              </MenuRadioItem>
-            </MenuRadioGroup>
-            {/* The dialog lives outside the menu, which closes first; a returned promise would hold the menu open. */}
-            <MenuItem className={styles.item} onSelect={() => void askToUnsubscribe()}>
-              <UserRoundMinus size={20} aria-hidden='true' />
-              <span className={styles.label}>{t('unsubscribe')}</span>
-            </MenuItem>
-          </MenuContent>
-        </Menu>
+        <button type='button' className={styles.subscribed} aria-haspopup='dialog' title={t('unsubscribe')} onClick={() => void askToUnsubscribe()}>
+          <Check size={18} aria-hidden='true' />
+          {t('subscribed')}
+        </button>
       ) : (
         <button
           ref={(node) => {

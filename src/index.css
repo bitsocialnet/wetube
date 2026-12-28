@@ -29,12 +29,13 @@
   --glass-blur: blur(48px);
   --overlay: rgb(0 0 0 / 0.55);
   --popover-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
-  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 12px;
   --radius-small: 8px;
   --page-gutter: clamp(16px, 3vw, 32px);
   --header-height: 56px;
+  --bottom-nav-height: 52px;
 }
 
 :root[data-theme='light'] {

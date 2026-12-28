@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FeedStatus } from '../../components/feed-status';
 import { PostCard } from '../../components/post-card';
 import { VideoCard } from '../../components/video-card';
+import { useListFilter } from '../../hooks/use-list-filter';
 import { feedPostsFilter } from '../../lib/channel-posts';
 import { channelSectionPath } from '../../lib/channels';
 import { videoPostsFilter } from '../../lib/video-sources';
@@ -14,13 +15,15 @@ const SKELETON_COUNT = 4;
 interface ChannelHomeProps {
   channelAddress: string;
   communities: CommunityIdentifier[];
+  /** The viewer has a role here, so nothing is held back from them. */
+  showsAdult: boolean;
 }
 
 /** The Home tab: the channel's latest videos and latest posts, each in a shelf linking to its tab. */
-export const ChannelHome = ({ channelAddress, communities }: ChannelHomeProps) => {
+export const ChannelHome = ({ channelAddress, communities, showsAdult }: ChannelHomeProps) => {
   const { t } = useTranslation();
-  const videos = useFeed({ communities, sortType: 'new', postsPerPage: 12, filter: videoPostsFilter });
-  const posts = useFeed({ communities, sortType: 'new', postsPerPage: 6, filter: feedPostsFilter });
+  const videos = useFeed({ communities, sortType: 'new', postsPerPage: 12, filter: useListFilter(videoPostsFilter, { showsAdult }) });
+  const posts = useFeed({ communities, sortType: 'new', postsPerPage: 6, filter: useListFilter(feedPostsFilter, { showsAdult }) });
   const loadingVideos = videos.feed.length === 0 && videos.hasMore;
 
   const feeds = [videos, posts];

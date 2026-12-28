@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Comment } from '@bitsocial/bitsocial-react-hooks';
-import { MessageSquare, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 import { useChannel } from '../../hooks/use-channel';
 import { useFormat } from '../../hooks/use-format';
 import { getFeedPostMedia, type FeedPostMedia } from '../../lib/channel-posts';
-import { channelPath, postPath, shortAddress } from '../../lib/channels';
+import { channelPath, postPath, getChannelName } from '../../lib/channels';
 import { ChannelAvatar } from '../channel-avatar';
-import { SignInPrompt } from '../sign-in-prompt';
+import { VoteButtons } from '../vote-buttons';
 import styles from './post-card.module.css';
 
 // Lists clamp a long post to four lines, as YouTube does, and "Read more" opens it in place.
@@ -58,7 +58,7 @@ export const PostCard = ({ post, layout = 'list' }: PostCardProps) => {
   if (!post.cid || !channelAddress) return null;
 
   const href = postPath(channelAddress, post.cid);
-  const channelTitle = channel.title || shortAddress(channelAddress);
+  const channelTitle = getChannelName(channelAddress, channel.title);
   const media = getFeedPostMedia(post);
   const content: string = post.content?.trim() ?? '';
   const edited = Boolean((post.edit as { timestamp?: number } | undefined)?.timestamp);
@@ -70,7 +70,7 @@ export const PostCard = ({ post, layout = 'list' }: PostCardProps) => {
   return (
     <article className={styles.card} data-layout={layout}>
       <Link to={channelPath(channelAddress)} className={styles.avatarLink} tabIndex={-1} aria-hidden='true'>
-        <ChannelAvatar address={channelAddress} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} size={40} />
+        <ChannelAvatar address={channelAddress} title={channelTitle} avatarUrl={channel.suggested?.avatarUrl} size={40} />
       </Link>
       <div className={styles.body}>
         <p className={styles.meta}>
@@ -97,23 +97,7 @@ export const PostCard = ({ post, layout = 'list' }: PostCardProps) => {
         )}
         {media && <Media media={media} />}
         <div className={styles.actions}>
-          <SignInPrompt
-            className={styles.action}
-            label={t('like_label', { likes: post.upvoteCount === 1 ? t('one_like') : t('x_likes', { number: count(post.upvoteCount) }) })}
-            title={t('like_post_title')}
-            text={t('sign_in_to_vote')}
-          >
-            <ThumbsUp size={18} aria-hidden='true' />
-            {count(post.upvoteCount)}
-          </SignInPrompt>
-          <SignInPrompt
-            className={styles.action}
-            label={t('dislike_label', { dislikes: post.downvoteCount === 1 ? t('one_dislike') : t('x_dislikes', { number: count(post.downvoteCount) }) })}
-            title={t('dislike_post_title')}
-            text={t('sign_in_to_vote')}
-          >
-            <ThumbsDown size={18} aria-hidden='true' />
-          </SignInPrompt>
+          <VoteButtons comment={post} />
           {layout !== 'page' && (
             <Link
               to={href}

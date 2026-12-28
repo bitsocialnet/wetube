@@ -36,16 +36,21 @@ Not every video needs maximum resistance, and the model lets each video sit wher
 
 A well-sourced video mixes all three: fast embeds first, peer-to-peer sources as the fallback of last resort.
 
-## Client Behavior (Sketch)
+## What the Player Does
 
-- Try sources in the order listed by the owner, skipping ones that fail to load; remember dead sources locally to avoid retrying them every view.
-- Let the user pin a preference ("always prefer IPFS", "never load host X").
-- Surface source health to the channel owner so they know when to update the list.
-- Render everything else — title, description, thumbnail, duration, comments, votes — from Bitsocial data, so the page works even while sources are loading or dead.
+- Plays the first source and moves to the next when it fails, naming the host that failed. The viewer can pick any source from the Sources window.
+- Notices a dead embed in two ways, whichever comes first: the host's oEmbed or API says the video is gone, or YouTube's player reports an error (removed, private, or not allowed outside YouTube).
+- Replaces a file that stops loading, and starts the next source at the same second.
+- Starts by itself when the page opens, unless the viewer turned that off or the browser wants a tap first.
+- Shows the title, description, comments and votes from Bitsocial data, so the page works while sources are loading or dead.
+
+Measured on 2026-12-28: of 150 real YouTube links, five were dead. oEmbed caught five of six failing links, YouTube's own error all six within about half a second.
+
+Not built: a preferred host ("always prefer IPFS"), and telling the owner which of their sources died ([roadmap.md](roadmap.md#next)).
 
 ## The Post Format: Now and in the BSIP
 
-**Now (decided 2026-11-11):** a video is an ordinary post. `title` is the video title, `link` is the primary source, and `content` is the description followed by an optional `Mirrors:` line with one URL per line. Every Bitsocial client already renders it: 5chan and Seedit show the link as a video and the mirrors as plain links. The client parses it in [src/lib/video-sources.ts](src/lib/video-sources.ts).
+**Now (decided 2026-11-11):** a video is an ordinary post. `title` is the video title, `link` is the primary source, and `content` is the description followed by an optional `Mirrors:` line with one URL per line. Every Bitsocial client already renders it: 5chan and Seedit show the link as a video and the mirrors as plain links. If the description has a `Mirrors:` heading of its own, the last one counts. A link under it that WeTube cannot play stays in the description. Only that word starts the list, because creators write "Sources:" above citations. The client parses it in [src/lib/video-sources.ts](src/lib/video-sources.ts) and writes it in [src/lib/publish-video.ts](src/lib/publish-video.ts). The primary source has to be an `https` address, so an `ipfs://` one can only be a mirror.
 
 A post's `link` cannot change after publishing, but its author can edit `content` (BSIP-7), so the mirror list is the part that rotates: the owner adds a mirror, drops a dead one, or reorders them, and the post keeps its CID, comments and likes. The Open Movies demo channel did this to its Sintel post on 2026-11-11.
 
@@ -62,9 +67,24 @@ A channel posts videos and feed posts, as a YouTube channel has videos and posts
 
 ## Source Types and Availability
 
-The client plays YouTube and Invidious, Vimeo, PeerTube (any instance, recognized by its URL shapes), Odysee, Bitchute and Streamable embeds, direct video files, and `ipfs://` links. A file reports its own load error. Embeds show their errors inside the iframe without telling the page, so before playing a YouTube, Vimeo or PeerTube source the client asks the host's oEmbed or API whether the video still exists; a 404 skips it. A check that cannot answer (network error, rate limit) lets the source play.
+The client plays YouTube and Invidious, Vimeo, PeerTube (any instance, recognized by its URL shapes), Odysee, Bitchute and Streamable embeds, direct video files, and `ipfs://` links. A file reports its own load error. Most embeds show their errors inside the iframe without telling the page, so while a YouTube, Vimeo or PeerTube source loads the client asks the host's oEmbed or API whether the video still exists; a 404 skips it. YouTube's player also reports its own errors, which catches videos that exist but may not be embedded. A check that cannot answer (network error, rate limit) lets the source play.
 
-Known gaps are tracked in [roadmap.md](roadmap.md): `ipfs://` sources go through a public gateway, which cannot find content provided only to Bitsocial's routers, and Blender's PeerTube embed fails at some player widths.
+Known gaps are tracked in [roadmap.md](roadmap.md): `ipfs://` sources go through public gateways (the client tries three, after the viewer's own if they set one), which refuse video at will and cannot find content provided only to Bitsocial's routers, and Blender's PeerTube embed fails at some player widths.
+
+## Importing a Channel
+
+The Create page lists the videos a creator already has elsewhere, so a channel does not start empty. Two sources, both read by the browser:
+
+- **YouTube:** the `videos.csv` of the creator's own Google Takeout, made with the Google account in English, since Google translates the column names. Only public videos are taken.
+- **PeerTube:** the public API of the channel's server.
+
+Videos with the same title are the same video, and the PeerTube one becomes the YouTube one's mirror. A title that a list holds twice ("Q&A") is never matched: a missing mirror is better than one that plays another video. What the channel already has is skipped. Posts are dated when they are published, because the protocol refuses old dates, so the description starts with "First published" and the original date.
+
+What it does not do, on purpose:
+
+- **It copies no video.** YouTube's terms do not allow downloading or backing up its videos without permission, and storing them would make WeTube the host. A video whose only source is YouTube dies with it until the creator adds a mirror, and the app says so by showing one source.
+- **It does not read a YouTube channel from its address.** That needs an API key and a server, and would let anyone import anyone. An export from the creator's own account is the simplest proof they control it, though only the creator sees that proof ([curation-and-discovery.md](curation-and-discovery.md#channel-identity-and-impersonation)).
+- **It creates no channel for someone who did not ask.**
 
 ## View Counts
 

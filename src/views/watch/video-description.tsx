@@ -13,17 +13,14 @@ interface VideoDescriptionProps {
 }
 
 export const VideoDescription = ({ post, video }: VideoDescriptionProps) => {
-  const { t, timeAgo, count } = useFormat();
+  const { t, timeAgo } = useFormat();
   const [expanded, setExpanded] = useState(false);
   const edit = post.edit as { timestamp?: number; reason?: string } | undefined;
   const long = video.description.length > COLLAPSED_LENGTH || video.sources.length > 1;
 
   return (
     <div className={styles.description} data-expanded={expanded || undefined}>
-      <p className={styles.descriptionMeta}>
-        {post.timestamp ? <span>{timeAgo(post.timestamp)}</span> : null}
-        {video.sources.length > 1 && <span>{t('x_sources', { number: count(video.sources.length) })}</span>}
-      </p>
+      <p className={styles.descriptionMeta}>{post.timestamp ? <span>{timeAgo(post.timestamp)}</span> : null}</p>
       {video.description && (
         <p className={styles.descriptionText} data-clamped={!expanded || undefined} dir='auto'>
           {video.description}

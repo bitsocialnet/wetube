@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useFeed } from '@bitsocial/bitsocial-react-hooks';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { VideoGrid } from '../../components/video-grid';
 import { HOME_CHANNELS, type ChannelListing } from '../../data/channels';
+import { REPOSITORY_URL } from '../../data/navigation';
 import { useChannel } from '../../hooks/use-channel';
-import { getChannelIdentifier, HOME_COMMUNITIES, shortAddress } from '../../lib/channels';
+import { useListFilter } from '../../hooks/use-list-filter';
+import { usePreferences } from '../../hooks/use-preferences';
+import { getChannelIdentifier, HOME_COMMUNITIES, getChannelName } from '../../lib/channels';
 import {
   DATE_OPTIONS,
   FEATURE_OPTIONS,
@@ -18,6 +21,7 @@ import {
   SORT_OPTIONS,
   SOURCE_OPTIONS,
 } from '../../lib/home-filters';
+import { setPreferences } from '../../lib/preferences';
 import styles from './home.module.css';
 
 // Chips will be the categories (community lists, BSIP-15); until those exist there is one per home channel.
@@ -25,7 +29,7 @@ const ChannelChip = ({ channel, selected, onSelect }: { channel: ChannelListing;
   const community = useChannel(channel.address, { onlyIfCached: true });
   return (
     <button type='button' className={styles.chip} aria-pressed={selected} onClick={onSelect}>
-      {community.title || shortAddress(channel.address)}
+      {getChannelName(channel.address, community.title)}
     </button>
   );
 };
@@ -57,14 +61,36 @@ const FilterGroup = ({ title, param, options, selected, onChange }: FilterGroupP
   </div>
 );
 
+/** Says what WeTube is to someone who has not been here before, once. */
+const Intro = () => {
+  const { t } = useTranslation();
+  return (
+    <aside className={styles.intro}>
+      <p>
+        {t('intro')} <Link to='/create'>{t('start_a_channel')}</Link>{' '}
+        <a href={`${REPOSITORY_URL}/blob/master/how-it-works.md`} target='_blank' rel='noopener noreferrer'>
+          {t('how_wetube_works')}
+        </a>
+      </p>
+      <button type='button' className={styles.clearSearch} aria-label={t('close')} onClick={() => setPreferences({ showIntro: false })}>
+        <X size={18} aria-hidden='true' />
+      </button>
+    </aside>
+  );
+};
+
 const Home = () => {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const { showIntro } = usePreferences();
   const filters = readHomeFilters(searchParams);
   const communities = useMemo(() => (filters.channel ? [getChannelIdentifier(filters.channel)] : HOME_COMMUNITIES), [filters.channel]);
   const { source, feature, query } = filters;
-  const feedFilter = useMemo(() => getHomeFeedFilter({ source, feature, query }), [source, feature, query]);
+  const feedFilter = useListFilter(
+    useMemo(() => getHomeFeedFilter({ source, feature, query }), [source, feature, query]),
+    { communities },
+  );
   const result = useFeed({ communities, sortType: filters.sort, newerThan: getNewerThanSeconds(filters), postsPerPage: 24, filter: feedFilter });
 
   const setParam = (param: string, value: string | undefined) =>
@@ -137,10 +163,12 @@ const Home = () => {
           </button>
         </p>
       )}
+      {showIntro && !filters.query && !filters.channel && !hasActiveFilters(filters) && <Intro />}
       <VideoGrid
         key={`${filters.channel ?? 'all'}:${filters.sort}:${filters.date ?? ''}:${feedFilter.key}`}
         result={result}
         channelCount={communities.length}
+        sort={filters.sort}
         showNewVideos={filters.sort === 'new'}
         emptyMessage={filters.query || hasActiveFilters(filters) ? t('no_videos_match') : t('no_videos_yet')}
       />

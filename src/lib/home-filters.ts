@@ -1,4 +1,5 @@
 import type { CommentsFilter } from '@bitsocial/bitsocial-react-hooks';
+import { getListing } from './channels';
 import { getVideo, isPlayableVideoPost, type VideoComment } from './video-sources';
 
 // Home page filters, kept in the URL so a filtered view can be shared; views/home labels each option.
@@ -23,7 +24,7 @@ export interface HomeFilters {
   feature?: (typeof FEATURE_OPTIONS)[number]['value'];
   /** Text search over titles and descriptions. */
   query?: string;
-  /** One channel's address, chosen with a chip. */
+  /** One reviewed channel's address, chosen with a chip. */
   channel?: string;
 }
 
@@ -36,7 +37,8 @@ export const readHomeFilters = (params: URLSearchParams): HomeFilters => ({
   source: pick(SOURCE_OPTIONS, params.get('source')),
   feature: pick(FEATURE_OPTIONS, params.get('feature')),
   query: params.get('q')?.trim() || undefined,
-  channel: params.get('c') || undefined,
+  // The home page shows reviewed channels only, also through a link someone made.
+  channel: getListing(params.get('c') ?? '')?.address,
 });
 
 export const getNewerThanSeconds = (filters: HomeFilters) => DATE_OPTIONS.find((option) => option.value === filters.date)?.seconds;

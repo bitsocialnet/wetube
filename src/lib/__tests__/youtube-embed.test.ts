@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isYouTubePlayingMessage, withYouTubeJsApi, youTubeListeningMessage } from '../youtube-embed';
+import { readYouTubeMessage, withYouTubeJsApi, youTubeListeningMessages } from '../youtube-embed';
 
 describe('withYouTubeJsApi', () => {
   it('turns on the JavaScript API for the page origin and keeps the other parameters', () => {
@@ -10,24 +10,31 @@ describe('withYouTubeJsApi', () => {
   });
 });
 
-describe('youTubeListeningMessage', () => {
-  it('is the widget channel listening event', () => {
-    expect(JSON.parse(youTubeListeningMessage('preview-1'))).toEqual({ event: 'listening', id: 'preview-1', channel: 'widget' });
+describe('youTubeListeningMessages', () => {
+  it('registers the page and asks for errors', () => {
+    const [listening, errors] = youTubeListeningMessages('player-1').map((message) => JSON.parse(message));
+    expect(listening).toEqual({ event: 'listening', id: 'player-1', channel: 'widget' });
+    expect(errors).toMatchObject({ func: 'addEventListener', args: ['onError'] });
   });
 });
 
-describe('isYouTubePlayingMessage', () => {
-  it('recognizes a playing state change and info updates that show playback', () => {
-    expect(isYouTubePlayingMessage(JSON.stringify({ event: 'onStateChange', info: 1 }))).toBe(true);
-    expect(isYouTubePlayingMessage(JSON.stringify({ event: 'infoDelivery', info: { playerState: 1 } }))).toBe(true);
-    expect(isYouTubePlayingMessage({ event: 'infoDelivery', info: { currentTime: 0.4 } })).toBe(true);
+describe('readYouTubeMessage', () => {
+  it('reads the state, the clock and errors', () => {
+    expect(readYouTubeMessage(JSON.stringify({ event: 'onError', info: 150 }))).toEqual({ failed: true });
+    expect(readYouTubeMessage(JSON.stringify({ event: 'onStateChange', info: 1 }))).toEqual({ state: 'playing' });
+    expect(readYouTubeMessage({ event: 'infoDelivery', info: { currentTime: 4.2, duration: 60, playerState: 2 } })).toEqual({
+      currentTime: 4.2,
+      duration: 60,
+      state: 'paused',
+    });
+    // The length is 0 until the player knows it.
+    expect(readYouTubeMessage({ event: 'initialDelivery', info: { currentTime: 0, duration: 0, playerState: -1 } })).toEqual({ currentTime: 0 });
   });
 
-  it('ignores buffering, unstarted and unrelated messages', () => {
-    expect(isYouTubePlayingMessage(JSON.stringify({ event: 'onStateChange', info: 3 }))).toBe(false);
-    expect(isYouTubePlayingMessage(JSON.stringify({ event: 'initialDelivery', info: { playerState: -1, currentTime: 0 } }))).toBe(false);
-    expect(isYouTubePlayingMessage(JSON.stringify({ event: 'onReady' }))).toBe(false);
-    expect(isYouTubePlayingMessage('not json')).toBe(false);
-    expect(isYouTubePlayingMessage(null)).toBe(false);
+  it('counts any other player event as an answer, and ignores unrelated messages', () => {
+    expect(readYouTubeMessage(JSON.stringify({ event: 'onReady' }))).toEqual({});
+    expect(readYouTubeMessage('not json')).toBeUndefined();
+    expect(readYouTubeMessage({ type: 'challengeAnswer' })).toBeUndefined();
+    expect(readYouTubeMessage(null)).toBeUndefined();
   });
 });

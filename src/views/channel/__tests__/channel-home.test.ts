@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ChannelHome } from '../channel-home';
 
 const { useFeed } = vi.hoisted(() => ({ useFeed: vi.fn() }));
-vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useFeed }));
+vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useFeed, useCommunities: () => ({ communities: [] }) }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('../../../components/post-card', () => ({ PostCard: () => 'loaded post' }));
 vi.mock('../../../components/video-card', () => ({ VideoCard: () => 'loaded video' }));
@@ -14,7 +14,9 @@ const empty = { state: 'succeeded', feed: [], hasMore: false, communityKeysWithU
 const loaded = { ...empty, feed: [{ cid: 'QmItem' }] };
 const failed = { ...empty, state: 'failed', hasMore: true };
 const render = () =>
-  renderToStaticMarkup(createElement(MemoryRouter, null, createElement(ChannelHome, { channelAddress: 'channel.bso', communities: [{ name: 'channel.bso' }] })));
+  renderToStaticMarkup(
+    createElement(MemoryRouter, null, createElement(ChannelHome, { channelAddress: 'channel.bso', communities: [{ name: 'channel.bso' }], showsAdult: false })),
+  );
 
 describe('Channel Home shelves', () => {
   it('keeps loaded posts visible when the video feed fails', () => {

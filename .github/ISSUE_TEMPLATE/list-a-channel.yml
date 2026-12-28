@@ -1,0 +1,36 @@
+name: List my channel
+description: Ask for your channel's videos to show on WeTube's home page and in its search.
+title: "List channel: "
+labels: ["channel listing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anyone can already open your channel by its address. Listing adds its videos to the home page, search and related videos. What we check is written in [moderation.md](https://github.com/bitsocialnet/wetube/blob/master/moderation.md). To report a video, use the Report button in the app, not a public issue.
+  - type: input
+    id: address
+    attributes:
+      label: Channel address
+      placeholder: 12D3KooW… or name.bso
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What is the channel about, and what language is it in?
+    validations:
+      required: true
+  - type: input
+    id: elsewhere
+    attributes:
+      label: Where else do you publish?
+      description: A public page of yours that links to your WeTube channel shows us it is really you.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send this
+      options:
+        - label: I made these videos or have the right to share them.
+          required: true
+        - label: Adult videos are marked as adult.
+          required: true

@@ -18,14 +18,14 @@
 
 **What happens when a video disappears?** Open *Sintel* on the Open Movies demo channel. Its first link is deliberately broken. When YouTube reports the video missing, WeTube tries the next source. The watch page, comments and likes stay put.
 
-[![WeTube’s watch page for Sintel. The YouTube link failed, the player switched to Blender’s PeerTube server and the title has a “4 sources” button.](docs/readme/sintel.webp)](docs/readme/sources.webp)
+[![WeTube’s watch page for Sintel. The YouTube link failed, the player switched to the Internet Archive’s file and a button reads “archive.org · 4 sources”.](docs/readme/sintel.webp)](docs/readme/sources.webp)
 
 <details>
 <summary>See all four sources for <em>Sintel</em></summary>
 
-In this example, choose **4 sources** beside the title to switch hosts yourself. You can also open a source directly. A channel owner can replace a broken mirror without reposting the video.
+In this example, choose **archive.org · 4 sources** under the title to switch hosts yourself. You can also open a source directly. A channel owner can replace a broken mirror without reposting the video.
 
-![The Sources dialog shows YouTube offline, Blender’s PeerTube selected, and file and IPFS mirrors that have yet to be checked.](docs/readme/sources.webp)
+![The Sources dialog shows the first YouTube link offline, the Internet Archive’s file playing, and mirrors on Blender’s PeerTube and YouTube online.](docs/readme/sources.webp)
 
 </details>
 
@@ -33,11 +33,11 @@ In this example, choose **4 sources** beside the title to switch hosts yourself.
 
 Each channel is a Bitsocial community. Pick **Open Movies** on the home page or type a community address into search. Choose **Filters** → **Mirrored (2+ sources)** to find videos with a backup.
 
-![The WeTube home feed showing six Blender films, with a source count under each video.](docs/readme/feed.webp)
+![The WeTube home feed with the Open Movies channel selected: five Blender films, with a source count under each video.](docs/readme/feed.webp)
 
-<sub>Screenshots show the preview client with sample posts based on <a href="https://video.blender.org/video-channels/blender_open_movies">Blender Open Movies</a> and the <a href="src/components/player/__tests__/player-state.test.ts">Sintel fallback test</a>. Film artwork by Blender Foundation and Blender Studio.</sub>
+<sub>Screenshots show the preview client with the Open Movies demo channel. Film artwork by Blender Foundation and Blender Studio.</sub>
 
-**Early preview.** You can watch videos, subscribe to channels and save videos for later in your browser. Uploads, posting, view counts and monetization are [planned](roadmap.md).
+**Early preview.** Watch, comment, like and subscribe without signing up. To start a channel, connect a Bitsocial node in the settings: then you can publish videos with their mirrors, change the mirrors later, and import what you already have from YouTube's export or PeerTube. Channels without a node, uploads, view counts and monetization are [planned](roadmap.md).
 
 ## Development
 
@@ -66,7 +66,7 @@ https://vimeo.com/76979871
 ipfs://bafy…/video.mp4
 ```
 
-Authors can edit the mirror list in `content`. The original `link` stays fixed. WeTube supports YouTube, Invidious, Vimeo, PeerTube, Odysee, Bitchute and Streamable embeds, direct video files and `ipfs://` links through a [public gateway](video-sources.md#source-types-and-availability).
+Authors can edit the mirror list in `content`. The original `link` stays fixed. WeTube supports YouTube, Invidious, Vimeo, PeerTube, Odysee, Bitchute and Streamable embeds, direct video files and `ipfs://` links through [public gateways](video-sources.md#source-types-and-availability).
 
 ## The Thesis
 
@@ -85,13 +85,13 @@ The table describes the full design. Several parts depend on earlier phases of t
 | Homepage / trending | Categories: community lists of channels, ranked by users' pubsub votes |
 | Recommendation algorithm | Search and recommendation providers, separate from the node RPC, with a Forge-run default; users can switch them or turn them off |
 | Monetization | Bitsocial Chain: tipping, revenue sharing; ads run by RPCs or by channel owners themselves |
-| Terms of service, global bans | None. Each channel sets its own rules; no one can set rules for all channels |
+| Terms of service, global bans | None for the network. Each channel sets its own rules, and each copy of the app decides what it shows ([moderation.md](moderation.md)) |
 
 **Bitsocial carries the [list of sources](video-sources.md).** Video hosts and peers serve the files. A video remains watchable as long as at least one working source is reachable.
 
 ## What Channel Owners Control
 
-The channel owner controls the community’s key and sets its moderation rules. They can run their own node and list copies of a video on independent hosts. The design also calls for [non-custodial hosting](how-it-works.md) and [creator-run monetization](monetization.md).
+The channel owner controls the community’s key and sets its moderation rules. They can run their own node and list copies of a video on independent hosts. The design also calls for [non-custodial hosting](how-it-works.md#starting-a-channel) and [creator-run monetization](monetization.md).
 
 Viewers connect to channels peer-to-peer. Because a channel is an ordinary Bitsocial community, you can open it in Seedit or 5chan too.
 
@@ -100,8 +100,10 @@ Viewers connect to channels peer-to-peer. Because a channel is an ordinary Bitso
 - [how-it-works.md](how-it-works.md) — architecture: channels as communities, nodes, RPCs, the posting model
 - [video-sources.md](video-sources.md) — the embed source list: how videos stay up without Bitsocial hosting them
 - [curation-and-discovery.md](curation-and-discovery.md) — categories as voted community lists, discovery without a global algorithm
+- [moderation.md](moderation.md) — what the default app shows, who is responsible for what, reports and the blocklist
 - [views.md](views.md) — view counts through view providers that viewers choose
 - [roadmap.md](roadmap.md) — what is built, what is next, and the decisions behind it
+- [launch.md](launch.md) — what is missing before the first creators, before the public, and before an announcement
 - [monetization.md](monetization.md) — tipping, revenue sharing, and ads via Bitsocial Chain and RPCs
 - [open-questions.md](open-questions.md) — design decisions not yet made
 - [design/logo](design/logo/README.md) — the WeTube logo: files, colors, construction and [concept mockups](design/logo/README.md#showcase)

@@ -48,8 +48,11 @@
   font-weight: 600;
 }
 
+.item:global(.active) svg {
+  color: var(--accent);
+}
+
 .fullLabel,
-.signIn,
 .footer {
   display: none;
 }
@@ -82,35 +85,8 @@
   display: none;
 }
 
-:is(.sidebar[data-expanded], .sidebar[data-drawer-open]) :is(.signIn, .footer) {
+:is(.sidebar[data-expanded], .sidebar[data-drawer-open]) .footer {
   display: block;
-}
-
-.signIn {
-  margin: 12px 0 0;
-  padding: 16px 12px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-}
-
-.signIn p {
-  margin: 0 0 12px;
-}
-
-.signInButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.signInButton:hover {
-  background: var(--surface);
 }
 
 .footer {

@@ -1,17 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, Plus, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import logoOnDark from '../../../design/logo/wetube-logo-on-dark.svg';
 import logoOnLight from '../../../design/logo/wetube-logo-on-light.svg';
 import { useTheme } from '../../hooks/use-theme';
 import { channelPath, looksLikeChannelAddress } from '../../lib/channels';
 import { AccountMenu } from '../account-menu';
-import { CreateMenu } from '../create-menu';
 import { NotificationsMenu } from '../notifications-menu';
 import styles from './app-header.module.css';
-import { VoiceSearch } from './voice-search';
 
 interface AppHeaderProps {
   onToggleSidebar: () => void;
@@ -94,11 +92,13 @@ export const AppHeader = ({ onToggleSidebar, solid = false }: AppHeaderProps) =>
       </div>
       <div className={styles.center}>
         <SearchForm />
-        <VoiceSearch />
       </div>
       <div className={styles.end}>
         <PhoneSearch />
-        <CreateMenu />
+        <Link to='/create' className={styles.create} aria-label={t('create')}>
+          <Plus size={22} aria-hidden='true' />
+          <span className={styles.createLabel}>{t('create')}</span>
+        </Link>
         <NotificationsMenu />
         <AccountMenu />
       </div>

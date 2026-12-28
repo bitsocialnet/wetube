@@ -28,7 +28,8 @@
 
 .skeletonThumbnail {
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
+  margin-inline: var(--card-media-margin, 0);
+  border-radius: var(--card-media-radius, var(--radius));
 }
 
 .skeletonLine,
@@ -46,5 +47,14 @@
 @keyframes pulse {
   50% {
     opacity: 0.55;
+  }
+}
+
+/* Phones show one column with the picture from edge to edge, as in YouTube's app; the card reads these. */
+@media (max-width: 640px) {
+  .grid {
+    --card-media-margin: calc(-1 * var(--page-gutter));
+    --card-media-radius: 0;
+    row-gap: 24px;
   }
 }

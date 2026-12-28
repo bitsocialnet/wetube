@@ -1,47 +1,105 @@
-import { useCallback, useReducer, type ReactNode } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
+import { Layers } from 'lucide-react';
+import { useStore } from 'zustand';
 import { useFormat } from '../../hooks/use-format';
-import { useSourceAvailability } from '../../hooks/use-source-availability';
 import type { VideoSource } from '../../lib/video-sources';
-import { getSourceStatus, initialPlayerState, playerReducer } from './player-state';
+import { createSourceAvailabilityStore } from '../../stores/source-availability-store';
+import { EmbedPlayer } from './embed-player';
+import { isAtEnd, type PlaybackPosition } from './file-playback';
+import { FilePlayer } from './file-player';
+import { getHostAnswer, getInitialPlayerState, getPlayingSource, getSourceStatus, playerReducer } from './player-state';
 import { SourcesDialog } from './sources-dialog';
 import styles from './player.module.css';
+
+const PROGRESS_INTERVAL_MS = 5_000;
 
 interface PlayerProps {
   sources: VideoSource[];
   title: string;
-  /** The video's heading, shown under the player with the sources button beside it. */
-  children?: ReactNode;
+  /** What a video file shows before it plays, when no source brings its own thumbnail. */
+  posterUrl?: string;
+  /** Start playing as soon as the browser allows it. */
+  autoplay?: boolean;
+  /** The second to start from, for a video watched before. */
+  startAt?: number;
+  /** Runs every few seconds of playback, and once more when the player goes away. Must be stable. */
+  onProgress?: (time: number, duration: number) => void;
+  /** What goes under the player. The sources button belongs to the player's state; the page places it. */
+  children?: (sourcesButton: ReactNode) => ReactNode;
 }
 
-const EMBED_SANDBOX = 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation allow-same-origin';
-const EMBED_ALLOW = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-
 /**
- * Plays one of a video's sources and lets the viewer switch between them in a dialog next to the title. A
- * source that fails moves the player to the next one: a file reports its own load error, and an embed is
- * checked against its host's oEmbed or API (useSourceAvailability). Key this component by video so its
- * state resets.
+ * Plays one of a video's sources and lets the viewer switch between them in a dialog. A source that fails or
+ * stops sending data moves the player to the next one, which continues from the same second. Key this
+ * component by video so its state resets.
  */
-export const Player = ({ sources, title, children }: PlayerProps) => {
+export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 0, onProgress, children }: PlayerProps) => {
   const { t, language } = useFormat();
-  const [state, dispatch] = useReducer(playerReducer, initialPlayerState);
-  const source = sources[state.selectedIndex];
+  const [state, dispatch] = useReducer(playerReducer, sources, getInitialPlayerState);
+  const playbackRef = useRef<PlaybackPosition>({ time: startAt, playing: autoplay });
+  const [availability] = useState(createSourceAvailabilityStore);
+  const answers = useStore(availability, (store) => store.answers);
+  // A video its host says is gone counts as failed. React renders again with the next source before it shows this one.
+  for (const candidate of sources) {
+    if (getHostAnswer(answers, candidate) === 'unavailable' && !state.failedUrls.includes(candidate.playUrl))
+      dispatch({ type: 'fail', playUrl: candidate.playUrl, sources });
+  }
+  const source = getPlayingSource(state, sources);
   const markFailed = useCallback((failed: VideoSource) => dispatch({ type: 'fail', playUrl: failed.playUrl, sources }), [sources]);
   const markAvailable = useCallback((available: VideoSource) => dispatch({ type: 'available', playUrl: available.playUrl }), []);
-  const selectSource = useCallback((index: number) => dispatch({ type: 'select', index, playUrl: sources[index].playUrl }), [sources]);
-  useSourceAvailability(source, markFailed, markAvailable);
+  const progress = useRef<{ time: number; duration: number; reportedAt: number }>({ time: 0, duration: 0, reportedAt: 0 });
+  const selectSource = (chosen: VideoSource) => {
+    // A video watched to its end starts over. Continuing from there, every other source would seem too short.
+    if (isAtEnd(progress.current.time, progress.current.duration)) playbackRef.current.time = 0;
+    playbackRef.current.playing = true;
+    // Choosing a source tries it again, whatever its host said before.
+    if (chosen.availabilityUrl) availability.getState().forget(chosen.availabilityUrl);
+    dispatch({ type: 'select', playUrl: chosen.playUrl });
+  };
+
+  const recordProgress = useCallback(
+    (time: number, duration: number) => {
+      const now = Date.now();
+      const due = now - progress.current.reportedAt >= PROGRESS_INTERVAL_MS;
+      progress.current = { time, duration, reportedAt: due ? now : progress.current.reportedAt };
+      if (due) onProgress?.(time, duration);
+    },
+    [onProgress],
+  );
+  useEffect(() => {
+    const report = () => {
+      const { time, duration } = progress.current;
+      if (duration > 0) onProgress?.(time, duration);
+    };
+    // Closing a tab does not unmount the page.
+    window.addEventListener('pagehide', report);
+    return () => {
+      window.removeEventListener('pagehide', report);
+      report();
+    };
+  }, [onProgress]);
 
   if (!source) {
     return (
       <div className={styles.player}>
         <div className={styles.message}>{t('no_playable_source')}</div>
-        {children}
+        {children?.(null)}
       </div>
     );
   }
 
-  const allFailed = sources.every((candidate) => state.failedUrls.includes(candidate.playUrl));
-  const skipped = sources.filter((candidate) => state.failedUrls.includes(candidate.playUrl) && candidate !== source);
+  const hasFailed = (candidate: VideoSource) => state.failedUrls.includes(candidate.playUrl);
+  const allFailed = sources.every(hasFailed);
+  // A source that failed may have taken its thumbnail with it: YouTube answers a gray placeholder for a removed video.
+  const poster = sources.find((candidate) => candidate.thumbnailUrl && !hasFailed(candidate))?.thumbnailUrl ?? posterUrl;
+  const skipped = sources.filter((candidate) => hasFailed(candidate) && candidate !== source);
+  const player = {
+    source,
+    playbackRef,
+    hasAlternative: sources.some((candidate) => candidate !== source && !hasFailed(candidate)),
+    onFailed: markFailed,
+    onProgress: recordProgress,
+  };
 
   return (
     <div className={styles.player}>
@@ -51,49 +109,29 @@ export const Player = ({ sources, title, children }: PlayerProps) => {
             {sources.length === 1 ? t('source_failed') : t('all_sources_failed', { number: sources.length })}
           </div>
         ) : source.kind === 'file' ? (
-          <video
-            key={source.playUrl}
-            className={styles.media}
-            src={source.playUrl}
-            controls
-            playsInline
-            preload='metadata'
-            onLoadedMetadata={() => markAvailable(source)}
-            onError={() => markFailed(source)}
-          />
+          <FilePlayer key={state.choices} {...player} posterUrl={poster} onAvailable={markAvailable} />
         ) : (
-          <iframe
-            key={source.playUrl}
-            className={styles.media}
-            src={source.playUrl}
-            title={`${title} (${source.label})`}
-            allow={EMBED_ALLOW}
-            allowFullScreen
-            sandbox={EMBED_SANDBOX}
-            // YouTube refuses to play an embed that sends no referrer, and PeerTube's player then fails to load
-            // its preview image ("Invalid width to find appropriate image"). Both get the origin only.
-            referrerPolicy={source.kind === 'youtube' || source.kind === 'peertube' ? 'origin' : 'no-referrer'}
-          />
+          <EmbedPlayer key={`${state.choices}:${source.playUrl}`} {...player} title={title} availability={availability} />
         )}
       </div>
       {!allFailed && skipped.length > 0 && (
         <p className={styles.notice} role='status'>
+          <Layers size={18} aria-hidden='true' />
           {t('playing_from', {
             failed: new Intl.ListFormat(language, { type: 'conjunction' }).format(skipped.map((candidate) => candidate.label)),
             source: source.label,
           })}
         </p>
       )}
-      <div className={styles.titleRow}>
-        {children}
+      {children?.(
         <SourcesDialog
           sources={sources}
-          getStatus={(index) => getSourceStatus(state, sources, index)}
+          current={allFailed ? undefined : source}
+          availability={availability}
+          getStatus={(candidate) => getSourceStatus(state, sources, candidate, getHostAnswer(answers, candidate))}
           onSelect={selectSource}
-          onUnavailable={markFailed}
-          onAvailable={markAvailable}
-        />
-      </div>
+        />,
+      )}
     </div>
   );
 };

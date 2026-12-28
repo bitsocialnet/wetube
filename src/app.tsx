@@ -1,17 +1,20 @@
 import { useLayoutEffect, useState, type ReactNode } from 'react';
 import { Route, Routes, useLocation, useMatch, useParams } from 'react-router-dom';
 import { AppHeader } from './components/app-header';
-import { Sidebar } from './components/sidebar';
-import { PLANNED_PAGE_PATHS } from './data/navigation';
+import { ChallengeDialog } from './components/challenge-dialog';
+import { ErrorBoundary } from './components/error-boundary';
+import { BottomNav, Sidebar } from './components/sidebar';
+import { Toasts } from './components/ui';
 import { getChannelAddressFromHandle, getChannelSection, getScrollPage } from './lib/channels';
 import Channel from './views/channel';
+import { Create, ImportVideos, PublishVideo } from './views/create';
 import Home from './views/home';
+import { History, LikedVideos, WatchLater } from './views/library';
 import NotFound from './views/not-found';
-import Planned from './views/planned';
 import Post from './views/post';
+import Settings from './views/settings';
 import Subscriptions from './views/subscriptions';
 import Watch from './views/watch';
-import WatchLater from './views/watch-later';
 import styles from './app.module.css';
 
 const SIDEBAR_EXPANDED_KEY = 'wetube:sidebar-expanded';
@@ -42,6 +45,7 @@ const ChannelRoute = ({ children }: { children: ReactNode }) => {
 };
 
 const App = () => {
+  const { pathname } = useLocation();
   const [sidebarExpanded, setSidebarExpanded] = useState(readSidebarExpanded);
   const [drawerOpen, setDrawerOpen] = useState(false);
   // As on YouTube, the watch page has no sidebar; the menu button opens it as a drawer.
@@ -70,41 +74,51 @@ const App = () => {
       <div className={styles.body}>
         <Sidebar expanded={sidebarExpanded} overlay={onWatchPage} drawerOpen={drawerOpen} onCloseDrawer={() => setDrawerOpen(false)} />
         <main className={styles.main} data-watch={onWatchPage || undefined}>
-          <Routes>
-            <Route path='/' element={<Home />} />
-            <Route path='/feed/subscriptions' element={<Subscriptions />} />
-            <Route path='/feed/watch-later' element={<WatchLater />} />
-            {PLANNED_PAGE_PATHS.map((path) => (
-              <Route key={path} path={path} element={<Planned />} />
-            ))}
-            <Route
-              path='/:channelHandle/:channelSection?'
-              element={
-                <ChannelRoute>
-                  <Channel />
-                </ChannelRoute>
-              }
-            />
-            <Route
-              path='/:channelHandle/v/:videoCid'
-              element={
-                <ChannelRoute>
-                  <Watch />
-                </ChannelRoute>
-              }
-            />
-            <Route
-              path='/:channelHandle/post/:postCid'
-              element={
-                <ChannelRoute>
-                  <Post />
-                </ChannelRoute>
-              }
-            />
-            <Route path='*' element={<NotFound />} />
-          </Routes>
+          {/* A page starts afresh for each address, except that a channel's tabs are one page. */}
+          <ErrorBoundary key={getScrollPage(pathname)} pathname={pathname}>
+            <Routes>
+              <Route path='/' element={<Home />} />
+              <Route path='/feed/subscriptions' element={<Subscriptions />} />
+              <Route path='/feed/history' element={<History />} />
+              <Route path='/feed/liked' element={<LikedVideos />} />
+              <Route path='/feed/watch-later' element={<WatchLater />} />
+              <Route path='/create' element={<Create />} />
+              <Route path='/create/video' element={<PublishVideo />} />
+              <Route path='/create/import' element={<ImportVideos />} />
+              <Route path='/settings' element={<Settings />} />
+              <Route
+                path='/:channelHandle/:channelSection?'
+                element={
+                  <ChannelRoute>
+                    <Channel />
+                  </ChannelRoute>
+                }
+              />
+              <Route
+                path='/:channelHandle/v/:videoCid'
+                element={
+                  <ChannelRoute>
+                    <Watch />
+                  </ChannelRoute>
+                }
+              />
+              <Route
+                path='/:channelHandle/post/:postCid'
+                element={
+                  <ChannelRoute>
+                    <Post />
+                  </ChannelRoute>
+                }
+              />
+              <Route path='*' element={<NotFound />} />
+            </Routes>
+          </ErrorBoundary>
         </main>
       </div>
+      {/* As in YouTube's app, the watch page has no bar. */}
+      {!onWatchPage && <BottomNav />}
+      <ChallengeDialog />
+      <Toasts />
     </div>
   );
 };

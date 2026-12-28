@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useFeed, type CommunityIdentifier } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { VideoGrid } from '../../components/video-grid';
+import { useListFilter } from '../../hooks/use-list-filter';
 import { videoPostsFilter } from '../../lib/video-sources';
 import styles from './channel.module.css';
 
@@ -13,14 +14,16 @@ type Sort = (typeof SORTS)[number];
 interface ChannelVideosProps {
   channelAddress: string;
   communities: CommunityIdentifier[];
+  /** The viewer has a role here, so nothing is held back from them. */
+  showsAdult: boolean;
 }
 
 /** The Videos tab: every video of the channel, and nothing else it posts. */
-export const ChannelVideos = ({ channelAddress, communities }: ChannelVideosProps) => {
+export const ChannelVideos = ({ channelAddress, communities, showsAdult }: ChannelVideosProps) => {
   const { t } = useTranslation();
   const labels: Record<Sort, string> = { new: t('latest'), topAll: t('popular') };
   const [sort, setSort] = useState<Sort>('new');
-  const result = useFeed({ communities, sortType: sort, postsPerPage: 24, filter: videoPostsFilter });
+  const result = useFeed({ communities, sortType: sort, postsPerPage: 24, filter: useListFilter(videoPostsFilter, { showsAdult }) });
 
   return (
     <>
@@ -35,6 +38,7 @@ export const ChannelVideos = ({ channelAddress, communities }: ChannelVideosProp
         key={`${channelAddress}:${sort}`}
         result={result}
         channelCount={1}
+        sort={sort}
         showNewVideos={sort === 'new'}
         showChannel={false}
         emptyMessage={t('channel_no_videos')}

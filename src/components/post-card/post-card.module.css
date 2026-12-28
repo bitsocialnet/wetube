@@ -137,9 +137,15 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 16px;
+  min-height: 40px;
   margin-top: auto;
   padding-top: 8px;
+  font-size: 13px;
+}
+
+.actions:empty {
+  display: none;
 }
 
 .action {
@@ -161,6 +167,7 @@
   color: var(--ink);
 }
 
-.actions > :first-child .action {
-  margin-inline-start: -10px;
+/* The button's own padding, so its icon starts where the text and the counts beside it do. */
+.actions .action {
+  margin-inline: -10px;
 }

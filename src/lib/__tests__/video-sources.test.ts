@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getPreviewSource, getVideo, getVideoSources, isPlayableVideoPost, parseVideoSource, splitVideoContent, type VideoSource } from '../video-sources';
+import { getPosterUrl, getPreviewSource, getVideo, getVideoSources, isPlayableVideoPost, parseVideoSource, splitVideoContent, type VideoSource } from '../video-sources';
 
 describe('parseVideoSource', () => {
   it('embeds YouTube watch, short, shorts and live links through youtube-nocookie', () => {
@@ -69,7 +69,8 @@ describe('parseVideoSource', () => {
     expect(parseVideoSource('ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4')).toMatchObject({
       kind: 'file',
       label: 'IPFS',
-      playUrl: 'https://ipfs.io/ipfs/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4',
+      playUrl: 'https://ipfs.filebase.io/ipfs/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4',
+      alternativeUrls: [expect.stringContaining('https://eu.orbitor.dev/ipfs/bafy'), expect.stringContaining('https://gateway.pinata.cloud/ipfs/bafy')],
     });
     expect(parseVideoSource('https://cdn.example.org/stream', { linkHtmlTagName: 'video' })?.kind).toBe('file');
   });
@@ -78,6 +79,8 @@ describe('parseVideoSource', () => {
     expect(parseVideoSource('https://v.redd.it/abc123')).toBeUndefined();
     expect(parseVideoSource('https://example.org/article')).toBeUndefined();
     expect(parseVideoSource('javascript:alert(1)')).toBeUndefined();
+    // A path that climbs out of the CID would open another page of the gateway.
+    expect(parseVideoSource('ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/../../evil.mp4')).toBeUndefined();
     expect(parseVideoSource('not a url')).toBeUndefined();
   });
 });
@@ -92,7 +95,13 @@ describe('splitVideoContent', () => {
   });
 
   it('accepts a markdown heading and stops at the first line without a URL', () => {
-    expect(splitVideoContent('## Sources\n\nhttps://a.example/v.mp4\nnot a link\nhttps://b.example/v.mp4').mirrorUrls).toEqual(['https://a.example/v.mp4']);
+    expect(splitVideoContent('## Mirrors\n\nhttps://a.example/v.mp4\nnot a link\nhttps://b.example/v.mp4').mirrorUrls).toEqual(['https://a.example/v.mp4']);
+  });
+
+  it('leaves links it cannot play in the description, under their heading', () => {
+    const own = 'About.\n\nMirrors:\nhttps://rumble.example/v123-foo.html';
+    expect(splitVideoContent(own)).toEqual({ description: own, mirrorUrls: [] });
+    expect(splitVideoContent(`${own}\nhttps://odysee.com/@me/foo\n\nThanks`)).toEqual({ description: `${own}\n\nThanks`, mirrorUrls: ['https://odysee.com/@me/foo'] });
   });
 
   it('keeps content without a mirror heading as the description', () => {
@@ -114,12 +123,29 @@ describe('getVideoSources and getVideo', () => {
     expect(getVideoSources(post).map((source) => source.label)).toEqual(['youtube.com', 'vimeo.com']);
   });
 
+  it('plays a gateway link from the other gateways too when the same file is an ipfs:// mirror', () => {
+    const mirror = 'ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/film.webm';
+    const ipfs = parseVideoSource(mirror) as VideoSource;
+    expect(ipfs.alternativeUrls?.length).toBeGreaterThan(0);
+    for (const content of [`Mirrors:\n${mirror}`, `Mirrors:\n${mirror}\n${ipfs.playUrl}`]) {
+      const sources = getVideoSources({ link: ipfs.playUrl, content });
+      expect(sources).toHaveLength(1);
+      expect(sources[0]).toMatchObject({ url: ipfs.playUrl, playUrl: ipfs.playUrl, alternativeUrls: ipfs.alternativeUrls });
+    }
+  });
+
   it('builds the video with a trimmed title and thumbnail candidates from its sources, then the community', () => {
     expect(getVideo({ ...post, thumbnailUrl: 'https://cdn.example/thumb.jpg' })).toMatchObject({
       title: 'Redundant embeds',
-      description: 'Description',
+      description: 'Description\n\nMirrors:\nhttps://example.org/not-a-video',
       thumbnailUrls: ['https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', 'https://cdn.example/thumb.jpg'],
     });
+  });
+
+  it("takes a file's poster from anywhere but YouTube", () => {
+    const videoWith = (thumbnailUrl?: string) => getVideo({ ...post, thumbnailUrl })!;
+    expect(getPosterUrl(videoWith('https://cdn.example/thumb.jpg'))).toBe('https://cdn.example/thumb.jpg');
+    expect(getPosterUrl(videoWith())).toBeUndefined();
   });
 
   it('falls back to the first description line for the title', () => {

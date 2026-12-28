@@ -1,4 +1,6 @@
 import type { CommentsFilter } from '@bitsocial/bitsocial-react-hooks';
+import { getIpfsGateways } from './ipfs-gateways';
+import { getPreferences } from './preferences';
 
 // A WeTube video is an ordinary Bitsocial post. Until a BSIP standardizes the schema, the demo
 // convention is:
@@ -6,6 +8,7 @@ import type { CommentsFilter } from '@bitsocial/bitsocial-react-hooks';
 //     (5chan, Seedit) still render the video;
 //   - post.content is the description, optionally followed by a "Mirrors:" line and one URL per
 //     line. Authors can edit content but not link, so the mirror list is the part that can rotate.
+//     Links WeTube cannot play stay in the description, under their heading.
 
 export type VideoSourceKind = 'youtube' | 'vimeo' | 'peertube' | 'odysee' | 'bitchute' | 'streamable' | 'file';
 
@@ -13,8 +16,10 @@ export interface VideoSource {
   /** The URL as the channel owner published it. */
   url: string;
   kind: VideoSourceKind;
-  /** iframe src for embeds, <video> src for files. */
+  /** iframe src for embeds, <video> src for files. Identifies the source in the player's state. */
   playUrl: string;
+  /** Other addresses of the same file, tried in order before the source counts as failed (IPFS gateways). */
+  alternativeUrls?: string[];
   /** Short label for the source switcher. */
   label: string;
   thumbnailUrl?: string;
@@ -46,9 +51,6 @@ export interface Video {
   /** Thumbnail candidates in order: the sources' own, then the one the community fetched for the link. */
   thumbnailUrls: string[];
 }
-
-// ipfs:// sources load through a public gateway for now; verified in-browser IPFS playback comes later.
-export const IPFS_GATEWAY_URL = 'https://ipfs.io';
 
 const YOUTUBE_HOSTS = new Set([
   'youtube.com',
@@ -100,7 +102,11 @@ const parseIpfsSource = (rawUrl: string): VideoSource | undefined => {
   const path = rawUrl.slice('ipfs://'.length).replace(/^ipfs\//, '');
   const cid = path.split(/[/?#]/)[0];
   if (!cid || !/^[a-z0-9]+$/i.test(cid)) return undefined;
-  return { url: rawUrl, kind: 'file', playUrl: `${IPFS_GATEWAY_URL}/ipfs/${path}`, label: 'IPFS' };
+  const root = `/ipfs/${cid}`;
+  const [playUrl, ...alternativeUrls] = getIpfsGateways(getPreferences().ipfsGateway).map((gateway) => new URL(`/ipfs/${path}`, gateway));
+  // The URL parser resolves "..", which could otherwise leave the CID.
+  if (playUrl.pathname !== root && !playUrl.pathname.startsWith(`${root}/`)) return undefined;
+  return { url: rawUrl, kind: 'file', playUrl: playUrl.href, alternativeUrls: alternativeUrls.map((url) => url.href), label: 'IPFS' };
 };
 
 /** Returns a playable source for a URL, or undefined when WeTube cannot play it. */
@@ -186,44 +192,65 @@ export const parseVideoSource = (rawUrl: string, options: { linkHtmlTagName?: st
   return undefined;
 };
 
-const MIRRORS_HEADING = /^\s*(?:#{1,6}\s*)?(?:\*\*)?(?:mirrors|sources)(?:\*\*)?\s*:?\s*$/i;
+const MIRRORS_HEADING = /^\s*(?:#{1,6}\s*)?(?:\*\*)?mirrors(?:\*\*)?\s*:?\s*$/i;
 const URL_IN_LINE = /(?:https?|ipfs):\/\/[^\s<>()"'\]]+/i;
 const TRAILING_PUNCTUATION = /[.,;:!?]+$/;
 
-/** Splits a video post's content into its description and the URLs listed under "Mirrors:". */
-export const splitVideoContent = (content: string | undefined): { description: string; mirrorUrls: string[] } => {
-  if (!content) return { description: '', mirrorUrls: [] };
-  const lines = content.split(/\r?\n/);
-  const headingIndex = lines.findIndex((line) => MIRRORS_HEADING.test(line));
-  if (headingIndex === -1) return { description: content.trim(), mirrorUrls: [] };
-
+// WeTube writes its list last, so a description may hold a heading of its own above it. Only what plays counts as a
+// mirror: `others` are the lines whose links do not, which belong to the text.
+const findMirrorSection = (lines: string[]) => {
+  const headingIndex = lines.findLastIndex((line) => MIRRORS_HEADING.test(line));
+  if (headingIndex === -1) return undefined;
   const mirrorUrls: string[] = [];
+  const others: string[] = [];
   let end = headingIndex + 1;
   for (; end < lines.length; end++) {
     const line = lines[end].trim();
     if (!line) {
-      if (mirrorUrls.length > 0) break;
+      if (mirrorUrls.length + others.length > 0) break;
+      continue;
+    }
+    // WeTube writes bare URLs, which may hold parentheses or end in punctuation. The forgiving match below is for
+    // lists written by hand, with bullets or text around the link.
+    if (/^(?:https?|ipfs):\/\/[^\s<>]+$/i.test(line) && parseVideoSource(line)) {
+      mirrorUrls.push(line);
       continue;
     }
     const match = line.match(URL_IN_LINE);
     if (!match) break;
-    mirrorUrls.push(match[0].replace(TRAILING_PUNCTUATION, ''));
+    const url = match[0].replace(TRAILING_PUNCTUATION, '');
+    if (parseVideoSource(url)) mirrorUrls.push(url);
+    else others.push(lines[end]);
   }
-
-  const description = [...lines.slice(0, headingIndex), ...lines.slice(end)].join('\n').trim();
-  return { description, mirrorUrls };
+  return { headingIndex, end, mirrorUrls, others };
 };
+
+/** Splits a video post's content into its description and the playable URLs listed under "Mirrors:". */
+export const splitVideoContent = (content: string | undefined): { description: string; mirrorUrls: string[] } => {
+  if (!content) return { description: '', mirrorUrls: [] };
+  const lines = content.split(/\r?\n/);
+  const section = findMirrorSection(lines);
+  if (!section) return { description: content.trim(), mirrorUrls: [] };
+  const { headingIndex, end, mirrorUrls, others } = section;
+  const kept = others.length > 0 ? [lines[headingIndex], ...others] : [];
+  return { description: [...lines.slice(0, headingIndex), ...kept, ...lines.slice(end)].join('\n').trim(), mirrorUrls };
+};
+
+/** The content of a video post with this description and mirrors, the reverse of splitVideoContent. */
+export const joinVideoContent = (description: string, mirrorUrls: string[]) =>
+  [description.trim(), mirrorUrls.length > 0 ? ['Mirrors:', ...mirrorUrls].join('\n') : ''].filter(Boolean).join('\n\n');
 
 /** Every playable source of a post, the post link first, without duplicates. */
 export const getVideoSources = (comment: VideoComment | undefined): VideoSource[] => {
   if (!comment) return [];
   const { mirrorUrls } = splitVideoContent(comment.content);
   const sources: VideoSource[] = [];
-  const seen = new Set<string>();
   const add = (source: VideoSource | undefined) => {
-    if (!source || seen.has(source.playUrl)) return;
-    seen.add(source.playUrl);
-    sources.push(source);
+    if (!source) return;
+    const index = sources.findIndex(({ playUrl }) => playUrl === source.playUrl);
+    if (index === -1) sources.push(source);
+    // A gateway's link and the ipfs:// address of the same file: one source, which can also play from the other gateways.
+    else if (source.alternativeUrls) sources[index] = { ...sources[index], alternativeUrls: source.alternativeUrls };
   };
   if (comment.link) add(parseVideoSource(comment.link, { linkHtmlTagName: comment.linkHtmlTagName }));
   for (const url of mirrorUrls) add(parseVideoSource(url));
@@ -248,6 +275,9 @@ export const getVideo = (comment: VideoComment | undefined): Video | undefined =
     thumbnailUrls: [...sources.flatMap((source) => (source.thumbnailUrl ? [source.thumbnailUrl] : [])), ...(comment.thumbnailUrl ? [comment.thumbnailUrl] : [])],
   };
 };
+
+/** The picture the community fetched for the post, unless it is YouTube's, which turns gray once the video is removed there. */
+export const getPosterUrl = (video: Video) => video.thumbnailUrls.find((url) => !url.startsWith('https://i.ytimg.com/'));
 
 export const isPlayableVideoPost = (comment: VideoComment | undefined) => Boolean(comment && !comment.removed && !comment.deleted && getVideoSources(comment).length > 0);
 

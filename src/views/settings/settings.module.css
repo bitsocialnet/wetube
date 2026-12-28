@@ -1,0 +1,54 @@
+.page {
+  max-width: 720px;
+}
+
+.title {
+  margin: 20px 0 8px;
+  font-size: 24px;
+}
+
+.section {
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.section h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.section a {
+  text-decoration: underline;
+}
+
+.section h3 {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.row input {
+  flex: 1 1 220px;
+}
+
+.address {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
