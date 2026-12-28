@@ -1,5 +1,5 @@
 import { parseCsv } from './csv';
-import type { VideoDraft } from './publish-video';
+import { isValidPostLink, type VideoDraft } from './publish-video';
 import { parseVideoSource } from './video-sources';
 
 /** A video found somewhere else, to publish on a WeTube channel. */
@@ -99,8 +99,8 @@ export const fetchPeerTubeVideos = async (api: string, signal?: AbortSignal): Pr
     videos.push(...page.data);
   }
   return videos.flatMap((video) => {
-    // A channel followed from another server links to its home there.
-    const link = video.url && parseVideoSource(video.url)?.kind === 'peertube' ? video.url : `${origin}/videos/watch/${video.uuid}`;
+    // A channel followed from another server links to its home there, unless channels would refuse that address.
+    const link = video.url && isValidPostLink(video.url) && parseVideoSource(video.url)?.kind === 'peertube' ? video.url : `${origin}/videos/watch/${video.uuid}`;
     if (!video.name || !parseVideoSource(link)) return [];
     return [
       {

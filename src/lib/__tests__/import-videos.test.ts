@@ -59,6 +59,14 @@ describe('PeerTube', () => {
     expect(fetched).toHaveBeenCalledTimes(2);
   });
 
+  it('links a followed video to its home server, unless that has no https', async () => {
+    const uuid = 'e4b07da2-dfc3-423a-ad5b-000000000000';
+    const data = ['https', 'http'].map((protocol) => ({ uuid, name: protocol, url: `${protocol}://home.example/videos/watch/${uuid}` }));
+    vi.stubGlobal('fetch', async () => Response.json({ total: 2, data }));
+    const videos = await fetchPeerTubeVideos('https://peertube.example/api/v1/video-channels/talks/videos');
+    expect(videos.map(({ link }) => link)).toEqual([`https://home.example/videos/watch/${uuid}`, `https://peertube.example/videos/watch/${uuid}`]);
+  });
+
   it('asks for the whole description only when it was shortened', async () => {
     const fetched = vi.fn(async () => Response.json({ description: 'All of it' }));
     vi.stubGlobal('fetch', fetched);
