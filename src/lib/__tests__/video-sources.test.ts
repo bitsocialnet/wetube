@@ -69,7 +69,8 @@ describe('parseVideoSource', () => {
     expect(parseVideoSource('ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4')).toMatchObject({
       kind: 'file',
       label: 'IPFS',
-      playUrl: 'https://ipfs.io/ipfs/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4',
+      playUrl: 'https://ipfs.filebase.io/ipfs/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/video.mp4',
+      alternativeUrls: [expect.stringContaining('https://eu.orbitor.dev/ipfs/bafy'), expect.stringContaining('https://gateway.pinata.cloud/ipfs/bafy')],
     });
     expect(parseVideoSource('https://cdn.example.org/stream', { linkHtmlTagName: 'video' })?.kind).toBe('file');
   });
@@ -78,6 +79,8 @@ describe('parseVideoSource', () => {
     expect(parseVideoSource('https://v.redd.it/abc123')).toBeUndefined();
     expect(parseVideoSource('https://example.org/article')).toBeUndefined();
     expect(parseVideoSource('javascript:alert(1)')).toBeUndefined();
+    // A path that climbs out of the CID would open another page of the gateway.
+    expect(parseVideoSource('ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/../../evil.mp4')).toBeUndefined();
     expect(parseVideoSource('not a url')).toBeUndefined();
   });
 });
@@ -92,7 +95,7 @@ describe('splitVideoContent', () => {
   });
 
   it('accepts a markdown heading and stops at the first line without a URL', () => {
-    expect(splitVideoContent('## Sources\n\nhttps://a.example/v.mp4\nnot a link\nhttps://b.example/v.mp4').mirrorUrls).toEqual(['https://a.example/v.mp4']);
+    expect(splitVideoContent('## Mirrors\n\nhttps://a.example/v.mp4\nnot a link\nhttps://b.example/v.mp4').mirrorUrls).toEqual(['https://a.example/v.mp4']);
   });
 
   it('keeps content without a mirror heading as the description', () => {

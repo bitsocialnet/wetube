@@ -17,17 +17,16 @@ const getSourceType = (source: VideoSource): SourceType => {
 
 interface SourceRowProps {
   source: VideoSource;
-  index: number;
   status: SourceStatus;
-  onSelect: (index: number) => void;
+  onSelect: (source: VideoSource) => void;
   onUnavailable: (source: VideoSource) => void;
   onAvailable: (source: VideoSource) => void;
 }
 
-const SourceRow = ({ source, index, status, onSelect, onUnavailable, onAvailable }: SourceRowProps) => {
+const SourceRow = ({ source, status, onSelect, onUnavailable, onAvailable }: SourceRowProps) => {
   const { t } = useTranslation();
   // Opening the list asks each host it can about the sources not tried yet; the row unmounts when it closes.
-  useSourceAvailability(status === 'unchecked' ? source : undefined, onUnavailable, onAvailable);
+  useSourceAvailability(status === 'unchecked' ? source : undefined, { onUnavailable, onAvailable });
   const statusLabels: Record<SourceStatus, string> = { playing: t('playing'), online: t('online'), offline: t('offline'), unchecked: t('not_checked') };
   const typeLabels: Record<SourceType, string> = { embed: t('source_type_embed'), file: t('source_type_file'), ipfs: t('source_type_ipfs') };
 
@@ -46,7 +45,7 @@ const SourceRow = ({ source, index, status, onSelect, onUnavailable, onAvailable
       <span className={styles.sourceStatus}>{statusLabels[status]}</span>
       {status !== 'playing' && (
         // Choosing a failed source retries it.
-        <DialogClose className={styles.playButton} action={() => onSelect(index)} aria-label={t('play_from', { source: source.label })}>
+        <DialogClose className={styles.playButton} action={() => onSelect(source)} aria-label={t('play_from', { source: source.label })}>
           {t('play')}
         </DialogClose>
       )}
@@ -68,8 +67,8 @@ interface SourcesDialogProps {
   sources: VideoSource[];
   /** The source in the player, named on the button; none once every source has failed. */
   current: VideoSource | undefined;
-  getStatus: (index: number) => SourceStatus;
-  onSelect: (index: number) => void;
+  getStatus: (source: VideoSource) => SourceStatus;
+  onSelect: (source: VideoSource) => void;
   onUnavailable: (source: VideoSource) => void;
   onAvailable: (source: VideoSource) => void;
 }
@@ -98,16 +97,8 @@ export const SourcesDialog = ({ sources, current, getStatus, onSelect, onUnavail
         </div>
         <DialogDescription className={styles.dialogNote}>{t('sources_note')}</DialogDescription>
         <ol className={styles.sourceList}>
-          {sources.map((source, index) => (
-            <SourceRow
-              key={source.playUrl}
-              source={source}
-              index={index}
-              status={getStatus(index)}
-              onSelect={onSelect}
-              onUnavailable={onUnavailable}
-              onAvailable={onAvailable}
-            />
+          {sources.map((source) => (
+            <SourceRow key={source.playUrl} source={source} status={getStatus(source)} onSelect={onSelect} onUnavailable={onUnavailable} onAvailable={onAvailable} />
           ))}
         </ol>
       </DialogContent>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseVideoSource, type VideoSource } from '../../../lib/video-sources';
-import { getSourceStatus, initialPlayerState, playerReducer } from '../player-state';
+import { getInitialPlayerState, getPlayingSource, getSourceStatus, playerReducer } from '../player-state';
 
 const sources = [
   'https://www.youtube.com/watch?v=SintelBlock',
@@ -8,48 +8,57 @@ const sources = [
   'https://archive.org/download/Sintel/sintel.mp4',
 ].map((url) => parseVideoSource(url) as VideoSource);
 
+const [youtube, peertube, file] = sources;
+const initial = getInitialPlayerState(sources);
+const fail = (state: typeof initial, source: VideoSource) => playerReducer(state, { type: 'fail', playUrl: source.playUrl, sources });
+const confirm = (state: typeof initial, source: VideoSource) => playerReducer(state, { type: 'available', playUrl: source.playUrl });
+
 describe('playerReducer', () => {
   it('moves to the next source that has not failed when the one on screen fails', () => {
-    const state = playerReducer(initialPlayerState, { type: 'fail', playUrl: sources[0].playUrl, sources });
-    expect(state).toEqual({ selectedIndex: 1, failedUrls: [sources[0].playUrl], availableUrls: [] });
-    expect(playerReducer(state, { type: 'fail', playUrl: sources[1].playUrl, sources })).toEqual({
-      selectedIndex: 2,
-      failedUrls: [sources[0].playUrl, sources[1].playUrl],
-      availableUrls: [],
-    });
+    const state = fail(initial, youtube);
+    expect(getPlayingSource(state, sources)).toBe(peertube);
+    expect(getPlayingSource(fail(state, peertube), sources)).toBe(file);
   });
 
   it('records a late failure of another source without switching away from the one on screen', () => {
-    const state = playerReducer(initialPlayerState, { type: 'fail', playUrl: sources[2].playUrl, sources });
-    expect(state).toEqual({ selectedIndex: 0, failedUrls: [sources[2].playUrl], availableUrls: [] });
+    const state = fail(initial, file);
+    expect(getPlayingSource(state, sources)).toBe(youtube);
+    expect(state.failedUrls).toEqual([file.playUrl]);
   });
 
   it('stays put when every source failed, and retries a failed source the viewer picks', () => {
-    let state = initialPlayerState;
-    for (const source of sources) state = playerReducer(state, { type: 'fail', playUrl: source.playUrl, sources });
-    expect(state).toEqual({ selectedIndex: 2, failedUrls: sources.map((source) => source.playUrl), availableUrls: [] });
-    const retried = playerReducer(state, { type: 'select', index: 0, playUrl: sources[0].playUrl });
-    expect(retried).toEqual({ selectedIndex: 0, failedUrls: [sources[1].playUrl, sources[2].playUrl], availableUrls: [] });
+    const state = sources.reduce(fail, initial);
+    expect(state.failedUrls).toHaveLength(3);
+    expect(getPlayingSource(state, sources)).toBe(file);
+    const retried = playerReducer(state, { type: 'select', playUrl: youtube.playUrl });
+    expect(getPlayingSource(retried, sources)).toBe(youtube);
+    expect(retried.failedUrls).toEqual([peertube.playUrl, file.playUrl]);
+    expect(retried.choices).toBe(1);
   });
 
   it('ignores a repeated failure report', () => {
-    const state = playerReducer(initialPlayerState, { type: 'fail', playUrl: sources[0].playUrl, sources });
-    expect(playerReducer(state, { type: 'fail', playUrl: sources[0].playUrl, sources })).toBe(state);
+    const state = fail(initial, youtube);
+    expect(fail(state, youtube)).toBe(state);
   });
 
   it('marks a source its host confirmed, until it fails to play', () => {
-    const confirmed = playerReducer(initialPlayerState, { type: 'available', playUrl: sources[1].playUrl });
-    expect(confirmed.availableUrls).toEqual([sources[1].playUrl]);
-    expect(playerReducer(confirmed, { type: 'available', playUrl: sources[1].playUrl })).toBe(confirmed);
-    const failed = playerReducer(confirmed, { type: 'fail', playUrl: sources[1].playUrl, sources });
-    expect(failed).toEqual({ selectedIndex: 0, failedUrls: [sources[1].playUrl], availableUrls: [] });
-    expect(playerReducer(failed, { type: 'available', playUrl: sources[1].playUrl })).toBe(failed);
+    const confirmed = confirm(initial, peertube);
+    expect(confirmed.availableUrls).toEqual([peertube.playUrl]);
+    expect(confirm(confirmed, peertube)).toBe(confirmed);
+    const failed = fail(confirmed, peertube);
+    expect(failed.availableUrls).toEqual([]);
+    expect(confirm(failed, peertube)).toBe(failed);
+  });
+
+  it('keeps playing the same source when the owner reorders the mirrors, and moves on when they remove it', () => {
+    const state = fail(initial, youtube);
+    expect(getPlayingSource(state, [youtube, file, peertube])).toBe(peertube);
+    expect(getPlayingSource(state, [youtube, file])).toBe(file);
   });
 
   it('gives each source a status for the sources dialog', () => {
-    let state = playerReducer(initialPlayerState, { type: 'available', playUrl: sources[1].playUrl });
-    expect(sources.map((_, index) => getSourceStatus(state, sources, index))).toEqual(['playing', 'online', 'unchecked']);
-    state = playerReducer(state, { type: 'fail', playUrl: sources[0].playUrl, sources });
-    expect(sources.map((_, index) => getSourceStatus(state, sources, index))).toEqual(['offline', 'playing', 'unchecked']);
+    const state = confirm(initial, peertube);
+    expect(sources.map((source) => getSourceStatus(state, sources, source))).toEqual(['playing', 'online', 'unchecked']);
+    expect(sources.map((source) => getSourceStatus(fail(state, youtube), sources, source))).toEqual(['offline', 'playing', 'unchecked']);
   });
 });
