@@ -47,7 +47,7 @@ export const NodeSettings = ({ account }: { account: Account }) => {
           <label className={ui.field}>
             <span className={ui.label}>{t('node_address')}</span>
             <span className={styles.row}>
-              <input name='node' className={ui.input} placeholder='ws://localhost:9138' autoComplete='off' spellCheck={false} onChange={() => setInvalid(false)} />
+              <input name='node' className={ui.input} placeholder='ws://localhost:9138/<auth-key>' autoComplete='off' spellCheck={false} onChange={() => setInvalid(false)} />
               <button type='submit' className={ui.secondary}>
                 {t('connect')}
               </button>
