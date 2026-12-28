@@ -34,7 +34,7 @@
 
 .ownerRow {
   display: flex;
-  margin-top: 8px;
+  margin-top: 12px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -70,14 +70,6 @@
   gap: 8px;
 }
 
-.votes {
-  display: flex;
-  align-items: center;
-  background: var(--surface);
-  border-radius: 999px;
-}
-
-.voteButton,
 .actionButton {
   display: inline-flex;
   align-items: center;
@@ -89,35 +81,12 @@
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.voteButton:hover,
 .actionButton:hover {
   background: var(--surface-hover);
-}
-
-/* The two vote buttons share one pill, split by a divider; the pill carries the fill. */
-.votes .voteButton {
-  background: transparent;
-}
-
-.votes > :first-child .voteButton {
-  border-radius: 0;
-  border-start-start-radius: 999px;
-  border-end-start-radius: 999px;
-}
-
-.votes > :last-child .voteButton {
-  border-radius: 0;
-  border-start-end-radius: 999px;
-  border-end-end-radius: 999px;
-}
-
-.voteDivider {
-  width: 1px;
-  height: 24px;
-  background: var(--line);
 }
 
 .actionButton[aria-pressed='true'] {
@@ -145,13 +114,20 @@
   font-weight: 600;
 }
 
+/* Relative times start in lower case ("last month"). */
+.descriptionMeta > :first-child::first-letter {
+  text-transform: uppercase;
+}
+
 .descriptionText {
   margin: 6px 0 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+/* Its three lines hold text, not the blank lines between paragraphs. */
 .descriptionText[data-clamped] {
+  white-space: normal;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -274,5 +250,40 @@
 @media (max-width: 1000px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: YouTube's mobile watch page, the player from edge to edge and the buttons in one row that scrolls. */
+@media (max-width: 640px) {
+  .layout {
+    --edge: min(var(--page-gutter), 24px);
+    padding-top: 0;
+  }
+
+  .playerPlaceholder {
+    margin-inline: calc(-1 * var(--edge));
+    border-radius: 0;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .owner {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--edge));
+    padding: 2px var(--edge);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .actions > * {
+    flex: none;
   }
 }

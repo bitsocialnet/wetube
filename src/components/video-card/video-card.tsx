@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@ui-sdk/react/button';
-import { Check, Clock } from 'lucide-react';
+import { Check, Clock, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Comment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
@@ -186,7 +186,15 @@ export const VideoCard = ({ post, showChannel = true, layout = 'grid' }: VideoCa
             </Link>
           )}
           <p className={styles.stats}>
-            {video.sources.length === 1 ? t('one_source') : t('x_sources', { number: count(video.sources.length) })}
+            {/* What sets a WeTube video apart: how many places it plays from, or the one host it depends on. */}
+            {video.sources.length === 1 ? (
+              video.sources[0].label
+            ) : (
+              <span className={styles.sources}>
+                <Layers size={14} aria-hidden='true' />
+                {t('x_sources', { number: count(video.sources.length) })}
+              </span>
+            )}
             {post.timestamp ? ` · ${timeAgo(post.timestamp)}` : ''}
           </p>
           {layout === 'list' && video.description && <p className={styles.description}>{video.description}</p>}

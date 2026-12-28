@@ -22,6 +22,10 @@
   min-width: 0;
 }
 
+.card .media {
+  margin-inline: var(--card-media-margin, 0);
+}
+
 .save {
   position: absolute;
   inset-block-start: 6px;
@@ -63,7 +67,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: var(--card-media-radius, var(--radius));
   background: var(--surface);
   transition: box-shadow 0.15s ease;
 }
@@ -183,6 +187,17 @@
 
 .channelName:hover {
   color: var(--ink);
+}
+
+.sources {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sources svg {
+  margin-inline-end: 4px;
+  color: var(--accent);
+  vertical-align: -2px;
 }
 
 .description {

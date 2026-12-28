@@ -87,7 +87,8 @@ describe('Subscriptions', () => {
     expect(html).toContain('sort_unavailable');
     expect(html).toContain('new_videos');
     expect(html).toContain('href="/@other.bso/v/QmVideo"');
-    expect(html).toContain('one_source');
+    // One source is named by its host, several by their number.
+    expect(html).toContain('>example.org<');
     expect(html).toContain('x_sources 2');
     expect(html).toContain('watch_later · Film');
   });

@@ -51,3 +51,12 @@
 .browse:hover {
   background: var(--surface-hover);
 }
+
+/* Phones show one column with the picture from edge to edge, as in YouTube's app; the card reads these. */
+@media (max-width: 640px) {
+  .grid {
+    --card-media-margin: calc(-1 * var(--page-gutter));
+    --card-media-radius: 0;
+    row-gap: 24px;
+  }
+}

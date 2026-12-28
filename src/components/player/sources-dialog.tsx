@@ -66,21 +66,27 @@ const SourceRow = ({ source, index, status, onSelect, onUnavailable, onAvailable
 
 interface SourcesDialogProps {
   sources: VideoSource[];
+  /** The source in the player, named on the button; none once every source has failed. */
+  current: VideoSource | undefined;
   getStatus: (index: number) => SourceStatus;
   onSelect: (index: number) => void;
   onUnavailable: (source: VideoSource) => void;
   onAvailable: (source: VideoSource) => void;
 }
 
-/** The button next to the video title, and the list it opens: every source, its status, and a way to switch. */
-export const SourcesDialog = ({ sources, getStatus, onSelect, onUnavailable, onAvailable }: SourcesDialogProps) => {
+/** The button that names where the video plays from, and the list it opens: every source, its status, and a way to switch. */
+export const SourcesDialog = ({ sources, current, getStatus, onSelect, onUnavailable, onAvailable }: SourcesDialogProps) => {
   const { t } = useTranslation();
 
   return (
     <Dialog presentation='auto'>
       <DialogTrigger className={styles.sourcesButton}>
         <Layers size={20} aria-hidden='true' />
-        {sources.length === 1 ? t('source') : t('x_sources', { number: sources.length })}
+        <span>
+          {current && <bdi>{current.label}</bdi>}
+          {current && sources.length > 1 && ' · '}
+          {sources.length > 1 ? t('x_sources', { number: sources.length }) : !current && t('source')}
+        </span>
       </DialogTrigger>
       <DialogBackdrop className={styles.backdrop} />
       <DialogContent className={styles.dialog} initialFocus='content'>

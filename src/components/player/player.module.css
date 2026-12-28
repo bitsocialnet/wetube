@@ -19,6 +19,10 @@
   border: 0;
 }
 
+.media[data-poster] {
+  object-fit: cover;
+}
+
 .message {
   display: flex;
   align-items: center;
@@ -32,17 +36,25 @@
   text-align: center;
 }
 
+/* The moment WeTube is for: a host dropped the video and it plays anyway. */
 .notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  color: var(--muted);
-  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-size: 14px;
 }
 
-.titleRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+.notice svg {
+  flex: none;
+}
+
+.notice svg,
+.sourcesButton svg {
+  color: var(--accent);
 }
 
 .sourcesButton {
@@ -267,11 +279,15 @@
   opacity: 0.85;
 }
 
-@media (max-width: 480px) {
-  .titleRow {
-    flex-direction: column;
+/* On phones the picture runs from edge to edge, out of the page's margin. */
+@media (max-width: 640px) {
+  .frame {
+    margin-inline: calc(-1 * min(var(--page-gutter), 24px));
+    border-radius: 0;
   }
+}
 
+@media (max-width: 480px) {
   .sourceRow {
     flex-wrap: wrap;
   }

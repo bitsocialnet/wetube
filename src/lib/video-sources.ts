@@ -249,6 +249,9 @@ export const getVideo = (comment: VideoComment | undefined): Video | undefined =
   };
 };
 
+/** The picture the community fetched for the post, unless it is YouTube's, which turns gray once the video is removed there. */
+export const getPosterUrl = (video: Video) => video.thumbnailUrls.find((url) => !url.startsWith('https://i.ytimg.com/'));
+
 export const isPlayableVideoPost = (comment: VideoComment | undefined) => Boolean(comment && !comment.removed && !comment.deleted && getVideoSources(comment).length > 0);
 
 // Change the key whenever the filter's rules change, so cached feeds are rebuilt.

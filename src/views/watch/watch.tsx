@@ -2,19 +2,18 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useReportError } from '../../hooks/use-report-error';
 import { useComment } from '@bitsocial/bitsocial-react-hooks';
-import { Check, Clock, Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Check, Clock, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ChannelAvatar } from '../../components/channel-avatar';
 import { Comments } from '../../components/comments';
 import { Player } from '../../components/player';
-import { SignInPrompt } from '../../components/sign-in-prompt';
 import { SubscribeButton } from '../../components/subscribe-button';
 import { useChannel } from '../../hooks/use-channel';
-import { useFormat } from '../../hooks/use-format';
+import { useDocumentTitle } from '../../hooks/use-document-title';
 import { useIsSaved } from '../../hooks/use-watch-later';
 import { channelPath, getChannelAddressFromHandle, getChannelIdentifier, shortAddress } from '../../lib/channels';
 import { copyText } from '../../lib/clipboard';
-import { getVideo } from '../../lib/video-sources';
+import { getPosterUrl, getVideo } from '../../lib/video-sources';
 import { toggleWatchLater } from '../../lib/watch-later';
 import { RelatedVideos } from './related-videos';
 import { VideoDescription } from './video-description';
@@ -39,7 +38,7 @@ const ShareButton = () => {
 };
 
 const Watch = () => {
-  const { t, count } = useFormat();
+  const { t } = useTranslation();
   const { channelHandle, videoCid = '' } = useParams();
   const channelAddress = getChannelAddressFromHandle(channelHandle) ?? '';
   const community = useMemo(() => getChannelIdentifier(channelAddress), [channelAddress]);
@@ -50,67 +49,54 @@ const Watch = () => {
   const savedForLater = useIsSaved(videoCid);
   const loaded = Boolean(post.timestamp);
   const channelTitle = channel.title || shortAddress(channelAddress);
+  const title = video?.title || t('untitled_video');
+  useDocumentTitle(loaded ? title : undefined);
 
   return (
     <div className={styles.layout}>
       <div className={styles.primary}>
         {loaded && video ? (
-          <Player key={videoCid} sources={video.sources} title={video.title || t('untitled_video')}>
-            <h1 className={styles.title} dir='auto'>
-              {video.title || t('untitled_video')}
-            </h1>
-          </Player>
+          <>
+            <Player key={videoCid} sources={video.sources} title={title} posterUrl={getPosterUrl(video)}>
+              {(sourcesButton) => (
+                <div>
+                  <h1 className={styles.title} dir='auto'>
+                    {title}
+                  </h1>
+                  <div className={styles.ownerRow}>
+                    <div className={styles.owner}>
+                      <Link to={channelPath(channelAddress)} className={styles.ownerLink}>
+                        <ChannelAvatar address={channelAddress} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} size={40} />
+                        <span className={styles.ownerName} title={channelAddress}>
+                          {channelTitle}
+                        </span>
+                      </Link>
+                      <SubscribeButton channelAddress={channelAddress} channelTitle={channelTitle} />
+                    </div>
+                    <div className={styles.actions}>
+                      {sourcesButton}
+                      <ShareButton />
+                      <button
+                        type='button'
+                        className={styles.actionButton}
+                        aria-pressed={savedForLater}
+                        onClick={() => toggleWatchLater({ cid: videoCid, channelAddress })}
+                      >
+                        {savedForLater ? <Check size={20} aria-hidden='true' /> : <Clock size={20} aria-hidden='true' />}
+                        {savedForLater ? t('saved') : t('watch_later')}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </Player>
+            <VideoDescription post={post} video={video} />
+            <Comments post={post} />
+          </>
         ) : (
           <div className={styles.playerPlaceholder} role='status'>
             {post.error ? t('could_not_load_video', { error: post.error.message }) : t('loading_video_post')}
           </div>
-        )}
-        {loaded && video && (
-          <>
-            <div className={styles.ownerRow}>
-              <div className={styles.owner}>
-                <Link to={channelPath(channelAddress)} className={styles.ownerLink}>
-                  <ChannelAvatar address={channelAddress} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} size={40} />
-                  <span className={styles.ownerName} title={channelAddress}>
-                    {channelTitle}
-                  </span>
-                </Link>
-                <SubscribeButton channelAddress={channelAddress} channelTitle={channelTitle} />
-              </div>
-              <div className={styles.actions}>
-                <div className={styles.votes}>
-                  <SignInPrompt
-                    className={styles.voteButton}
-                    label={t('like_label', { likes: post.upvoteCount === 1 ? t('one_like') : t('x_likes', { number: count(post.upvoteCount) }) })}
-                    title={t('like_video_title')}
-                    text={t('sign_in_to_vote')}
-                  >
-                    <ThumbsUp size={20} aria-hidden='true' />
-                    {count(post.upvoteCount)}
-                  </SignInPrompt>
-                  <span className={styles.voteDivider} aria-hidden='true' />
-                  <SignInPrompt
-                    className={styles.voteButton}
-                    label={t('dislike_label', {
-                      dislikes: post.downvoteCount === 1 ? t('one_dislike') : t('x_dislikes', { number: count(post.downvoteCount) }),
-                    })}
-                    title={t('dislike_video_title')}
-                    text={t('sign_in_to_vote')}
-                  >
-                    <ThumbsDown size={20} aria-hidden='true' />
-                    {count(post.downvoteCount)}
-                  </SignInPrompt>
-                </div>
-                <ShareButton />
-                <button type='button' className={styles.actionButton} aria-pressed={savedForLater} onClick={() => toggleWatchLater({ cid: videoCid, channelAddress })}>
-                  {savedForLater ? <Check size={20} aria-hidden='true' /> : <Clock size={20} aria-hidden='true' />}
-                  {savedForLater ? t('saved') : t('watch_later')}
-                </button>
-              </div>
-            </div>
-            <VideoDescription post={post} video={video} />
-            <Comments post={post} />
-          </>
         )}
       </div>
       <RelatedVideos key={channelAddress} channelAddress={channelAddress} channelTitle={channelTitle} videoCid={videoCid} />

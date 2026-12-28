@@ -1,4 +1,5 @@
-import { useCallback, useReducer, type ReactNode } from 'react';
+import { useCallback, useReducer, useState, type ReactNode } from 'react';
+import { Layers } from 'lucide-react';
 import { useFormat } from '../../hooks/use-format';
 import { useSourceAvailability } from '../../hooks/use-source-availability';
 import type { VideoSource } from '../../lib/video-sources';
@@ -9,20 +10,49 @@ import styles from './player.module.css';
 interface PlayerProps {
   sources: VideoSource[];
   title: string;
-  /** The video's heading, shown under the player with the sources button beside it. */
-  children?: ReactNode;
+  /** What a video file shows before it plays, when no source brings its own thumbnail. */
+  posterUrl?: string;
+  /** What goes under the player. The sources button belongs to the player's state; the page places it. */
+  children?: (sourcesButton: ReactNode) => ReactNode;
 }
 
 const EMBED_SANDBOX = 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation allow-same-origin';
 const EMBED_ALLOW = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
 
+interface FilePlayerProps {
+  url: string;
+  posterUrl: string | undefined;
+  onAvailable: () => void;
+  onError: () => void;
+}
+
+// The poster fills the frame, since YouTube's thumbnails are 4:3 with black bars; the video itself is never cropped.
+const FilePlayer = ({ url, posterUrl, onAvailable, onError }: FilePlayerProps) => {
+  const [started, setStarted] = useState(false);
+  const start = () => setStarted(true);
+  return (
+    <video
+      className={styles.media}
+      data-poster={(posterUrl && !started) || undefined}
+      src={url}
+      poster={posterUrl}
+      controls
+      playsInline
+      preload='metadata'
+      onPlay={start}
+      onSeeking={start}
+      onLoadedMetadata={onAvailable}
+      onError={onError}
+    />
+  );
+};
+
 /**
- * Plays one of a video's sources and lets the viewer switch between them in a dialog next to the title. A
- * source that fails moves the player to the next one: a file reports its own load error, and an embed is
+ * Plays one of a video's sources and lets the viewer switch between them in a dialog. A source that fails moves the player to the next one: a file reports its own load error, and an embed is
  * checked against its host's oEmbed or API (useSourceAvailability). Key this component by video so its
  * state resets.
  */
-export const Player = ({ sources, title, children }: PlayerProps) => {
+export const Player = ({ sources, title, posterUrl, children }: PlayerProps) => {
   const { t, language } = useFormat();
   const [state, dispatch] = useReducer(playerReducer, initialPlayerState);
   const source = sources[state.selectedIndex];
@@ -35,12 +65,14 @@ export const Player = ({ sources, title, children }: PlayerProps) => {
     return (
       <div className={styles.player}>
         <div className={styles.message}>{t('no_playable_source')}</div>
-        {children}
+        {children?.(null)}
       </div>
     );
   }
 
   const allFailed = sources.every((candidate) => state.failedUrls.includes(candidate.playUrl));
+  // A source that failed may have taken its thumbnail with it: YouTube answers a gray placeholder for a removed video.
+  const poster = sources.find((candidate) => candidate.thumbnailUrl && !state.failedUrls.includes(candidate.playUrl))?.thumbnailUrl ?? posterUrl;
   const skipped = sources.filter((candidate) => state.failedUrls.includes(candidate.playUrl) && candidate !== source);
 
   return (
@@ -51,16 +83,7 @@ export const Player = ({ sources, title, children }: PlayerProps) => {
             {sources.length === 1 ? t('source_failed') : t('all_sources_failed', { number: sources.length })}
           </div>
         ) : source.kind === 'file' ? (
-          <video
-            key={source.playUrl}
-            className={styles.media}
-            src={source.playUrl}
-            controls
-            playsInline
-            preload='metadata'
-            onLoadedMetadata={() => markAvailable(source)}
-            onError={() => markFailed(source)}
-          />
+          <FilePlayer key={source.playUrl} url={source.playUrl} posterUrl={poster} onAvailable={() => markAvailable(source)} onError={() => markFailed(source)} />
         ) : (
           <iframe
             key={source.playUrl}
@@ -78,22 +101,23 @@ export const Player = ({ sources, title, children }: PlayerProps) => {
       </div>
       {!allFailed && skipped.length > 0 && (
         <p className={styles.notice} role='status'>
+          <Layers size={18} aria-hidden='true' />
           {t('playing_from', {
             failed: new Intl.ListFormat(language, { type: 'conjunction' }).format(skipped.map((candidate) => candidate.label)),
             source: source.label,
           })}
         </p>
       )}
-      <div className={styles.titleRow}>
-        {children}
+      {children?.(
         <SourcesDialog
           sources={sources}
+          current={allFailed ? undefined : source}
           getStatus={(index) => getSourceStatus(state, sources, index)}
           onSelect={selectSource}
           onUnavailable={markFailed}
           onAvailable={markAvailable}
-        />
-      </div>
+        />,
+      )}
     </div>
   );
 };

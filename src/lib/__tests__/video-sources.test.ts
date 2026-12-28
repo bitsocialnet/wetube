@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getPreviewSource, getVideo, getVideoSources, isPlayableVideoPost, parseVideoSource, splitVideoContent, type VideoSource } from '../video-sources';
+import { getPosterUrl, getPreviewSource, getVideo, getVideoSources, isPlayableVideoPost, parseVideoSource, splitVideoContent, type VideoSource } from '../video-sources';
 
 describe('parseVideoSource', () => {
   it('embeds YouTube watch, short, shorts and live links through youtube-nocookie', () => {
@@ -120,6 +120,12 @@ describe('getVideoSources and getVideo', () => {
       description: 'Description',
       thumbnailUrls: ['https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', 'https://cdn.example/thumb.jpg'],
     });
+  });
+
+  it("takes a file's poster from anywhere but YouTube", () => {
+    const videoWith = (thumbnailUrl?: string) => getVideo({ ...post, thumbnailUrl })!;
+    expect(getPosterUrl(videoWith('https://cdn.example/thumb.jpg'))).toBe('https://cdn.example/thumb.jpg');
+    expect(getPosterUrl(videoWith())).toBeUndefined();
   });
 
   it('falls back to the first description line for the title', () => {

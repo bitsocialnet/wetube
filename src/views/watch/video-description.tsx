@@ -16,13 +16,17 @@ export const VideoDescription = ({ post, video }: VideoDescriptionProps) => {
   const { t, timeAgo, count } = useFormat();
   const [expanded, setExpanded] = useState(false);
   const edit = post.edit as { timestamp?: number; reason?: string } | undefined;
+  const likes: number = post.upvoteCount ?? 0;
+  const dislikes: number = post.downvoteCount ?? 0;
   const long = video.description.length > COLLAPSED_LENGTH || video.sources.length > 1;
 
   return (
     <div className={styles.description} data-expanded={expanded || undefined}>
       <p className={styles.descriptionMeta}>
         {post.timestamp ? <span>{timeAgo(post.timestamp)}</span> : null}
-        {video.sources.length > 1 && <span>{t('x_sources', { number: count(video.sources.length) })}</span>}
+        {/* To read only: WeTube can't publish votes yet. */}
+        {likes > 0 && <span>{likes === 1 ? t('one_like') : t('x_likes', { number: count(likes) })}</span>}
+        {dislikes > 0 && <span>{dislikes === 1 ? t('one_dislike') : t('x_dislikes', { number: count(dislikes) })}</span>}
       </p>
       {video.description && (
         <p className={styles.descriptionText} data-clamped={!expanded || undefined} dir='auto'>
