@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from 'react';
-import type { Challenge, ChallengeVerification, PublishErrorInfo } from '@bitsocial/bitsocial-react-hooks';
+import type { Challenge, ChallengeVerification, PublishErrorInfo, PublishVerificationInfo } from '@bitsocial/bitsocial-react-hooks';
 import { getRejectionReason } from '../lib/challenges';
 import type { ChallengedPublication } from '../stores/use-challenges-store';
 import { usePublicationCallbacks } from './use-publication-callbacks';
@@ -21,9 +21,10 @@ export const useAwaitedPublication = () => {
           settle.current?.reject(new Error(''));
           await (abandonPublish ? abandonPublish() : publication?.stop?.());
         }),
-      onChallengeVerification: async (verification: ChallengeVerification, publication?: { cid?: string }) => {
+      onChallengeVerification: async (verification: ChallengeVerification, publication?: { cid?: string }, info?: PublishVerificationInfo) => {
         if (verification.challengeSuccess) settle.current?.resolve(publication?.cid ?? verification.commentUpdate?.cid);
-        else settle.current?.reject(new Error(getRejectionReason(verification)));
+        // The hooks are publishing it again, so this is not the channel's last word.
+        else if (!info?.isRetrying) settle.current?.reject(new Error(getRejectionReason(verification)));
       },
       onError: (error: Error, _publication?: unknown, info?: PublishErrorInfo) => {
         if (info?.final !== false) settle.current?.reject(error);

@@ -1,5 +1,5 @@
 import { useMemo, type RefObject } from 'react';
-import type { Challenge, ChallengeVerification, PublishErrorInfo } from '@bitsocial/bitsocial-react-hooks';
+import type { Challenge, ChallengeVerification, PublishErrorInfo, PublishVerificationInfo } from '@bitsocial/bitsocial-react-hooks';
 import { toast } from '@ui-sdk/react/toast';
 import { useTranslation } from 'react-i18next';
 import { getRejectionReason } from '../lib/challenges';
@@ -25,8 +25,9 @@ export const usePublicationCallbacks = (abandon?: RefObject<(() => Promise<void>
           },
         });
       },
-      onChallengeVerification: async (verification: ChallengeVerification) => {
-        if (verification.challengeSuccess !== false) return;
+      onChallengeVerification: async (verification: ChallengeVerification, _publication?: unknown, info?: PublishVerificationInfo) => {
+        // A channel that refuses an answer without a reason gets the publication again, and asks once more.
+        if (verification.challengeSuccess !== false || info?.isRetrying) return;
         const reason = getRejectionReason(verification);
         toast.error(reason ? t('channel_refused_reason', { reason }) : t('channel_refused'));
       },

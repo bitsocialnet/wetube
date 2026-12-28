@@ -1,5 +1,11 @@
 import { useMemo, useState } from 'react';
-import { usePublishCommentEdit, usePublishCommentModeration, type ChallengeVerification, type Comment } from '@bitsocial/bitsocial-react-hooks';
+import {
+  usePublishCommentEdit,
+  usePublishCommentModeration,
+  type ChallengeVerification,
+  type PublishVerificationInfo,
+  type Comment,
+} from '@bitsocial/bitsocial-react-hooks';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { toast } from '@ui-sdk/react/toast';
 import { Ellipsis, Flag, Pencil, Trash2 } from 'lucide-react';
@@ -29,9 +35,9 @@ export const VideoMenu = ({ post, channelAddress, own, moderates }: VideoMenuPro
       commentCid: post.cid,
       communityAddress: channelAddress,
       ...callbacks,
-      onChallengeVerification: async (verification: ChallengeVerification) => {
+      onChallengeVerification: async (verification: ChallengeVerification, publication?: unknown, info?: PublishVerificationInfo) => {
         if (verification.challengeSuccess) toast(t('video_deleted'));
-        else await callbacks.onChallengeVerification(verification);
+        else await callbacks.onChallengeVerification(verification, publication, info);
       },
     }),
     [post.cid, channelAddress, callbacks, t],
