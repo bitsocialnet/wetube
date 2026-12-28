@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseCsv } from '../csv';
-import { fetchFullDescription, fetchPeerTubeVideos, getPeerTubeVideosApi, mergeFoundVideos, parseTakeoutVideos } from '../import-videos';
+import { fetchFullDescription, fetchPeerTubeVideos, getImportOutcome, getPeerTubeVideosApi, mergeFoundVideos, parseTakeoutVideos } from '../import-videos';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -96,6 +96,15 @@ describe('mergeFoundVideos', () => {
       ['Q&A', []],
       ['New: a review!', ['https://tube.example/w/ueTPWFuRseok2jWrq4fwTx']],
     ]);
+  });
+
+  it('knows a published video again after another list gave it a new link', () => {
+    const [youTube, peerTube] = [video('Same', 'https://youtu.be/dQw4w9WgXcQ'), video('Same', 'https://tube.example/w/ueTPWFuRseok2jWrq4fwTx')];
+    const outcomes = { [peerTube.link]: { state: 'done' }, [youTube.link]: { state: 'waiting' } } as const;
+    const [merged] = mergeFoundVideos([[youTube], [peerTube]]);
+    expect(merged.link).toBe(youTube.link);
+    expect(getImportOutcome(outcomes, merged)).toEqual({ state: 'done' });
+    expect(getImportOutcome({}, merged)).toBeUndefined();
   });
 
   it('keeps the adult mark of either site', () => {

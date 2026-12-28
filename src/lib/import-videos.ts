@@ -167,6 +167,20 @@ export const mergeFoundVideos = (lists: FoundVideo[][]): ImportItem[] => {
   return items.sort((a, b) => (a.publishedAt ?? 0) - (b.publishedAt ?? 0));
 };
 
+/** Every address of a video. */
+export const getItemLinks = ({ link, mirrors }: ImportItem) => [link, ...mirrors];
+
+export type ImportOutcome = { state: 'waiting' | 'publishing' | 'done' } | { state: 'failed'; reason: string };
+
+/**
+ * What became of a video, by any of its addresses: loading another list can turn the link it was published with
+ * into a mirror, and it must not be published again.
+ */
+export const getImportOutcome = (outcomes: Readonly<Record<string, ImportOutcome>>, item: ImportItem): ImportOutcome | undefined => {
+  const found = getItemLinks(item).flatMap((link) => outcomes[link] ?? []);
+  return found.find(({ state }) => state === 'done') ?? found[0];
+};
+
 export const toImportDraft = (item: ImportItem, description: string): VideoDraft => ({
   title: item.title,
   link: item.link,

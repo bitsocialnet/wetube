@@ -12,12 +12,15 @@ import { channelPath, getChannelIdentifier } from '../../lib/channels';
 import {
   fetchFullDescription,
   fetchPeerTubeVideos,
+  getImportOutcome,
+  getItemLinks,
   getPeerTubeVideosApi,
   mergeFoundVideos,
   parseTakeoutVideos,
   toImportDraft,
   type FoundVideo,
   type ImportItem,
+  type ImportOutcome,
 } from '../../lib/import-videos';
 import { toVideoPost } from '../../lib/publish-video';
 import { getVideoSources, parseVideoSource, videoPostsFilter } from '../../lib/video-sources';
@@ -26,8 +29,6 @@ import styles from './create.module.css';
 
 // Everything a channel already has is loaded before importing into it, up to this many videos.
 const KNOWN_POSTS = 5_000;
-
-type Outcome = { state: 'waiting' | 'publishing' | 'done' } | { state: 'failed'; reason: string };
 
 /** Publishes a creator's videos from their own YouTube export and their PeerTube channel. The browser does all of it. */
 const ImportVideos = () => {
@@ -38,7 +39,7 @@ const ImportVideos = () => {
   const [youTube, setYouTube] = useState<FoundVideo[]>([]);
   const [peerTube, setPeerTube] = useState<FoundVideo[]>([]);
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
-  const [outcomes, setOutcomes] = useState<Record<string, Outcome>>({});
+  const [outcomes, setOutcomes] = useState<Record<string, ImportOutcome>>({});
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string>();
   const [asking, setAsking] = useState(false);
@@ -53,8 +54,10 @@ const ImportVideos = () => {
   // Publishing before this would repeat the videos that have not loaded yet.
   const knowsChannel = !hasMore || feed.length >= KNOWN_POSTS;
   const items = useMemo(() => mergeFoundVideos([youTube, peerTube]), [youTube, peerTube]);
-  const isKnown = (item: ImportItem) => [item.link, ...item.mirrors].some((url) => known.has(parseVideoSource(url)?.playUrl ?? ''));
-  const isWaiting = (item: ImportItem) => !skipped.has(item.link) && outcomes[item.link]?.state !== 'done' && !isKnown(item);
+  const isKnown = (item: ImportItem) => getItemLinks(item).some((url) => known.has(parseVideoSource(url)?.playUrl ?? ''));
+  const isDone = (item: ImportItem) => getImportOutcome(outcomes, item)?.state === 'done';
+  const isSkipped = (item: ImportItem) => getItemLinks(item).some((link) => skipped.has(link));
+  const isWaiting = (item: ImportItem) => !isSkipped(item) && !isDone(item) && !isKnown(item);
   const waiting = items.filter(isWaiting);
   const published = Object.values(outcomes).filter(({ state }) => state === 'done').length;
 
@@ -88,7 +91,7 @@ const ImportVideos = () => {
     setRunning(true);
     // The first channel of the list is only a default, and another one can load above it meanwhile.
     setChosen(channel.address);
-    const report = (item: ImportItem, outcome: Outcome) => setOutcomes((current) => ({ ...current, [item.link]: outcome }));
+    const report = (item: ImportItem, outcome: ImportOutcome) => setOutcomes((current) => ({ ...current, [item.link]: outcome }));
     for (const item of waiting) {
       if (stopped.current || !mounted.current) break;
       report(item, { state: 'publishing' });
@@ -115,24 +118,24 @@ const ImportVideos = () => {
     setOutcomes({});
   };
 
-  const toggle = (link: string) =>
-    setSkipped((current) => {
-      const next = new Set(current);
-      if (!next.delete(link)) next.add(link);
-      return next;
-    });
+  const toggle = (item: ImportItem) => {
+    const links = getItemLinks(item);
+    setSkipped(isSkipped(item) ? new Set([...skipped].filter((link) => !links.includes(link))) : new Set([...skipped, item.link]));
+  };
 
   // What the person can still choose: videos the channel does not have yet.
-  const open = items.filter((item) => outcomes[item.link]?.state !== 'done' && !isKnown(item));
+  const open = items.filter((item) => !isDone(item) && !isKnown(item));
   const toggleAll = () => setSkipped(waiting.length === open.length ? new Set(open.map(({ link }) => link)) : new Set());
 
   const describe = (item: ImportItem) => {
-    const outcome = outcomes[item.link];
+    const outcome = getImportOutcome(outcomes, item);
     if (outcome?.state === 'done') return t('import_done');
     if (outcome?.state === 'publishing') return t('publishing');
     if (outcome?.state === 'failed') return t('import_failed', { reason: outcome.reason || t('publish_failed') });
     if (isKnown(item)) return t('import_known');
-    return [item.link, ...item.mirrors].map((url) => parseVideoSource(url)?.label).join(' · ');
+    return getItemLinks(item)
+      .map((url) => parseVideoSource(url)?.label)
+      .join(' · ');
   };
 
   if (!channel)
@@ -216,15 +219,10 @@ const ImportVideos = () => {
             {items.map((item) => (
               <li key={item.link}>
                 <label className={styles.importItem}>
-                  <input
-                    type='checkbox'
-                    checked={outcomes[item.link]?.state === 'done' || isWaiting(item)}
-                    disabled={running || outcomes[item.link]?.state === 'done' || isKnown(item)}
-                    onChange={() => toggle(item.link)}
-                  />
+                  <input type='checkbox' checked={isDone(item) || isWaiting(item)} disabled={running || isDone(item) || isKnown(item)} onChange={() => toggle(item)} />
                   <span className={styles.importText}>
                     <span dir='auto'>{item.title || t('untitled_video')}</span>
-                    <span className={outcomes[item.link]?.state === 'failed' ? ui.error : ui.hint}>{describe(item)}</span>
+                    <span className={getImportOutcome(outcomes, item)?.state === 'failed' ? ui.error : ui.hint}>{describe(item)}</span>
                   </span>
                 </label>
               </li>
