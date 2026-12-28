@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'rea
 import { Link } from 'react-router-dom';
 import { useFeed } from '@bitsocial/bitsocial-react-hooks';
 import { ui } from '../../components/ui';
+import { PublicationAbandoned } from '../../hooks/use-awaited-publication';
 import { useDocumentTitle } from '../../hooks/use-document-title';
 import { useFormat } from '../../hooks/use-format';
 import { useIsMounted } from '../../hooks/use-is-mounted';
@@ -26,7 +27,7 @@ import styles from './create.module.css';
 // Everything a channel already has is loaded before importing into it, up to this many videos.
 const KNOWN_POSTS = 5_000;
 
-type Outcome = { state: 'publishing' | 'done' } | { state: 'failed'; reason: string };
+type Outcome = { state: 'waiting' | 'publishing' | 'done' } | { state: 'failed'; reason: string };
 
 /** Publishes a creator's videos from their own YouTube export and their PeerTube channel. The browser does all of it. */
 const ImportVideos = () => {
@@ -100,8 +101,9 @@ const ImportVideos = () => {
         await nextSecond;
         report(item, { state: 'done' });
       } catch (failure) {
-        report(item, { state: 'failed', reason: (failure as Error).message });
-        // The next ones would most likely fail the same way.
+        // Closing the channel's question stops the import, like its Stop button.
+        report(item, failure instanceof PublicationAbandoned ? { state: 'waiting' } : { state: 'failed', reason: (failure as Error).message });
+        // After a failure, the next ones would most likely fail the same way.
         break;
       }
     }

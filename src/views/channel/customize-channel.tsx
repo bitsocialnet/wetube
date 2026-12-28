@@ -3,7 +3,7 @@ import { usePublishCommunityEdit } from '@bitsocial/bitsocial-react-hooks';
 import { toast } from '@ui-sdk/react/toast';
 import { useTranslation } from 'react-i18next';
 import { AppDialog, ui } from '../../components/ui';
-import { useAwaitedPublication } from '../../hooks/use-awaited-publication';
+import { PublicationAbandoned, useAwaitedPublication } from '../../hooks/use-awaited-publication';
 import type { useChannel } from '../../hooks/use-channel';
 import { useRenderedAction } from '../../hooks/use-rendered-action';
 
@@ -47,7 +47,7 @@ export const CustomizeChannel = ({ channelAddress, channel, onClose }: Customize
       toast(t('changes_saved'));
       onClose();
     } catch (failure) {
-      setError((failure as Error).message || t('publish_failed'));
+      if (!(failure instanceof PublicationAbandoned)) setError((failure as Error).message || t('publish_failed'));
       setSaving(false);
     }
   };

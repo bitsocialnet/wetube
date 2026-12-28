@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowUp, Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { PublicationAbandoned } from '../../hooks/use-awaited-publication';
 import { getDraftProblem, getDraftSource, isValidPostLink, type DraftProblem, type VideoDraft } from '../../lib/publish-video';
 import { fetchVideoTitle } from '../../lib/video-details';
 import { ui } from '../ui';
@@ -72,7 +73,7 @@ export const VideoForm = ({ initial, published = false, submitLabel, children, o
     try {
       await onSubmit(complete);
     } catch (failure) {
-      setError((failure instanceof Error && failure.message) || t('publish_failed'));
+      if (!(failure instanceof PublicationAbandoned)) setError((failure instanceof Error && failure.message) || t('publish_failed'));
       setSending(false);
     }
   };

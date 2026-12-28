@@ -1,8 +1,9 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import type { ChallengeVerification } from '@bitsocial/bitsocial-react-hooks';
-import { useAwaitedPublication } from '../use-awaited-publication';
+import type { Challenge, ChallengeVerification } from '@bitsocial/bitsocial-react-hooks';
+import { useChallengesStore } from '../../stores/use-challenges-store';
+import { PublicationAbandoned, useAwaitedPublication } from '../use-awaited-publication';
 
 vi.mock('@bitsocial/bitsocial-react-hooks', () => ({}));
 
@@ -32,5 +33,16 @@ describe('useAwaitedPublication', () => {
     const cid = wait(async () => {});
     await callbacks.onChallengeVerification({ ...refused, reason: 'Only the owner posts here' }, undefined, { isRetrying: false });
     await expect(cid).rejects.toThrow('Only the owner posts here');
+  });
+
+  it('tells a closed question apart from a refusal without a reason', async () => {
+    const { callbacks, wait } = getHook();
+    const add = vi.spyOn(useChallengesStore.getState(), 'add').mockReturnValue(undefined);
+    const closed = wait(async () => {});
+    await callbacks.onChallenge({} as Challenge);
+    await Promise.all([expect(closed).rejects.toBeInstanceOf(PublicationAbandoned), add.mock.calls[0][0].abandon()]);
+    const cid = wait(async () => {});
+    await callbacks.onChallengeVerification(refused, undefined, { isRetrying: false });
+    await expect(cid).rejects.not.toBeInstanceOf(PublicationAbandoned);
   });
 });
