@@ -26,12 +26,14 @@ Checked on 2026-12-28 in Chrome with two accounts; playback, dialogs and pages a
 - Creating a channel on a node you run, publishing, editing mirrors and description, deleting.
 - Comments, replies, likes, pinning, removing, banning and notifications, between two accounts on a private test node.
 - Importing: 494 videos of a PeerTube channel listed in about three seconds, matched by title with a YouTube export, and a few of them published. Leaving the page stops the import, and starting again skips what the channel has. The YouTube export was a sample file in Google's format, not a real one.
+- The deployed site, in Chromium: home, playback, moving on from a dead source, and creating a channel and publishing a video on a node on the same computer. The node address must include the key the node prints when it starts (`ws://localhost:9138/<auth-key>`), and Chrome asks for access to the local network.
 - Accounts, backup and restore, switching between accounts, history, watch later, liked videos, hidden people and channels, adult gate, reports.
 
 **Not checked:**
 
 - a comment or like from a browser straight to a channel on the public network, which publishes for real. Everything until then is the same code 5chan and Seedit use;
 - publishing to a channel hosted on someone else's node, which the pilot depends on;
+- a node on the same computer from the deployed site in other browsers. WebKit, Safari's engine, refused `ws://localhost`, so Safari probably needs a `wss://` address. Firefox did not answer in an unattended test, where nobody could accept a permission prompt;
 - the spam blocker's window inside WeTube;
 - a real Google Takeout file. One from a non-English account is refused with an explanation, since its column names differ;
 - a real phone. Phone sizes were checked in a desktop browser.
@@ -40,7 +42,7 @@ Checked on 2026-12-28 in Chrome with two accounts; playback, dialogs and pages a
 
 A pilot run by hand. It needs no new service.
 
-1. [ ] **Decide where it lives:** a domain, and the first deploy. `og:image` in `index.html` needs the absolute address.
+1. [ ] **Decide the domain.** First deployed on 2026-12-28 to [wetube-sooty.vercel.app](https://wetube-sooty.vercel.app), a temporary address: accounts and history are kept per address, so visitors would lose theirs when it changes. Screenshots in bug reports already expect `wetube.bitsocial.net`, and `og:image` in `index.html` needs the final address.
 2. [ ] **Decide whether the team hosts channels by hand.** The Create page offers it, with a link to the Telegram group. If the answer is no, remove that half of [hosting-choices.tsx](src/views/create/hosting-choices.tsx). If it is yes, someone creates the channel on the team's node with the creator's address as `owner`, using [the channel configuration](how-it-works.md#the-channel-configuration), and must agree on how the creator gets a copy of the channel's key.
 3. [ ] **Run the unchecked items above,** starting with one comment on the demo channel.
 4. [ ] **Replace the demo's fake takedown.** Sintel's first link is an invented YouTube address. Upload the film to a YouTube channel the team controls, publish it, then remove it, and post Sintel again. A post's link cannot change, so this needs the demo channel's key.
