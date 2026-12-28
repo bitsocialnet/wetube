@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { restorePlayback, watchPlaybackProgress } from '../file-playback';
+import { isAtEnd, restorePlayback, watchPlaybackProgress } from '../file-playback';
 
 class MediaClock extends EventTarget {
   currentTime = 4;
@@ -94,5 +94,19 @@ describe('resuming an interrupted video', () => {
     restorePlayback(short, point, false);
     expect(short.currentTime).toBe(22);
     expect(short.play).not.toHaveBeenCalled();
+  });
+});
+
+describe('the end of a video', () => {
+  it('is reached when the player stops within a second of the length it announced', () => {
+    expect(isAtEnd(120, 120)).toBe(true);
+    expect(isAtEnd(119.6, 120.1)).toBe(true);
+    expect(isAtEnd(90, 120)).toBe(false);
+  });
+
+  it('is never reached before the length is known, or in a live stream', () => {
+    expect(isAtEnd(0, 0)).toBe(false);
+    expect(isAtEnd(5, Number.NaN)).toBe(false);
+    expect(isAtEnd(5, Infinity)).toBe(false);
   });
 });

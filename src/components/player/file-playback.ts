@@ -3,6 +3,11 @@ export interface PlaybackPosition {
   playing: boolean;
 }
 
+// Players stop a fraction before the length they announced, and copies of one video differ by as much.
+const END_TOLERANCE_SECONDS = 1;
+
+export const isAtEnd = (time: number, duration: number) => duration > 0 && time + END_TOLERANCE_SECONDS >= duration;
+
 type SeekableMedia = Pick<HTMLMediaElement, 'currentTime' | 'duration' | 'play'>;
 
 export const restorePlayback = (media: SeekableMedia, position: PlaybackPosition, hasAlternative: boolean): 'too-short' | 'seeking' | 'ready' => {

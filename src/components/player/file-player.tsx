@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
 import type { VideoSource } from '../../lib/video-sources';
-import { restorePlayback, watchPlaybackProgress, type PlaybackPosition } from './file-playback';
+import { isAtEnd, restorePlayback, watchPlaybackProgress, type PlaybackPosition } from './file-playback';
 import styles from './player.module.css';
 
 // A host that accepts the connection and then sends nothing reports no error of its own.
@@ -107,7 +107,7 @@ export const FilePlayer = ({ source, posterUrl, playbackRef, hasAlternative, onA
       }}
       onEnded={({ currentTarget: media }) => {
         // A download cut short ends early without an error.
-        if (canMoveOn && Number.isFinite(announcedDuration.current) && media.currentTime + 1 < announcedDuration.current) return fail();
+        if (canMoveOn && Number.isFinite(announcedDuration.current) && !isAtEnd(media.currentTime, announcedDuration.current)) return fail();
         playbackRef.current.playing = false;
         report(media);
       }}

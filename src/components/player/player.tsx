@@ -3,7 +3,7 @@ import { Layers } from 'lucide-react';
 import { useFormat } from '../../hooks/use-format';
 import type { VideoSource } from '../../lib/video-sources';
 import { EmbedPlayer } from './embed-player';
-import type { PlaybackPosition } from './file-playback';
+import { isAtEnd, type PlaybackPosition } from './file-playback';
 import { FilePlayer } from './file-player';
 import { getInitialPlayerState, getPlayingSource, getSourceStatus, playerReducer } from './player-state';
 import { SourcesDialog } from './sources-dialog';
@@ -38,12 +38,14 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
   const source = getPlayingSource(state, sources);
   const markFailed = useCallback((failed: VideoSource) => dispatch({ type: 'fail', playUrl: failed.playUrl, sources }), [sources]);
   const markAvailable = useCallback((available: VideoSource) => dispatch({ type: 'available', playUrl: available.playUrl }), []);
+  const progress = useRef<{ time: number; duration: number; reportedAt: number }>({ time: 0, duration: 0, reportedAt: 0 });
   const selectSource = useCallback((chosen: VideoSource) => {
+    // A video watched to its end starts over. Continuing from there, every other source would seem too short.
+    if (isAtEnd(progress.current.time, progress.current.duration)) playbackRef.current.time = 0;
     playbackRef.current.playing = true;
     dispatch({ type: 'select', playUrl: chosen.playUrl });
   }, []);
 
-  const progress = useRef<{ time: number; duration: number; reportedAt: number }>({ time: 0, duration: 0, reportedAt: 0 });
   const recordProgress = useCallback(
     (time: number, duration: number) => {
       const now = Date.now();
