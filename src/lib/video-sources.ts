@@ -245,11 +245,12 @@ export const getVideoSources = (comment: VideoComment | undefined): VideoSource[
   if (!comment) return [];
   const { mirrorUrls } = splitVideoContent(comment.content);
   const sources: VideoSource[] = [];
-  const seen = new Set<string>();
   const add = (source: VideoSource | undefined) => {
-    if (!source || seen.has(source.playUrl)) return;
-    seen.add(source.playUrl);
-    sources.push(source);
+    if (!source) return;
+    const index = sources.findIndex(({ playUrl }) => playUrl === source.playUrl);
+    if (index === -1) sources.push(source);
+    // A gateway's link and the ipfs:// address of the same file: one source, which can also play from the other gateways.
+    else if (source.alternativeUrls) sources[index] = { ...sources[index], alternativeUrls: source.alternativeUrls };
   };
   if (comment.link) add(parseVideoSource(comment.link, { linkHtmlTagName: comment.linkHtmlTagName }));
   for (const url of mirrorUrls) add(parseVideoSource(url));

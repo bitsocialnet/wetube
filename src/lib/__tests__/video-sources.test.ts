@@ -123,6 +123,17 @@ describe('getVideoSources and getVideo', () => {
     expect(getVideoSources(post).map((source) => source.label)).toEqual(['youtube.com', 'vimeo.com']);
   });
 
+  it('plays a gateway link from the other gateways too when the same file is an ipfs:// mirror', () => {
+    const mirror = 'ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/film.webm';
+    const ipfs = parseVideoSource(mirror) as VideoSource;
+    expect(ipfs.alternativeUrls?.length).toBeGreaterThan(0);
+    for (const content of [`Mirrors:\n${mirror}`, `Mirrors:\n${mirror}\n${ipfs.playUrl}`]) {
+      const sources = getVideoSources({ link: ipfs.playUrl, content });
+      expect(sources).toHaveLength(1);
+      expect(sources[0]).toMatchObject({ url: ipfs.playUrl, playUrl: ipfs.playUrl, alternativeUrls: ipfs.alternativeUrls });
+    }
+  });
+
   it('builds the video with a trimmed title and thumbnail candidates from its sources, then the community', () => {
     expect(getVideo({ ...post, thumbnailUrl: 'https://cdn.example/thumb.jpg' })).toMatchObject({
       title: 'Redundant embeds',
