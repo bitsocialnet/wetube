@@ -109,7 +109,6 @@ What is decided is in [moderation.md](moderation.md). Remaining:
 
 Found while building the interactions; they belong in other repositories.
 
-- **bitsocial-react-hooks:** `useCreateCommunity` keeps the created community only in its component (still so in 0.11.1), so leaving the page before the node answers loses it, unstarted. If `createCommunity()` resolved to the community, `src/views/create/new-channel-form.tsx` could use the hook instead of asking the node itself.
 - **bitsocial-react-hooks:** `useReplies({ flat: true })` under a comment seems to add all of the account's deeper replies in the same post to every thread, so WeTube loads nested replies instead. Needs a reproduction, then an issue.
 - **bitsocial-react-hooks:** the publishing hooks send the options of the render they came from, and the edit and moderation hooks have no way to abandon a publication. WeTube wraps them in `src/hooks/use-rendered-action.ts`. A direct `publish(options)` would remove the wrapper from every client.
 - **pkc-js:** an empty `content` in a comment edit is ignored, so clearing a description writes a bare `Mirrors:` line.

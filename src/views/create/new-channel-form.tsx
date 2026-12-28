@@ -1,51 +1,53 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { usePkcRpcSettings, type Account } from '@bitsocial/bitsocial-react-hooks';
+import { useCreateCommunity, usePkcRpcSettings, type Account } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { ui } from '../../components/ui';
 import { useIsMounted } from '../../hooks/use-is-mounted';
+import { useRenderedAction } from '../../hooks/use-rendered-action';
 import { channelPath } from '../../lib/channels';
-import { getNewChannelOptions } from '../../lib/new-channel';
-
-interface HostedChannel {
-  address: string;
-  start: () => Promise<void>;
-}
+import { getNewChannelOptions, type NewChannel } from '../../lib/new-channel';
 
 /**
- * Creates a channel on the node the viewer connected, with the settings every WeTube channel has. It asks the
- * node itself, because the hook for this forgets the new channel when the page is left before the node answers,
- * and a channel publishes nothing until it is started. That needs fixing in the hooks library (open-questions.md,
- * "Upstream Questions"); use the hook here once it is.
+ * Creates a channel on the node the viewer connected, with the settings every WeTube channel has. A channel
+ * publishes nothing until it is started, so that happens here too, even if the page is left before the node answers.
  */
 export const NewChannelForm = ({ account }: { account: Account }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const mounted = useIsMounted();
   const { state, pkcRpcSettings } = usePkcRpcSettings();
-  // Kept when only starting it failed, so trying again does not make a second channel.
-  const [created, setCreated] = useState<HostedChannel>();
+  const [channel, setChannel] = useState<NewChannel>();
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string>();
   const installed = useMemo(() => Object.keys((pkcRpcSettings?.challenges as Record<string, unknown> | undefined) ?? {}), [pkcRpcSettings]);
+
+  const showError = (failure: Error) => {
+    console.warn('Could not create a channel', failure);
+    setError(failure.message || t('publish_failed'));
+    setCreating(false);
+  };
+  const { createdCommunity, createCommunity } = useCreateCommunity(
+    channel && { ...getNewChannelOptions(channel, account.author.address, installed), onError: showError },
+  );
+  const create = useRenderedAction(createCommunity);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (creating) return;
     const form = new FormData(event.currentTarget);
-    const channel = { title: String(form.get('title')), description: String(form.get('description')) };
-    if (!channel.title.trim()) return setError(t('channel_needs_name'));
+    const newChannel = { title: String(form.get('title')), description: String(form.get('description')) };
+    if (!newChannel.title.trim()) return setError(t('channel_needs_name'));
     setError(undefined);
     setCreating(true);
     try {
-      const hosted = created ?? ((await account.pkc.createCommunity(getNewChannelOptions(channel, account.author.address, installed))) as HostedChannel);
-      setCreated(hosted);
+      // The channel is there already when only starting it failed, so trying again does not make a second one.
+      const hosted = createdCommunity ?? (await create(() => setChannel(newChannel)));
+      if (!hosted) return; // showError said why
       await hosted.start();
       if (mounted.current) navigate(channelPath(hosted.address));
     } catch (failure) {
-      console.warn('Could not create a channel', failure);
-      setError((failure as Error).message || t('publish_failed'));
-      setCreating(false);
+      showError(failure as Error);
     }
   };
 
@@ -67,7 +69,7 @@ export const NewChannelForm = ({ account }: { account: Account }) => {
       )}
       <div className={ui.actions}>
         <button type='submit' className={ui.primary} disabled={creating}>
-          {creating ? t('creating_channel') : created ? t('try_again') : t('create_channel')}
+          {creating ? t('creating_channel') : createdCommunity ? t('try_again') : t('create_channel')}
         </button>
       </div>
     </form>
