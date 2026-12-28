@@ -1,3 +1,4 @@
+import type { HostAnswer } from '../../lib/source-availability';
 import type { VideoSource } from '../../lib/video-sources';
 
 export interface PlayerState {
@@ -7,7 +8,7 @@ export interface PlayerState {
   choices: number;
   /** playUrl of every source that failed, so it is skipped and marked in the switcher. */
   failedUrls: string[];
-  /** playUrl of every source its host confirmed is still there. */
+  /** playUrl of every file that has loaded here. */
   availableUrls: string[];
 }
 
@@ -29,7 +30,6 @@ export const playerReducer = (state: PlayerState, action: PlayerAction): PlayerS
   if (state.failedUrls.includes(action.playUrl)) return state;
   const playing = getPlayingSource(state, action.sources);
   const failedUrls = [...state.failedUrls, action.playUrl];
-  // A host can confirm a video that then fails to play; the failure wins.
   const availableUrls = state.availableUrls.filter((url) => url !== action.playUrl);
   // Only a failure of the source on screen moves the player; a late report about another source does not.
   if (playing?.playUrl !== action.playUrl) return { ...state, failedUrls, availableUrls };
@@ -41,8 +41,13 @@ export const playerReducer = (state: PlayerState, action: PlayerAction): PlayerS
 export const getPlayingSource = (state: PlayerState, sources: VideoSource[]): VideoSource | undefined =>
   sources.find((source) => source.playUrl === state.selectedUrl) ?? sources.find((source) => !state.failedUrls.includes(source.playUrl)) ?? sources[0];
 
-export const getSourceStatus = (state: PlayerState, sources: VideoSource[], source: VideoSource): SourceStatus => {
+/** What the host says about a video, if its source can be asked. */
+export const getHostAnswer = (answers: Readonly<Record<string, HostAnswer>>, { availabilityUrl }: VideoSource): HostAnswer | undefined =>
+  availabilityUrl ? answers[availabilityUrl] : undefined;
+
+export const getSourceStatus = (state: PlayerState, sources: VideoSource[], source: VideoSource, answer?: HostAnswer): SourceStatus => {
+  // A host can confirm a video that then fails to play; the failure wins.
   if (state.failedUrls.includes(source.playUrl)) return 'offline';
   if (getPlayingSource(state, sources) === source) return 'playing';
-  return state.availableUrls.includes(source.playUrl) ? 'online' : 'unchecked';
+  return answer === 'available' || state.availableUrls.includes(source.playUrl) ? 'online' : 'unchecked';
 };

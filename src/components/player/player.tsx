@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useReducer, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { Layers } from 'lucide-react';
+import { useStore } from 'zustand';
 import { useFormat } from '../../hooks/use-format';
 import type { VideoSource } from '../../lib/video-sources';
+import { createSourceAvailabilityStore } from '../../stores/source-availability-store';
 import { EmbedPlayer } from './embed-player';
 import { isAtEnd, type PlaybackPosition } from './file-playback';
 import { FilePlayer } from './file-player';
-import { getInitialPlayerState, getPlayingSource, getSourceStatus, playerReducer } from './player-state';
+import { getHostAnswer, getInitialPlayerState, getPlayingSource, getSourceStatus, playerReducer } from './player-state';
 import { SourcesDialog } from './sources-dialog';
 import styles from './player.module.css';
 
@@ -35,16 +37,25 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
   const { t, language } = useFormat();
   const [state, dispatch] = useReducer(playerReducer, sources, getInitialPlayerState);
   const playbackRef = useRef<PlaybackPosition>({ time: startAt, playing: autoplay });
+  const [availability] = useState(createSourceAvailabilityStore);
+  const answers = useStore(availability, (store) => store.answers);
+  // A video its host says is gone counts as failed. React renders again with the next source before it shows this one.
+  for (const candidate of sources) {
+    if (getHostAnswer(answers, candidate) === 'unavailable' && !state.failedUrls.includes(candidate.playUrl))
+      dispatch({ type: 'fail', playUrl: candidate.playUrl, sources });
+  }
   const source = getPlayingSource(state, sources);
   const markFailed = useCallback((failed: VideoSource) => dispatch({ type: 'fail', playUrl: failed.playUrl, sources }), [sources]);
   const markAvailable = useCallback((available: VideoSource) => dispatch({ type: 'available', playUrl: available.playUrl }), []);
   const progress = useRef<{ time: number; duration: number; reportedAt: number }>({ time: 0, duration: 0, reportedAt: 0 });
-  const selectSource = useCallback((chosen: VideoSource) => {
+  const selectSource = (chosen: VideoSource) => {
     // A video watched to its end starts over. Continuing from there, every other source would seem too short.
     if (isAtEnd(progress.current.time, progress.current.duration)) playbackRef.current.time = 0;
     playbackRef.current.playing = true;
+    // Choosing a source tries it again, whatever its host said before.
+    if (chosen.availabilityUrl) availability.getState().forget(chosen.availabilityUrl);
     dispatch({ type: 'select', playUrl: chosen.playUrl });
-  }, []);
+  };
 
   const recordProgress = useCallback(
     (time: number, duration: number) => {
@@ -86,7 +97,6 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
     source,
     playbackRef,
     hasAlternative: sources.some((candidate) => candidate !== source && !hasFailed(candidate)),
-    onAvailable: markAvailable,
     onFailed: markFailed,
     onProgress: recordProgress,
   };
@@ -99,9 +109,9 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
             {sources.length === 1 ? t('source_failed') : t('all_sources_failed', { number: sources.length })}
           </div>
         ) : source.kind === 'file' ? (
-          <FilePlayer key={state.choices} {...player} posterUrl={poster} />
+          <FilePlayer key={state.choices} {...player} posterUrl={poster} onAvailable={markAvailable} />
         ) : (
-          <EmbedPlayer key={`${state.choices}:${source.playUrl}`} {...player} title={title} />
+          <EmbedPlayer key={`${state.choices}:${source.playUrl}`} {...player} title={title} availability={availability} />
         )}
       </div>
       {!allFailed && skipped.length > 0 && (
@@ -117,10 +127,9 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
         <SourcesDialog
           sources={sources}
           current={allFailed ? undefined : source}
-          getStatus={(candidate) => getSourceStatus(state, sources, candidate)}
+          availability={availability}
+          getStatus={(candidate) => getSourceStatus(state, sources, candidate, getHostAnswer(answers, candidate))}
           onSelect={selectSource}
-          onUnavailable={markFailed}
-          onAvailable={markAvailable}
         />,
       )}
     </div>

@@ -3,6 +3,7 @@ import { ExternalLink, Layers, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSourceAvailability } from '../../hooks/use-source-availability';
 import type { VideoSource } from '../../lib/video-sources';
+import type { SourceAvailabilityStore } from '../../stores/source-availability-store';
 import type { SourceStatus } from './player-state';
 import styles from './player.module.css';
 
@@ -17,16 +18,15 @@ const getSourceType = (source: VideoSource): SourceType => {
 
 interface SourceRowProps {
   source: VideoSource;
+  availability: SourceAvailabilityStore;
   status: SourceStatus;
   onSelect: (source: VideoSource) => void;
-  onUnavailable: (source: VideoSource) => void;
-  onAvailable: (source: VideoSource) => void;
 }
 
-const SourceRow = ({ source, status, onSelect, onUnavailable, onAvailable }: SourceRowProps) => {
+const SourceRow = ({ source, availability, status, onSelect }: SourceRowProps) => {
   const { t } = useTranslation();
   // Opening the list asks each host it can about the sources not tried yet; the row unmounts when it closes.
-  useSourceAvailability(status === 'unchecked' ? source : undefined, { onUnavailable, onAvailable });
+  useSourceAvailability(availability, status === 'unchecked' ? source : undefined);
   const statusLabels: Record<SourceStatus, string> = { playing: t('playing'), online: t('online'), offline: t('offline'), unchecked: t('not_checked') };
   const typeLabels: Record<SourceType, string> = { embed: t('source_type_embed'), file: t('source_type_file'), ipfs: t('source_type_ipfs') };
 
@@ -67,14 +67,13 @@ interface SourcesDialogProps {
   sources: VideoSource[];
   /** The source in the player, named on the button; none once every source has failed. */
   current: VideoSource | undefined;
+  availability: SourceAvailabilityStore;
   getStatus: (source: VideoSource) => SourceStatus;
   onSelect: (source: VideoSource) => void;
-  onUnavailable: (source: VideoSource) => void;
-  onAvailable: (source: VideoSource) => void;
 }
 
 /** The button that names where the video plays from, and the list it opens: every source, its status, and a way to switch. */
-export const SourcesDialog = ({ sources, current, getStatus, onSelect, onUnavailable, onAvailable }: SourcesDialogProps) => {
+export const SourcesDialog = ({ sources, current, availability, getStatus, onSelect }: SourcesDialogProps) => {
   const { t } = useTranslation();
 
   return (
@@ -98,7 +97,7 @@ export const SourcesDialog = ({ sources, current, getStatus, onSelect, onUnavail
         <DialogDescription className={styles.dialogNote}>{t('sources_note')}</DialogDescription>
         <ol className={styles.sourceList}>
           {sources.map((source) => (
-            <SourceRow key={source.playUrl} source={source} status={getStatus(source)} onSelect={onSelect} onUnavailable={onUnavailable} onAvailable={onAvailable} />
+            <SourceRow key={source.playUrl} source={source} availability={availability} status={getStatus(source)} onSelect={onSelect} />
           ))}
         </ol>
       </DialogContent>

@@ -41,7 +41,7 @@ describe('playerReducer', () => {
     expect(fail(state, youtube)).toBe(state);
   });
 
-  it('marks a source its host confirmed, until it fails to play', () => {
+  it('marks a source that loaded, until it fails to play', () => {
     const confirmed = confirm(initial, peertube);
     expect(confirmed.availableUrls).toEqual([peertube.playUrl]);
     expect(confirm(confirmed, peertube)).toBe(confirmed);
@@ -60,5 +60,7 @@ describe('playerReducer', () => {
     const state = confirm(initial, peertube);
     expect(sources.map((source) => getSourceStatus(state, sources, source))).toEqual(['playing', 'online', 'unchecked']);
     expect(sources.map((source) => getSourceStatus(fail(state, youtube), sources, source))).toEqual(['offline', 'playing', 'unchecked']);
+    expect(getSourceStatus(initial, sources, peertube, 'available')).toBe('online');
+    expect(getSourceStatus(fail(initial, peertube), sources, peertube, 'available')).toBe('offline');
   });
 });
