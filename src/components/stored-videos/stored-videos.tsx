@@ -17,7 +17,7 @@ export interface StoredVideo {
 
 interface StoredVideosProps {
   videos: StoredVideo[];
-  /** Without these, a card that cannot play is left out: the list then holds other things too, such as liked comments. */
+  /** Without these, a card that shows no video is left out: the list then holds other things too, such as liked comments. */
   removeLabel?: string;
   onRemove?: (video: StoredVideo) => void;
 }
@@ -32,15 +32,19 @@ const StoredVideoCard = ({ video, removeLabel, onRemove }: { video: StoredVideo 
   // Nothing else on these pages loads the channel, which names the video's channel and says whether it is adult.
   const channel = useCommunity(community && { community, autoUpdate: false });
   const post = { ...comment, cid, communityAddress: comment.communityAddress ?? channelAddress, nsfw: comment.nsfw || channel.features?.nsfw } as Comment;
-  if (!isAllowedInLists(post, showAdult)) return null;
-  if (post.timestamp && isPlayableVideoPost(post)) return <VideoCard post={post} />;
+  const listed = isAllowedInLists(post, showAdult);
+  if (listed && post.timestamp && isPlayableVideoPost(post)) return <VideoCard post={post} />;
 
-  if (!onRemove && (post.timestamp || !community)) return null;
-  const error = community ? comment.error?.message : channelAddress;
-  const message = error ? t('could_not_load_video', { error }) : post.timestamp ? t('no_playable_source') : t('loading_video');
+  if (!onRemove && (!listed || post.timestamp || !community)) return null;
+  const getMessage = () => {
+    if (!listed) return isAllowedInLists(post, true) ? t('adult_note') : t('blocked_title');
+    const error = community ? comment.error?.message : channelAddress;
+    if (error) return t('could_not_load_video', { error });
+    return post.timestamp ? t('no_playable_source') : t('loading_video');
+  };
   return (
     <article className={styles.unavailable}>
-      <p role='status'>{message}</p>
+      <p role='status'>{getMessage()}</p>
       {onRemove && (
         <button type='button' className={ui.secondary} aria-label={`${removeLabel} · ${channelAddress} · ${cid}`} onClick={() => onRemove(video)}>
           {removeLabel}
