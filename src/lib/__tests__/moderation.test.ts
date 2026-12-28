@@ -3,7 +3,10 @@ import { getNewChannelOptions } from '../new-channel';
 import { getAdultChannelIds, getBlock, isAllowedInLists, withModeration } from '../moderation';
 
 vi.mock('../../data/blocklist', () => ({
-  BLOCKED_CHANNELS: [{ id: '12D3KooWBad', reason: 'illegal', added: '2026-12-28' }],
+  BLOCKED_CHANNELS: [
+    { id: '12D3KooWBad', reason: 'illegal', added: '2026-12-28' },
+    { id: 'named.bso', reason: 'spam', added: '2026-12-28' },
+  ],
   BLOCKED_POSTS: [{ id: 'QmBad', reason: 'copyright', added: '2026-12-28' }],
 }));
 
@@ -13,6 +16,8 @@ describe('getBlock', () => {
     expect(getBlock(['good.bso'], 'QmBad')?.reason).toBe('copyright');
     expect(getBlock(['good.bso', undefined], 'QmGood')).toBeUndefined();
     expect(isAllowedInLists({ cid: 'QmGood', communityAddress: 'bad.bso', communityPublicKey: '12D3KooWBad' }, true)).toBe(false);
+    // Blocked by name, while the post is addressed by the channel's key.
+    expect(isAllowedInLists({ cid: 'QmGood', communityAddress: '12D3KooWKey', communityPublicKey: '12D3KooWKey', communityName: 'named.bso' }, true)).toBe(false);
   });
 });
 

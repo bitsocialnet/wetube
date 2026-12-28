@@ -38,7 +38,7 @@ export const useChannelPost = (channelHandle: string | undefined, cid: string) =
     channel,
     channelAddress,
     role,
-    block: linkBlock ?? getBlock([latest.communityAddress, post.communityPublicKey, channel.publicKey, channel.name]),
+    block: linkBlock ?? getBlock([latest.communityAddress, latest.communityPublicKey, latest.communityName, channel.publicKey, channel.name]),
     /** The post's real channel, when the link named another one. */
     movedTo: isFromAnotherChannel(latest, channelIds) ? (latest.communityAddress as string | undefined) : undefined,
     /** The post or its whole channel is marked as adult; the people who run the channel see their own posts. */

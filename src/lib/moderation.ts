@@ -16,7 +16,7 @@ export const getBlock = (channelIds: (string | undefined)[], cid?: string): Bloc
 /** True for a channel someone has reviewed for the home page. */
 export const isListedChannel = (address: string) => getListing(address) !== undefined;
 
-type ModeratedPost = { cid?: string; communityAddress?: string; communityPublicKey?: string; nsfw?: boolean };
+type ModeratedPost = { cid?: string; communityAddress?: string; communityPublicKey?: string; communityName?: string; nsfw?: boolean };
 
 type MarkedChannel = { address?: string; name?: string; publicKey?: string; features?: { nsfw?: boolean } };
 
@@ -26,7 +26,7 @@ export const getAdultChannelIds = (list: (MarkedChannel | undefined)[]) =>
 
 /** True when a list of videos or posts may show this one. */
 export const isAllowedInLists = (post: ModeratedPost, showAdult: boolean, adultChannelIds: string[] = []) => {
-  const ids = [post.communityAddress, post.communityPublicKey];
+  const ids = [post.communityAddress, post.communityPublicKey, post.communityName];
   const adult = post.nsfw || ids.some((id) => id && adultChannelIds.includes(id.toLowerCase()));
   return (showAdult || !adult) && !getBlock(ids, post.cid);
 };
