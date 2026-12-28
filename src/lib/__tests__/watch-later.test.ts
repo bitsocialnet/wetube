@@ -67,6 +67,21 @@ describe('watch later', () => {
     expect(isSaved('QmA')).toBe(true);
   });
 
+  it('keeps what another tab saved before anything here was listening', async () => {
+    const { getWatchLater, subscribeWatchLater, toggleWatchLater } = await import('../watch-later');
+    const saveElsewhere = (cid: string) => {
+      const saved = JSON.parse(store.get('wetube:watch-later') ?? '[]') as object[];
+      store.set('wetube:watch-later', JSON.stringify([{ cid, channelAddress: 'bob.bso', savedAt: 1 }, ...saved]));
+    };
+    toggleWatchLater({ cid: 'QmA', channelAddress: 'alice.bso' }, 1);
+    saveElsewhere('QmB');
+    toggleWatchLater({ cid: 'QmC', channelAddress: 'alice.bso' }, 2);
+    expect(getWatchLater().map(({ cid }) => cid)).toEqual(['QmC', 'QmB', 'QmA']);
+    saveElsewhere('QmD');
+    subscribeWatchLater(vi.fn());
+    expect(getWatchLater()[0].cid).toBe('QmD');
+  });
+
   it('retains a local save across navigation when persistence is unavailable', async () => {
     const { subscribeWatchLater, toggleWatchLater, isSaved } = await import('../watch-later');
     const stop = subscribeWatchLater(vi.fn());
