@@ -18,14 +18,14 @@
 
 **What happens when a video disappears?** Open *Sintel* on the Open Movies demo channel. Its first link is deliberately broken. When YouTube reports the video missing, WeTube tries the next source. The watch page, comments and likes stay put.
 
-[![WeTube’s watch page for Sintel. The YouTube link failed, the player switched to Blender’s PeerTube server and the title has a “4 sources” button.](docs/readme/sintel.webp)](docs/readme/sources.webp)
+[![WeTube’s watch page for Sintel. The YouTube link failed, the player switched to the Internet Archive’s file and a button reads “archive.org · 4 sources”.](docs/readme/sintel.webp)](docs/readme/sources.webp)
 
 <details>
 <summary>See all four sources for <em>Sintel</em></summary>
 
-In this example, choose **4 sources** beside the title to switch hosts yourself. You can also open a source directly. A channel owner can replace a broken mirror without reposting the video.
+In this example, choose **archive.org · 4 sources** under the title to switch hosts yourself. You can also open a source directly. A channel owner can replace a broken mirror without reposting the video.
 
-![The Sources dialog shows YouTube offline, Blender’s PeerTube selected, and file and IPFS mirrors that have yet to be checked.](docs/readme/sources.webp)
+![The Sources dialog shows the first YouTube link offline, the Internet Archive’s file playing, and mirrors on Blender’s PeerTube and YouTube online.](docs/readme/sources.webp)
 
 </details>
 
@@ -33,9 +33,9 @@ In this example, choose **4 sources** beside the title to switch hosts yourself.
 
 Each channel is a Bitsocial community. Pick **Open Movies** on the home page or type a community address into search. Choose **Filters** → **Mirrored (2+ sources)** to find videos with a backup.
 
-![The WeTube home feed showing six Blender films, with a source count under each video.](docs/readme/feed.webp)
+![The WeTube home feed with the Open Movies channel selected: five Blender films, with a source count under each video.](docs/readme/feed.webp)
 
-<sub>Screenshots show the preview client with sample posts based on <a href="https://video.blender.org/video-channels/blender_open_movies">Blender Open Movies</a> and the <a href="src/components/player/__tests__/player-state.test.ts">Sintel fallback test</a>. Film artwork by Blender Foundation and Blender Studio.</sub>
+<sub>Screenshots show the preview client with the Open Movies demo channel. Film artwork by Blender Foundation and Blender Studio.</sub>
 
 **Early preview.** You can watch videos, subscribe to channels and save videos for later in your browser. Uploads, posting, view counts and monetization are [planned](roadmap.md).
 
