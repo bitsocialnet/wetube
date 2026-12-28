@@ -2,7 +2,28 @@
 
 Design decisions not yet made. These are the questions to answer before WeTube moves from vision to spec.
 
+## Accounts and Channel Ownership
+
+- **Decided 2026-12-28:** watching, commenting and liking use an account the browser makes on the first visit; no sign-up. Email sign-up is an upgrade that keeps the account across devices, through Forge RPC with Seedit's flow.
+- What happens when a creator loses the account's key but the channel's host still has the channel's key? Can the host hand ownership to a new account, and what proof should it ask for? Whatever the answer, it is also how someone could take a channel over.
+- Can a channel have a second owner or a recovery key from the start, so one lost file does not end it?
+- When the team hosts a channel by hand, how does the creator receive the channel's key safely, and does the team delete its copy when they leave?
+- An export from Google Takeout convinces us that someone controls a YouTube channel, but viewers cannot see that. Is a link from the YouTube channel back to WeTube enough for the reviewed list until verifiers exist?
+
+## Moderation
+
+What is decided is in [moderation.md](moderation.md). Remaining:
+
+- **Unreviewed channels show a note, not a warning page.** A page to click through on every shared link would punish honest creators for the queue's length. Should it become one if abuse arrives by direct link?
+- The blocklist ships inside the app, so it changes when the site is redeployed. Desktop and mobile apps need it fetched at runtime. From where, and can the viewer refuse it?
+- Should other operators be able to subscribe to a shared blocklist, and who would sign it?
+- Adult videos rely on the owner marking them. What happens to a channel that repeatedly does not?
+- Comments are moderated only by the channel's owner. Should the app hide comments by people whom many listed channels banned?
+- Age checks: some countries require more than a button for adult content. Drop adult videos from the default app instead?
+
 ## View Counts
+
+**Decided 2026-12-28: not required before distributing the app.** They return at about 50 active channels.
 
 **Decided 2026-11-11: view providers** that viewers can reorder, turn off or add to, like 5chan's stats providers, with Forge running the default. Providers may also report the embed hosts' own counters. The plan is in [views.md](views.md). Remaining:
 
@@ -18,21 +39,23 @@ Design decisions not yet made. These are the questions to answer before WeTube m
 
 ## Source Health and Trust
 
+- **Decided 2026-12-28:** an import pairs videos by title and the creator confirms the list. No content check.
 - Do clients verify that different sources contain the *same* video (e.g. a content hash the embeds should match), or is the owner trusted since it's their channel?
-- How do clients report dead sources back to the owner without a central telemetry service? (Detection is decided: the client checks YouTube, Vimeo and PeerTube sources against the host's oEmbed or API before playing them.)
+- How do clients report dead sources back to the owner without a central telemetry service? (Detection is decided: the client checks YouTube, Vimeo and PeerTube sources against the host's oEmbed or API, and listens to YouTube's own errors.) The owner's own browser could check their channel when they visit it, with no telemetry at all.
 - Can viewers propose mirror sources for a video (owner-approved), so the community helps keep videos alive?
 
 ## Likes, Dislikes, and Rankings
 
 **Decided: likes/dislikes are plain Bitsocial community votes** (owner's node tallies, seeded with the post). Pubsub voting is reserved for ranking channels in categories. Remaining:
 
-- Does WeTube show dislike counts (YouTube removed them; WeTube plausibly shouldn't hide them)?
+- **For now, 2026-12-28:** likes and dislikes are both shown, as buttons with counts, and publish as public votes signed by the account. YouTube's own like counts are never shown in their place: its developer terms forbid mixing the two.
+- Accounts are free, so likes can be farmed. They only reorder the videos of reviewed channels today. At what size does a pass like 5chan's become worth the friction?
 - What sybil resistance applies to video votes, given channels choose their own challenge configs?
 
 ## Subscriptions and Feeds
 
 - **Confirmed 2026-11-11:** a subscription is a channel address in the account's `subscriptions` list (`useSubscribe` in bitsocial-react-hooks), kept by the browser's Bitsocial account; subscribing publishes nothing, so it works before sign-in.
-- The bell next to Subscribed (notify me of this channel's new posts) is an on/off per channel, kept in the browser for now. It belongs in the account next to `subscriptions`, which is a bitsocial-react-hooks change.
+- A choice of notifications per channel (the bell next to Subscribed) was removed until it does something. It belongs in the account next to `subscriptions`, which is a bitsocial-react-hooks change.
 - What does the default "subscriptions feed" aggregation look like purely peer-to-peer, and at what channel count does it need an RPC or indexer to stay fast?
 - Notifications for new uploads: pubsub subscription per channel, polling, RPC push?
 
@@ -41,15 +64,18 @@ Design decisions not yet made. These are the questions to answer before WeTube m
 **Decided 2026-11-11, for now:** a channel post with a playable source is a video and any other post is a feed post, shown in the Posts tab ([video-sources.md](video-sources.md#videos-and-feed-posts)). Remaining:
 
 - Should the video post BSIP mark videos explicitly, so that a post is a video when it carries `comment.sources`, and a feed post can share a video link without becoming one? Existing posts with only a playable `link` would need to stay videos.
+- **Dates of imported videos.** The protocol refuses old timestamps, so an imported video is dated today and its real date goes into the description. The BSIP could carry an original date for clients to show and sort by. Until then a channel with years of videos looks like it posted them all in an hour.
+- Titles cannot be edited after publishing, only the description and mirrors. Is that acceptable to creators, who change titles all the time on YouTube, or a pkc-js request?
 - The WeTube channel configuration sets `requirePostLink`, which rejects text-only posts. Drop it so owners can post text, as on YouTube, or keep it and allow only image and link posts?
 - Channel playlists: a post that lists video CIDs (a third kind of post), metadata the owner edits on the community, or something else? Channels have no Playlists tab until this is decided.
-- Subscriber counts: Bitsocial has no count of a channel's subscribers, since subscribing is local and publishes nothing, so no index can count them. **Direction 2026-11-18, following [bitsocial-graph's decision](https://github.com/bitsocialnet/bitsocial-graph/blob/master/DECISION.md):** not Bitsocial Chain and not reports to a provider. Once the profile and follow BSIP exists, a subscription becomes a public follow in the viewer's signed, expiring profile state, and the subscriber count is the channel's follower count from a graph provider (Forge running the default) that names its ruleset, time and coverage. Unsubscribing drops the follow from the newest list and expired profiles stop counting, so dead accounts fall off by themselves; an unsigned "subscribed" report could never be reliably taken back. Private subscriptions stay local and uncounted. Paid members are a separate count that anyone can read from Bitsocial Chain once memberships exist. Until then the channel page shows "? subscribers". Remaining: whether a provider may meanwhile return the subscriber count of a channel's YouTube or PeerTube mirror, labeled by host as [views.md](views.md#counts-from-the-embed-hosts) does for views, taking the mirror from the channel's verified claim ([proposed](curation-and-discovery.md#channel-identity-and-impersonation)); and which identifier a follow of a channel targets, which waits on bitsocial-graph's stable profile id.
+- Subscriber counts: Bitsocial has no count of a channel's subscribers, since subscribing is local and publishes nothing, so no index can count them. **Direction 2026-11-18, following [bitsocial-graph's decision](https://github.com/bitsocialnet/bitsocial-graph/blob/master/DECISION.md):** not Bitsocial Chain and not reports to a provider. Once the profile and follow BSIP exists, a subscription becomes a public follow in the viewer's signed, expiring profile state, and the subscriber count is the channel's follower count from a graph provider (Forge running the default) that names its ruleset, time and coverage. Unsubscribing drops the follow from the newest list and expired profiles stop counting, so dead accounts fall off by themselves; an unsigned "subscribed" report could never be reliably taken back. Private subscriptions stay local and uncounted. Paid members are a separate count that anyone can read from Bitsocial Chain once memberships exist. Until then the channel page shows no count. Remaining: whether a provider may meanwhile return the subscriber count of a channel's YouTube or PeerTube mirror, labeled by host as [views.md](views.md#counts-from-the-embed-hosts) does for views, taking the mirror from the channel's verified claim ([proposed](curation-and-discovery.md#channel-identity-and-impersonation)); and which identifier a follow of a channel targets, which waits on bitsocial-graph's stable profile id.
 - Video counts: the channel page counts videos only when the community's preloaded page holds every post. Larger channels need a count from the index, or a per-kind count in community stats once videos are marked explicitly.
 
 ## Discovery Beyond Categories
 
-**Decided 2026-11-11: categories are community lists (BSIP-15) for reviewed membership, fetched at runtime, with channels ranked live by pubsub voting (BSIP-18); WeTube uses no BSIP-19 directories.** See [curation-and-discovery.md](curation-and-discovery.md#categories-community-lists-ranked-by-users).
+**Decided 2026-12-28: until there are about 50 channels, the reviewed list is a file edited by hand,** and voting waits ([curation-and-discovery.md](curation-and-discovery.md#today-one-reviewed-list)).
 
+**Decided 2026-11-11: categories are community lists (BSIP-15) for reviewed membership, fetched at runtime, with channels ranked live by pubsub voting (BSIP-18); WeTube uses no BSIP-19 directories.** See [curation-and-discovery.md](curation-and-discovery.md#categories-community-lists-ranked-by-users).
 
 **Decided: search and recommendations come from switchable providers, separate from the node RPC** (bitsocial-algorithms' decision), with a Forge-run WeTube index as the default; viewers can switch or turn them off — see [curation-and-discovery.md](curation-and-discovery.md#search-related-videos-and-feeds-come-from-providers). Remaining:
 
@@ -76,5 +102,13 @@ Design decisions not yet made. These are the questions to answer before WeTube m
   - How a verifier tells an outside account that was terminated, which keeps its dated confirmation, apart from one whose owner removed the statement, on each outside service.
   - Hijacked outside accounts: an attacker who takes over a creator's YouTube account can replace the creator's statement with one claiming their own channel, and keeps that confirmation if YouTube then terminates the account. Should a confirmation outlive its account only after it has held for some time, or can the creator contest it with an older one?
   - How the client marks an unverified channel whose name or avatar copies a verified one, and whether default search and feeds leave such copies out instead of only ranking them lower.
-  - Where "claim your channel" imports run (Forge, the creator's own node), how they keep up with new YouTube uploads, and whether they also mirror the files elsewhere so the videos survive a YouTube ban.
+  - **Decided 2026-12-28:** imports run in the creator's browser from their own export and copy no files. Remaining: how a channel keeps up with new YouTube uploads. A feed of the creator's own channel would need a server, and YouTube's terms limit what it may keep.
   - Whether providers detect reuploads by their content, which overlaps with the content-hash question in [Source Health and Trust](#source-health-and-trust).
+
+## Upstream Questions
+
+Found while building the interactions; they belong in other repositories.
+
+- **bitsocial-react-hooks:** `useReplies({ flat: true })` under a comment seems to add all of the account's deeper replies in the same post to every thread, so WeTube loads nested replies instead. Needs a reproduction, then an issue.
+- **bitsocial-react-hooks:** the publishing hooks send the options of the render they came from, and the edit and moderation hooks have no way to abandon a publication. WeTube wraps them in `src/hooks/use-rendered-action.ts`. A direct `publish(options)` would remove the wrapper from every client.
+- **pkc-js:** an empty `content` in a comment edit is ignored, so clearing a description writes a bare `Mirrors:` line.

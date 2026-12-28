@@ -59,7 +59,17 @@ A WeTube channel uses the "reply-able profile" configuration of [BSIP-14](https:
 
 `requirePostLink` makes every post carry a link, so the owner can post videos, images and links but not text alone ([open-questions.md](open-questions.md#channel-posts-and-playlists)).
 
-The Open Movies demo channel runs this configuration, and a fresh signer's video post was rejected while its comment got the spam-blocker challenge (2026-11-11). Each Bitsocial client has community defaults that fit its UX, and Forge RPC will apply this one to channels created from WeTube, the way it applies board defaults for 5chan.
+The Open Movies demo channel runs this configuration, and a fresh signer's video post was rejected while its comment got the spam-blocker challenge (2026-11-11). WeTube creates channels with it ([src/lib/new-channel.ts](src/lib/new-channel.ts)); on a node without the spam blocker, a sum to solve takes its place, which stops scripts but not people. Forge RPC will apply the same configuration to channels created from WeTube, the way it applies board defaults for 5chan.
+
+## Starting a Channel
+
+Watching, commenting and liking need no node and no sign-up: WeTube makes an account in the browser on the first visit. A channel needs a node that stays online to accept comments and publish updates. There are three ways to get one:
+
+1. **Your own node.** Run `bitsocial-cli` on a computer that stays on, enter its address in WeTube's settings, and create the channel from the Create page. You alone hold the channel's key.
+2. **Someone else's node, with you as owner.** Whoever runs the node creates the channel and gives your account's address the `owner` role. You publish from the browser and connect to nothing, but they hold the channel's key until they give you a copy.
+3. **A public RPC such as Forge RPC**, with an email address and a password. Not available yet ([roadmap.md](roadmap.md#next)).
+
+Two keys are involved. The **account's key** signs your videos and comments and makes you the owner; the settings page backs it up. The **channel's key** is the channel's address; whoever has it can move the channel to another node. Losing both loses the channel, and nobody can restore it.
 
 ## Connecting: Pure Peer-to-Peer, With an RPC Escape Hatch
 

@@ -8,9 +8,9 @@ Use judgment for routine implementation choices and continue authorized work. As
 
 ## Product and source of truth
 
-WeTube is a static, serverless, peer-to-peer video client built on the Bitsocial protocol: the YouTube alternative of Phase 5 of the Bitsocial master plan. Every channel is a Bitsocial community owned by its creator, and channel content comes from peers, not the app origin. A video post carries a list of sources (embeds, files, IPFS); Bitsocial hosts that list, never the video. Preserve hash routing and static deployment unless the user requests an architectural change. Product decisions and open questions live in the vision docs at the repository root: [README.md](README.md), [how-it-works.md](how-it-works.md), [video-sources.md](video-sources.md), [curation-and-discovery.md](curation-and-discovery.md), [monetization.md](monetization.md) and [open-questions.md](open-questions.md).
+WeTube is a static, serverless, peer-to-peer video client built on the Bitsocial protocol: the YouTube alternative of Phase 5 of the Bitsocial master plan. Every channel is a Bitsocial community owned by its creator, and channel content comes from peers, not the app origin. A video post carries a list of sources (embeds, files, IPFS); Bitsocial hosts that list, never the video. Preserve hash routing and static deployment unless the user requests an architectural change. Product decisions and open questions live in the vision docs at the repository root: [README.md](README.md), [how-it-works.md](how-it-works.md), [video-sources.md](video-sources.md), [curation-and-discovery.md](curation-and-discovery.md), [monetization.md](monetization.md), [moderation.md](moderation.md) and [open-questions.md](open-questions.md). [launch.md](launch.md) lists what is missing before launch.
 
-The repository is public and the client is an early, read-only preview. Do not deploy it or announce it without an explicit request.
+The repository is public and the client is an early preview. Do not deploy it or announce it without an explicit request.
 
 Code, tests, manifests, source docs, and runtime evidence establish behavior. This file, skills, playbooks, and task logs are orientation and policy; verify their technical claims against source before editing. Check the installed dependency version before assuming a nearby repository supplies its code.
 
@@ -34,7 +34,7 @@ For an unexpected repo-specific issue, tell the contributor and continue indepen
 | Visual design, layout, CSS, or themes | Use the tokens in `src/index.css` and the logo rules in [design/logo/README.md](design/logo/README.md); match the mockups in `design/logo/showcase/` |
 | Files under `src/` or `scripts/` | Read the directory's `AGENTS.md` |
 | Video post format or playable sources | Read [video-sources.md](video-sources.md); keep `src/lib/video-sources.ts`, its tests and the README's post format in sync |
-| Home channel list | Edit `src/data/channels.ts`; every entry is a community address, with its public key when known |
+| Home channel list or blocklist | Follow [moderation.md](moderation.md). Edit `src/data/channels.ts` (a community address, its name, and its public key when known) or `src/data/blocklist.ts` |
 | Code or automation changed | Select affected checks using [verification.md](docs/agent-playbooks/verification.md); use `agent:verify` for integration/build changes or an explicitly requested full pass |
 | React state, effects, data flow, or rendering performance changed | Review relevant React guidance; use advisory `yarn doctor` for newly introduced diagnostics |
 | UI behavior/layout changed | Verify the affected flow; select browsers/viewports using [verification.md](docs/agent-playbooks/verification.md) |
