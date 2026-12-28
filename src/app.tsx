@@ -1,13 +1,11 @@
 import { useLayoutEffect, useState, type ReactNode } from 'react';
 import { Route, Routes, useLocation, useMatch, useParams } from 'react-router-dom';
 import { AppHeader } from './components/app-header';
-import { Sidebar } from './components/sidebar';
-import { PLANNED_PAGE_PATHS } from './data/navigation';
+import { BottomNav, Sidebar } from './components/sidebar';
 import { getChannelAddressFromHandle, getChannelSection, getScrollPage } from './lib/channels';
 import Channel from './views/channel';
 import Home from './views/home';
 import NotFound from './views/not-found';
-import Planned from './views/planned';
 import Post from './views/post';
 import Subscriptions from './views/subscriptions';
 import Watch from './views/watch';
@@ -74,9 +72,6 @@ const App = () => {
             <Route path='/' element={<Home />} />
             <Route path='/feed/subscriptions' element={<Subscriptions />} />
             <Route path='/feed/watch-later' element={<WatchLater />} />
-            {PLANNED_PAGE_PATHS.map((path) => (
-              <Route key={path} path={path} element={<Planned />} />
-            ))}
             <Route
               path='/:channelHandle/:channelSection?'
               element={
@@ -105,6 +100,8 @@ const App = () => {
           </Routes>
         </main>
       </div>
+      {/* As in YouTube's app, the watch page has no bar. */}
+      {!onWatchPage && <BottomNav />}
     </div>
   );
 };

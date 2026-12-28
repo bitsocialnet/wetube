@@ -35,6 +35,7 @@
   --radius-small: 8px;
   --page-gutter: clamp(16px, 3vw, 32px);
   --header-height: 56px;
+  --bottom-nav-height: 52px;
 }
 
 :root[data-theme='light'] {

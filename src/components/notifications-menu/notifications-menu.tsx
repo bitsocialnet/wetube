@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useNotifications, type Notification } from '@bitsocial/bitsocial-react-hooks';
+import { useAccountComments, useNotifications, type Notification } from '@bitsocial/bitsocial-react-hooks';
 import { Bell } from 'lucide-react';
 import { useDismiss } from '../../hooks/use-dismiss';
 import { useFormat } from '../../hooks/use-format';
@@ -35,8 +35,16 @@ const NotificationItem = ({ notification, onOpen }: { notification: Notification
   );
 };
 
-/** YouTube's notification bell, fed by the account's notifications from bitsocial-react-hooks. */
+/**
+ * YouTube's notification bell, fed by the account's notifications from bitsocial-react-hooks. They are replies
+ * to the account's own comments, so an account that has written none sees no bell.
+ */
 export const NotificationsMenu = () => {
+  const { accountComments } = useAccountComments();
+  return accountComments.length > 0 ? <NotificationsBell /> : null;
+};
+
+const NotificationsBell = () => {
   const { notifications, markAsRead } = useNotifications();
   const { t, count } = useFormat();
   const [open, setOpen] = useState(false);

@@ -14,10 +14,15 @@ interface ChannelHeaderProps {
   channel: ReturnType<typeof useChannel>;
 }
 
-// The banner the channel sets (community.suggested.bannerUrl), or a plain block in the theme's surface color.
+// The banner the channel sets (community.suggested.bannerUrl). As on YouTube, a channel without one has no block there.
 const Banner = ({ url }: { url: string | undefined }) => {
   const [failedUrl, setFailedUrl] = useState<string>();
-  return <div className={styles.banner}>{url && failedUrl !== url && <img src={url} alt='' referrerPolicy='no-referrer' onError={() => setFailedUrl(url)} />}</div>;
+  if (!url || failedUrl === url) return null;
+  return (
+    <div className={styles.banner}>
+      <img src={url} alt='' referrerPolicy='no-referrer' onError={() => setFailedUrl(url)} />
+    </div>
+  );
 };
 
 /** YouTube's channel header: banner, avatar, name, counts, a one-line description and Subscribe. */

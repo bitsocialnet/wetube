@@ -1,19 +1,19 @@
 import { useCallback, useRef, useState } from 'react';
-import { useAccount, useReplies, type Comment } from '@bitsocial/bitsocial-react-hooks';
+import { useReplies, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
-import { Check, ListFilter, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Check, ListFilter } from 'lucide-react';
 import { useDismiss } from '../../hooks/use-dismiss';
 import { useFormat } from '../../hooks/use-format';
 import { channelHue } from '../../lib/channels';
 import { getReplyAuthor } from '../../lib/reply-author';
-import { SignInPrompt } from '../sign-in-prompt';
+import { VoteCounts } from '../vote-counts';
 import styles from './comments.module.css';
 
 const SORTS = ['best', 'new'] as const;
 type Sort = (typeof SORTS)[number];
 
-const Avatar = ({ seed, name, size = 36 }: { seed: string; name: string; size?: number }) => (
-  <span className={styles.avatar} style={{ width: size, height: size, background: `hsl(${channelHue(seed)} 45% 40%)` }} aria-hidden='true'>
+const Avatar = ({ seed, name }: { seed: string; name: string }) => (
+  <span className={styles.avatar} style={{ background: `hsl(${channelHue(seed)} 45% 40%)` }} aria-hidden='true'>
     {name.charAt(0).toUpperCase()}
   </span>
 );
@@ -37,26 +37,7 @@ const CommentItem = ({ comment }: { comment: Comment }) => {
           </p>
         )}
         <div className={styles.stats}>
-          <SignInPrompt
-            className={styles.voteButton}
-            label={t('like_label', { likes: comment.upvoteCount === 1 ? t('one_like') : t('x_likes', { number: count(comment.upvoteCount) }) })}
-            title={t('like_comment_title')}
-            text={t('sign_in_to_vote')}
-          >
-            <ThumbsUp size={16} aria-hidden='true' />
-            {count(comment.upvoteCount)}
-          </SignInPrompt>
-          <SignInPrompt
-            className={styles.voteButton}
-            label={t('dislike_label', {
-              dislikes: comment.downvoteCount === 1 ? t('one_dislike') : t('x_dislikes', { number: count(comment.downvoteCount) }),
-            })}
-            title={t('dislike_comment_title')}
-            text={t('sign_in_to_vote')}
-          >
-            <ThumbsDown size={16} aria-hidden='true' />
-            {count(comment.downvoteCount)}
-          </SignInPrompt>
+          <VoteCounts upvotes={comment.upvoteCount} downvotes={comment.downvoteCount} />
           {(comment.replyCount ?? 0) > 0 && (
             <span className={styles.replies}>{comment.replyCount === 1 ? t('one_reply') : t('x_replies', { number: count(comment.replyCount) })}</span>
           )}
@@ -103,39 +84,30 @@ const SortMenu = ({ sort, onChange }: { sort: Sort; onChange: (sort: Sort) => vo
   );
 };
 
-/** Top-level comments under a video, with a sort menu and a comment box that asks the viewer to sign in. */
+/** Top-level comments under a video, to read only: WeTube can't publish comments yet. */
 export const Comments = ({ post }: { post: Comment | undefined }) => {
   const [sort, setSort] = useState<Sort>('best');
   const { t, count } = useFormat();
-  const account = useAccount();
   const { replies, hasMore, loadMore } = useReplies({ comment: post?.cid ? post : undefined, sortType: sort, repliesPerPage: 20 });
   const visibleReplies = replies.filter((reply) => !reply.removed && !reply.deleted);
-  const accountName: string = account?.author?.displayName || t('anonymous');
+  const replyCount: number = post?.replyCount ?? 0;
 
   return (
     <section className={styles.comments} aria-labelledby='comments-heading'>
       <div className={styles.header}>
-        <h2 id='comments-heading' className={styles.heading}>
-          {post?.replyCount === 1 ? t('one_comment') : t('x_comments', { number: count(post?.replyCount) })}
+        <h2 id='comments-heading' className={styles.heading} data-empty={replyCount === 0 || undefined}>
+          {replyCount === 0 ? t('no_comments') : replyCount === 1 ? t('one_comment') : t('x_comments', { number: count(replyCount) })}
         </h2>
-        <SortMenu sort={sort} onChange={setSort} />
+        {replyCount > 1 && <SortMenu sort={sort} onChange={setSort} />}
       </div>
-      <div className={styles.compose}>
-        <Avatar seed={account?.author?.address || accountName} name={accountName} size={40} />
-        <SignInPrompt className={styles.composeField} title={t('join_conversation_title')} text={t('sign_in_to_comment')}>
-          {t('add_comment')}
-        </SignInPrompt>
-      </div>
-      {visibleReplies.length > 0 ? (
+      {visibleReplies.length > 0 && (
         <ul className={styles.list}>
           {visibleReplies.map((reply) => (
             <CommentItem key={reply.cid} comment={reply} />
           ))}
         </ul>
-      ) : (
-        !hasMore && <p className={styles.empty}>{t('no_comments')}</p>
       )}
-      {hasMore && (
+      {hasMore && replyCount > 0 && (
         <button type='button' className={styles.more} onClick={() => void loadMore()}>
           {visibleReplies.length > 0 ? t('show_more_comments') : t('load_comments')}
         </button>

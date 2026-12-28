@@ -506,7 +506,7 @@
     flex-basis: 100%;
   }
 
-  .address + span::before {
+  .metadata > .address + span::before {
     content: none;
   }
 

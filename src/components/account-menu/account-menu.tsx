@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { useAccount } from '@bitsocial/bitsocial-react-hooks';
 import {
   Menu,
@@ -14,7 +13,7 @@ import {
   MenuTrigger,
 } from '@ui-sdk/react/menu';
 import { useTranslation } from 'react-i18next';
-import { Bug, Check, ChevronRight, Clapperboard, Code, Languages, Moon, Settings, UserRound } from 'lucide-react';
+import { Bug, Check, ChevronRight, Code, Languages, Moon } from 'lucide-react';
 import { REPOSITORY_URL } from '../../data/navigation';
 import { useTheme } from '../../hooks/use-theme';
 import { channelHue, shortAddress } from '../../lib/channels';
@@ -27,7 +26,7 @@ const THEME_OPTIONS: ThemePreference[] = ['system', 'dark', 'light'];
 const version = import.meta.env.VITE_APP_VERSION;
 const commitRef = import.meta.env.VITE_COMMIT_REF;
 
-/** The account button in the header and its YouTube-style menu, limited to what WeTube has or plans. */
+/** The account button in the header and its YouTube-style menu, limited to what works in WeTube. */
 export const AccountMenu = () => {
   const account = useAccount();
   const { preference } = useTheme();
@@ -62,22 +61,6 @@ export const AccountMenu = () => {
             </span>
           </div>
         </div>
-        <MenuSeparator className={styles.divider} />
-        {/* Profiles are author communities (BSIP-14); channels are hosted through Forge RPC, on by default. */}
-        <MenuItem className={styles.item} label={t('your_profile')} disabled>
-          <UserRound size={20} aria-hidden='true' />
-          <span className={styles.label}>
-            {t('your_profile')}
-            <span className={styles.hint}>{t('coming_soon')}</span>
-          </span>
-        </MenuItem>
-        <MenuItem className={styles.item} label={t('create_channel')} disabled>
-          <Clapperboard size={20} aria-hidden='true' />
-          <span className={styles.label}>
-            {t('create_channel')}
-            <span className={styles.hint}>{t('create_channel_hint')}</span>
-          </span>
-        </MenuItem>
         <MenuSeparator className={styles.divider} />
         <MenuSub>
           <MenuSubTrigger className={styles.item}>
@@ -126,10 +109,6 @@ export const AccountMenu = () => {
             </MenuRadioGroup>
           </MenuSubContent>
         </MenuSub>
-        <MenuItem className={styles.item} render={<Link to='/settings' />}>
-          <Settings size={20} aria-hidden='true' />
-          <span className={styles.label}>{t('settings')}</span>
-        </MenuItem>
         <MenuSeparator className={styles.divider} />
         <MenuItem className={styles.item} aria-haspopup='dialog' onSelect={() => void openBugReport()}>
           <Bug size={20} aria-hidden='true' />

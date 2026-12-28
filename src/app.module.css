@@ -20,3 +20,10 @@
   max-width: none;
   padding-inline: min(var(--page-gutter), 24px);
 }
+
+/* Room for the phone's navigation bar, which the watch page does not have. */
+@media (max-width: 768px) {
+  .main:not([data-watch]) {
+    padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 24px);
+  }
+}

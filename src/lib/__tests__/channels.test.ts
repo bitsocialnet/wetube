@@ -7,6 +7,7 @@ describe('channel sections', () => {
     expect(getChannelSection('videos')).toBe('videos');
     expect(getChannelSection('search')).toBe('search');
     expect(getChannelSection('shorts')).toBeUndefined();
+    expect(getChannelSection('playlists')).toBeUndefined();
   });
 
   it('builds tab, search and post paths from the exact address', () => {

@@ -8,10 +8,8 @@ import logoOnLight from '../../../design/logo/wetube-logo-on-light.svg';
 import { useTheme } from '../../hooks/use-theme';
 import { channelPath, looksLikeChannelAddress } from '../../lib/channels';
 import { AccountMenu } from '../account-menu';
-import { CreateMenu } from '../create-menu';
 import { NotificationsMenu } from '../notifications-menu';
 import styles from './app-header.module.css';
-import { VoiceSearch } from './voice-search';
 
 interface AppHeaderProps {
   onToggleSidebar: () => void;
@@ -94,11 +92,9 @@ export const AppHeader = ({ onToggleSidebar, solid = false }: AppHeaderProps) =>
       </div>
       <div className={styles.center}>
         <SearchForm />
-        <VoiceSearch />
       </div>
       <div className={styles.end}>
         <PhoneSearch />
-        <CreateMenu />
         <NotificationsMenu />
         <AccountMenu />
       </div>

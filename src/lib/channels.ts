@@ -24,7 +24,7 @@ export const postPath = (channelAddress: string, cid: string) => `${channelPath(
 
 // A channel page's tabs, as on YouTube: Home is the channel's own path, the others a segment after it.
 // Search has no tab; it opens from the search button in the tab bar.
-const CHANNEL_SECTIONS = ['videos', 'playlists', 'posts', 'search'] as const;
+const CHANNEL_SECTIONS = ['videos', 'posts', 'search'] as const;
 export type ChannelSection = 'home' | (typeof CHANNEL_SECTIONS)[number];
 
 /** The section a /@<address>/<segment> route shows, or undefined when the segment is not one. */

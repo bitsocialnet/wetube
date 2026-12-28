@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Comment } from '@bitsocial/bitsocial-react-hooks';
-import { MessageSquare, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 import { useChannel } from '../../hooks/use-channel';
 import { useFormat } from '../../hooks/use-format';
 import { getFeedPostMedia, type FeedPostMedia } from '../../lib/channel-posts';
 import { channelPath, postPath, shortAddress } from '../../lib/channels';
 import { ChannelAvatar } from '../channel-avatar';
-import { SignInPrompt } from '../sign-in-prompt';
+import { VoteCounts } from '../vote-counts';
 import styles from './post-card.module.css';
 
 // Lists clamp a long post to four lines, as YouTube does, and "Read more" opens it in place.
@@ -97,23 +97,7 @@ export const PostCard = ({ post, layout = 'list' }: PostCardProps) => {
         )}
         {media && <Media media={media} />}
         <div className={styles.actions}>
-          <SignInPrompt
-            className={styles.action}
-            label={t('like_label', { likes: post.upvoteCount === 1 ? t('one_like') : t('x_likes', { number: count(post.upvoteCount) }) })}
-            title={t('like_post_title')}
-            text={t('sign_in_to_vote')}
-          >
-            <ThumbsUp size={18} aria-hidden='true' />
-            {count(post.upvoteCount)}
-          </SignInPrompt>
-          <SignInPrompt
-            className={styles.action}
-            label={t('dislike_label', { dislikes: post.downvoteCount === 1 ? t('one_dislike') : t('x_dislikes', { number: count(post.downvoteCount) }) })}
-            title={t('dislike_post_title')}
-            text={t('sign_in_to_vote')}
-          >
-            <ThumbsDown size={18} aria-hidden='true' />
-          </SignInPrompt>
+          <VoteCounts upvotes={post.upvoteCount} downvotes={post.downvoteCount} />
           {layout !== 'page' && (
             <Link
               to={href}
