@@ -15,7 +15,8 @@ interface HostedChannel {
 /**
  * Creates a channel on the node the viewer connected, with the settings every WeTube channel has. It asks the
  * node itself, because the hook for this forgets the new channel when the page is left before the node answers,
- * and a channel publishes nothing until it is started.
+ * and a channel publishes nothing until it is started. That needs fixing in the hooks library (open-questions.md,
+ * "Upstream Questions"); use the hook here once it is.
  */
 export const NewChannelForm = ({ account }: { account: Account }) => {
   const { t } = useTranslation();

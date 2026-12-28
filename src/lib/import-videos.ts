@@ -156,8 +156,11 @@ export const mergeFoundVideos = (lists: FoundVideo[][]): ImportItem[] => {
     for (const video of videos) {
       const key = titleKey(video.title);
       const match = unique.get(key) && earlier.get(key);
-      if (match) match.mirrors.push(video.link);
-      else added.push({ ...video, mirrors: [] });
+      if (match) {
+        match.mirrors.push(video.link);
+        // A YouTube export does not say which videos are for adults.
+        match.nsfw ||= video.nsfw;
+      } else added.push({ ...video, mirrors: [] });
     }
     items = [...items, ...added];
   }

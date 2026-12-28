@@ -3,12 +3,15 @@ import type { useChannel } from './use-channel';
 
 export type ChannelRole = 'owner' | 'admin' | 'moderator';
 
-/** The account's role in a channel, read from the channel's own record. */
-export const useChannelRole = (channel: ReturnType<typeof useChannel>): ChannelRole | undefined => {
-  const address: string | undefined = useAccount()?.author?.address;
-  const roles = channel.roles as Record<string, { role?: ChannelRole } | undefined> | undefined;
-  return address ? roles?.[address]?.role : undefined;
-};
+/** An author's role in a channel, from the roles in the channel's own record. */
+export const getChannelRole = (roles: unknown, author: string | undefined): ChannelRole | undefined =>
+  author ? (roles as Record<string, { role?: ChannelRole } | undefined> | undefined)?.[author]?.role : undefined;
 
-/** Whether the role may publish videos and change the channel. Moderators only moderate its comments. */
-export const canPublish = (role: ChannelRole | undefined) => role === 'owner' || role === 'admin';
+/** The account's role in a channel. */
+export const useChannelRole = (channel: ReturnType<typeof useChannel>) => getChannelRole(channel.roles, useAccount()?.author?.address);
+
+/** Only the owner publishes videos: a channel refuses everyone else's (lib/new-channel.ts). */
+export const canPublish = (role: ChannelRole | undefined) => role === 'owner';
+
+/** Channels take changes to their name, description and pictures from the owner and admins. */
+export const canCustomize = (role: ChannelRole | undefined) => role === 'owner' || role === 'admin';

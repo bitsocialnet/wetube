@@ -6,7 +6,7 @@ import { UnlistedNotice } from '../../components/notice';
 import { SubscribeButton } from '../../components/subscribe-button';
 import { ui } from '../../components/ui';
 import type { useChannel } from '../../hooks/use-channel';
-import { canPublish, useChannelRole } from '../../hooks/use-channel-role';
+import { canCustomize, canPublish, useChannelRole } from '../../hooks/use-channel-role';
 import { useFormat } from '../../hooks/use-format';
 import { useHorizontalOverflow } from '../../hooks/use-horizontal-overflow';
 import { getKnownVideoCount } from '../../lib/channel-posts';
@@ -76,18 +76,18 @@ export const ChannelHeader = ({ channelAddress, channel }: ChannelHeaderProps) =
           </div>
           <div className={styles.headerActions}>
             {canPublish(role) ? (
-              <>
-                <Link to={`/create/video?${new URLSearchParams({ channel: channelAddress })}`} className={ui.primary}>
-                  <Plus size={18} aria-hidden='true' />
-                  {t('publish_video')}
-                </Link>
-                <button type='button' className={ui.secondary} aria-haspopup='dialog' onClick={() => setCustomizing(true)}>
-                  <Pencil size={18} aria-hidden='true' />
-                  {t('customize_channel')}
-                </button>
-              </>
+              <Link to={`/create/video?${new URLSearchParams({ channel: channelAddress })}`} className={ui.primary}>
+                <Plus size={18} aria-hidden='true' />
+                {t('publish_video')}
+              </Link>
             ) : (
               <SubscribeButton channelAddress={channelAddress} channelTitle={title} size='large' />
+            )}
+            {canCustomize(role) && (
+              <button type='button' className={ui.secondary} aria-haspopup='dialog' onClick={() => setCustomizing(true)}>
+                <Pencil size={18} aria-hidden='true' />
+                {t('customize_channel')}
+              </button>
             )}
           </div>
           {loaded && <UnlistedNotice channelAddress={channelAddress} own={Boolean(role)} />}

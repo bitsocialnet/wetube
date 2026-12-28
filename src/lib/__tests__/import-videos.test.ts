@@ -90,6 +90,13 @@ describe('mergeFoundVideos', () => {
     ]);
   });
 
+  it('keeps the adult mark of either site', () => {
+    const adult = { ...video('Same', 'https://peertube.example/w/1'), nsfw: true };
+    expect(mergeFoundVideos([[video('Same', 'https://youtu.be/1')], [adult]])).toMatchObject([
+      { link: 'https://youtu.be/1', mirrors: ['https://peertube.example/w/1'], nsfw: true },
+    ]);
+  });
+
   it('never makes one video the mirror of another', () => {
     const peerTube = [
       video('Q&A', 'https://tube.example/w/ueTPWFuRseok2jWrq4fwTx', 1),
