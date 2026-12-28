@@ -5,6 +5,7 @@ import { HashRouter } from 'react-router-dom';
 import { translationsReady } from './lib/init-translations';
 import { configurePkcOptions } from './lib/pkc-options';
 import { initTheme } from './lib/theme';
+import '@fontsource-variable/ibm-plex-sans';
 import './index.css';
 
 // The hooks read window.defaultPkcOptions when they first load, so configure it before importing the app.

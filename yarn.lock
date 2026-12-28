@@ -775,6 +775,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/ibm-plex-sans@npm:5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/ibm-plex-sans@npm:5.3.1"
+  checksum: 10c0/d72f759984f1c63990f76d4e0670a23c7459cd6686abd8a10cadfd2a7442bd93ecbf994d029e3b3e5c05192b0c26840b28fbc975023ae4d428dfa63177a1cc2e
+  languageName: node
+  linkType: hard
+
 "@helia/bitswap@npm:4.0.20, @helia/bitswap@npm:^4.0.20":
   version: 4.0.20
   resolution: "@helia/bitswap@npm:4.0.20"
@@ -10723,6 +10730,7 @@ __metadata:
   resolution: "wetube@workspace:."
   dependencies:
     "@bitsocial/bitsocial-react-hooks": "npm:0.9.1"
+    "@fontsource-variable/ibm-plex-sans": "npm:5.3.1"
     "@pkcprotocol/pkc-js": "npm:0.0.198"
     "@playwright/cli": "npm:0.1.22"
     "@types/node": "npm:22.20.5"
