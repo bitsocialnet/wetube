@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { channelSearchPath, channelSectionPath, getChannelSection, getScrollPage, postPath } from '../channels';
+import { channelSearchPath, channelSectionPath, getChannelSection, getScrollPage, isFromAnotherChannel, postPath } from '../channels';
 
 describe('channel sections', () => {
   it('maps route segments to sections and rejects others', () => {
@@ -15,6 +15,21 @@ describe('channel sections', () => {
     expect(channelSectionPath('alice.bso', 'posts')).toBe('/@alice.bso/posts');
     expect(channelSearchPath('alice.bso', 'big buck')).toBe('/@alice.bso/search?query=big+buck');
     expect(postPath('alice.bso', 'QmPost')).toBe('/@alice.bso/post/QmPost');
+  });
+});
+
+describe('isFromAnotherChannel', () => {
+  const ALICE = '12D3KooWAlice';
+  const BOB = '12D3KooWBob';
+  it.each([
+    ['the same key', { communityAddress: ALICE, communityPublicKey: ALICE }, [ALICE], false],
+    ['a name whose key is known', { communityAddress: ALICE, communityPublicKey: ALICE }, ['alice.bso', ALICE], false],
+    ['a name that moved to a new key', { communityAddress: ALICE, communityPublicKey: ALICE, communityName: 'alice.bso' }, ['alice.bso', '12D3KooWNew'], false],
+    ['a name whose key has not loaded', { communityAddress: BOB, communityPublicKey: BOB }, ['alice.bso', undefined], false],
+    ['a post that has not loaded', {}, [ALICE], false],
+    ['another channel', { communityAddress: 'bob.bso', communityPublicKey: BOB }, ['alice.bso', ALICE], true],
+  ])('%s', (_, post, ids, expected) => {
+    expect(isFromAnotherChannel(post, ids)).toBe(expected);
   });
 });
 

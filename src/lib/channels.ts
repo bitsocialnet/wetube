@@ -1,9 +1,12 @@
 import type { CommunityIdentifier } from '@bitsocial/bitsocial-react-hooks';
 import { HOME_CHANNELS } from '../data/channels';
 
+/** The entry of a channel someone has reviewed for the home page, by its name or its key. */
+export const getListing = (address: string) => HOME_CHANNELS.find((channel) => channel.address === address || channel.publicKey === address);
+
 /** A channel address from a route or a post, as the identifier the Bitsocial hooks expect. */
 export const getChannelIdentifier = (address: string): CommunityIdentifier => {
-  const listed = HOME_CHANNELS.find((channel) => channel.address === address || channel.publicKey === address);
+  const listed = getListing(address);
   if (listed?.publicKey) return { name: listed.address, publicKey: listed.publicKey };
   return address.includes('.') ? { name: address } : { publicKey: address };
 };
@@ -47,6 +50,26 @@ export const shortAddress = (address: string | undefined) => {
   if (!address) return '';
   return address.length > 20 && !address.includes('.') ? `${address.slice(0, 8)}…${address.slice(-4)}` : address;
 };
+
+interface PostOrigin {
+  communityAddress?: string;
+  communityPublicKey?: string;
+  communityName?: string;
+}
+
+/**
+ * Whether a post opened through one channel's link belongs to another. A link can name any channel next to any
+ * post, and the post must not show under a name that is not its own. False while either side is not known yet.
+ */
+export const isFromAnotherChannel = (post: PostOrigin, channelIds: (string | undefined)[]) => {
+  const ids = new Set(channelIds.filter((id) => id !== undefined).map((id) => id.toLowerCase()));
+  const origin = [post.communityAddress, post.communityPublicKey, post.communityName];
+  if (origin.some((id) => id && ids.has(id.toLowerCase()))) return false;
+  return Boolean(post.communityPublicKey) && [...ids].some((id) => !id.includes('.'));
+};
+
+/** What to call a channel: the name in its record, the name it is listed under while that loads, or its address. */
+export const getChannelName = (address: string, title: string | undefined) => title || getListing(address)?.title || shortAddress(address);
 
 /** A stable hue per channel for avatars without an image. */
 export const channelHue = (address: string) => {
