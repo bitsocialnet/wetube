@@ -6,7 +6,9 @@ import Subscriptions from '../subscriptions';
 import { HOME_CHANNELS } from '../../../data/channels';
 
 const { useAccount, useFeed } = vi.hoisted(() => ({ useAccount: vi.fn(), useFeed: vi.fn() }));
-vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useAccount, useFeed }));
+vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useAccount, useFeed, useEditedComment: () => ({}) }));
+// The page holds a mixed feed for a moment; what it shows afterwards is what these tests read.
+vi.mock('../../../hooks/use-settled-feed', () => ({ useSettledFeed: (feed: unknown) => feed }));
 vi.mock('../../../hooks/use-channel', () => ({ useChannel: () => ({}) }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string, values?: { number?: string }) => (values?.number ? key + ' ' + values.number : key), i18n: { language: 'en' } }),

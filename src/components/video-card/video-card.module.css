@@ -26,6 +26,27 @@
   margin-inline: var(--card-media-margin, 0);
 }
 
+.watched {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  overflow: hidden;
+  border-end-start-radius: var(--card-media-radius, var(--radius));
+  border-end-end-radius: var(--card-media-radius, var(--radius));
+  background: rgb(255 255 255 / 0.35);
+  pointer-events: none;
+}
+
+.compact .watched {
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+}
+
+.watchedBar {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
 .save {
   position: absolute;
   inset-block-start: 6px;
@@ -216,4 +237,12 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
+}
+
+/* Why the video is in this list. */
+.note {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
 }

@@ -13,7 +13,8 @@ import {
   MenuTrigger,
 } from '@ui-sdk/react/menu';
 import { useTranslation } from 'react-i18next';
-import { Bug, Check, ChevronRight, Code, Languages, Moon } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Bug, Check, ChevronRight, Code, Languages, Moon, Settings, SquarePlay } from 'lucide-react';
 import { REPOSITORY_URL } from '../../data/navigation';
 import { useTheme } from '../../hooks/use-theme';
 import { channelHue, shortAddress } from '../../lib/channels';
@@ -61,6 +62,15 @@ export const AccountMenu = () => {
             </span>
           </div>
         </div>
+        <MenuSeparator className={styles.divider} />
+        <MenuItem className={styles.item} render={<Link to='/create' />}>
+          <SquarePlay size={20} aria-hidden='true' />
+          <span className={styles.label}>{t('your_channels')}</span>
+        </MenuItem>
+        <MenuItem className={styles.item} render={<Link to='/settings' />}>
+          <Settings size={20} aria-hidden='true' />
+          <span className={styles.label}>{t('settings')}</span>
+        </MenuItem>
         <MenuSeparator className={styles.divider} />
         <MenuSub>
           <MenuSubTrigger className={styles.item}>

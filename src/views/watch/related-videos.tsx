@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react';
-import { useFeed } from '@bitsocial/bitsocial-react-hooks';
-import { useTranslation } from 'react-i18next';
+import { useFeed, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { FeedStatus } from '../../components/feed-status';
 import { VideoCard } from '../../components/video-card';
+import { useFormat } from '../../hooks/use-format';
+import { useListFilter } from '../../hooks/use-list-filter';
+import { useSettledFeed } from '../../hooks/use-settled-feed';
 import { getChannelIdentifier, HOME_COMMUNITIES } from '../../lib/channels';
+import { rankRelated, type RelatedReason } from '../../lib/related';
 import { videoPostsFilter } from '../../lib/video-sources';
 import styles from './watch.module.css';
 
@@ -13,20 +16,32 @@ interface RelatedVideosProps {
   channelAddress: string;
   channelTitle: string;
   videoCid: string;
+  /** The video on screen, which the others are compared with. */
+  current: Comment;
 }
 
 /**
- * The column next to the player. "All" ranks videos from the home channels (the categories, once they
- * exist) and "From <channel>" lists the channel's newest videos. A recommendation provider will add
- * its own related videos here (curation-and-discovery.md); without one, this is what WeTube shows.
+ * The column next to the player. "All" takes the home channels' videos and puts those like the one on screen
+ * first, each with the reason it is there (lib/related.ts); "From <channel>" lists the channel's newest. A
+ * recommendation provider can replace the first one later (curation-and-discovery.md).
  */
-export const RelatedVideos = ({ channelAddress, channelTitle, videoCid }: RelatedVideosProps) => {
-  const { t } = useTranslation();
+export const RelatedVideos = ({ channelAddress, channelTitle, videoCid, current }: RelatedVideosProps) => {
+  const { t, language } = useFormat();
   const [tab, setTab] = useState<'all' | 'channel'>('all');
   const communities = useMemo(() => (tab === 'all' ? HOME_COMMUNITIES : [getChannelIdentifier(channelAddress)]), [tab, channelAddress]);
-  const result = useFeed({ communities, sortType: tab === 'all' ? 'hot' : 'new', postsPerPage: PAGE_SIZE, filter: videoPostsFilter });
-  const { feed, hasMore, loadMore } = result;
-  const videos = feed.filter((candidate) => candidate.cid !== videoCid);
+  const sortType = tab === 'all' ? 'hot' : 'new';
+  const { title, content } = current;
+  const result = useFeed({ communities, sortType, postsPerPage: PAGE_SIZE, filter: useListFilter(videoPostsFilter) });
+  const { hasMore, loadMore } = result;
+  const feed = useSettledFeed(result.feed, communities.length, sortType);
+  const videos = useMemo(() => {
+    const others = feed.filter((candidate) => candidate.cid !== videoCid);
+    return tab === 'all' ? rankRelated({ title, content, communityAddress: channelAddress }, others) : others.map((post) => ({ post, reason: undefined }));
+  }, [feed, videoCid, tab, title, content, channelAddress]);
+  const explain = (reason: RelatedReason | undefined) => {
+    if (reason?.kind === 'topic') return t('related_topic', { words: new Intl.ListFormat(language, { type: 'conjunction' }).format(reason.words) });
+    return reason && t('related_channel');
+  };
 
   return (
     <aside className={styles.secondary} aria-label={t('related_videos')}>
@@ -40,10 +55,10 @@ export const RelatedVideos = ({ channelAddress, channelTitle, videoCid }: Relate
       </div>
       <FeedStatus result={result} channelCount={communities.length}>
         <div className={styles.relatedList}>
-          {videos.map((candidate) => (
-            <VideoCard key={candidate.cid} post={candidate} layout='compact' showChannel={tab === 'all'} />
+          {videos.map(({ post, reason }) => (
+            <VideoCard key={post.cid} post={post} layout='compact' showChannel={tab === 'all'} note={explain(reason)} />
           ))}
-          {videos.length === 0 && !hasMore && <p className={styles.relatedEmpty}>{t('no_other_videos')}</p>}
+          {result.feed.length === videos.length && videos.length === 0 && !hasMore && <p className={styles.relatedEmpty}>{t('no_other_videos')}</p>}
         </div>
         {hasMore && videos.length > 0 && (
           <button type='button' className={styles.showMore} onClick={() => void loadMore()}>

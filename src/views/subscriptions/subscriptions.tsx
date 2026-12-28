@@ -6,16 +6,17 @@ import { useTranslation } from 'react-i18next';
 import { ChannelAvatar } from '../../components/channel-avatar';
 import { VideoGrid } from '../../components/video-grid';
 import { useChannel } from '../../hooks/use-channel';
-import { channelPath, getChannelIdentifier, shortAddress } from '../../lib/channels';
+import { useListFilter } from '../../hooks/use-list-filter';
+import { channelPath, getChannelIdentifier, getChannelName } from '../../lib/channels';
 import { videoPostsFilter } from '../../lib/video-sources';
 import styles from './subscriptions.module.css';
 
 const ChannelLink = ({ address }: { address: string }) => {
   const channel = useChannel(address, { onlyIfCached: true });
-  const title = channel.title || shortAddress(address);
+  const title = getChannelName(address, channel.title);
   return (
     <Link className={styles.channel} to={channelPath(address)} title={address}>
-      <ChannelAvatar address={address} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} size={56} />
+      <ChannelAvatar address={address} title={title} avatarUrl={channel.suggested?.avatarUrl} size={56} />
       <span dir='auto'>{title}</span>
     </Link>
   );
@@ -26,7 +27,7 @@ const SubscribedVideos = ({ addresses }: { addresses: string[] }) => {
   const communities = useMemo(() => addresses.map(getChannelIdentifier), [addresses]);
   // Subscriptions use exact addresses, but useFeed groups known names and keys into a single channel.
   const channelCount = useMemo(() => new Set(communities.map(({ publicKey, name }) => publicKey ?? name)).size, [communities]);
-  const result = useFeed({ communities, sortType: 'new', postsPerPage: 24, filter: videoPostsFilter });
+  const result = useFeed({ communities, sortType: 'new', postsPerPage: 24, filter: useListFilter(videoPostsFilter) });
   return (
     <>
       <nav className={styles.channels} aria-label={t('subscriptions')}>
@@ -35,7 +36,7 @@ const SubscribedVideos = ({ addresses }: { addresses: string[] }) => {
         ))}
       </nav>
       <h2 className={styles.latest}>{t('latest')}</h2>
-      <VideoGrid result={result} channelCount={channelCount} showNewVideos emptyMessage={t('no_videos_yet')} />
+      <VideoGrid result={result} channelCount={channelCount} sort='new' showNewVideos emptyMessage={t('no_videos_yet')} />
     </>
   );
 };

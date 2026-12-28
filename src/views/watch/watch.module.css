@@ -85,6 +85,12 @@
   cursor: pointer;
 }
 
+.iconOnly {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
 .actionButton:hover {
   background: var(--surface-hover);
 }

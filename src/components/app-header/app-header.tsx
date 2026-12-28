@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, Plus, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import logoOnDark from '../../../design/logo/wetube-logo-on-dark.svg';
 import logoOnLight from '../../../design/logo/wetube-logo-on-light.svg';
@@ -95,6 +95,10 @@ export const AppHeader = ({ onToggleSidebar, solid = false }: AppHeaderProps) =>
       </div>
       <div className={styles.end}>
         <PhoneSearch />
+        <Link to='/create' className={styles.create} aria-label={t('create')}>
+          <Plus size={22} aria-hidden='true' />
+          <span className={styles.createLabel}>{t('create')}</span>
+        </Link>
         <NotificationsMenu />
         <AccountMenu />
       </div>

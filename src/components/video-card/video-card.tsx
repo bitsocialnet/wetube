@@ -2,17 +2,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@ui-sdk/react/button';
 import { Check, Clock, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { Comment } from '@bitsocial/bitsocial-react-hooks';
+import { useEditedComment, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { useChannel } from '../../hooks/use-channel';
 import { useFormat } from '../../hooks/use-format';
 import { useHoverPreview } from '../../hooks/use-hover-preview';
+import { useWatchedFraction } from '../../hooks/use-watch-history';
 import { useIsSaved } from '../../hooks/use-watch-later';
-import { useYouTubePlaying } from '../../hooks/use-youtube-playing';
-import { channelPath, shortAddress, videoPath } from '../../lib/channels';
+import { useYouTubeUpdates } from '../../hooks/use-youtube-updates';
+import { channelPath, getChannelName, videoPath } from '../../lib/channels';
 import { preconnect } from '../../lib/preconnect';
 import { toggleWatchLater } from '../../lib/watch-later';
-import { withYouTubeJsApi } from '../../lib/youtube-embed';
+import { withYouTubeJsApi, type YouTubeUpdate } from '../../lib/youtube-embed';
 import { getPreviewSource, getVideo, type PreviewSource } from '../../lib/video-sources';
 import { ChannelAvatar } from '../channel-avatar';
 import styles from './video-card.module.css';
@@ -23,9 +24,11 @@ interface VideoCardProps {
   showChannel?: boolean;
   /** Compact cards sit in the watch page's side column; list rows, with a description, in search results. */
   layout?: 'grid' | 'compact' | 'list';
+  /** Why the video is in this list. */
+  note?: string;
 }
 
-// Tries each thumbnail in turn, then the first frame of a video file, then a placeholder with the host.
+// Tries each thumbnail in turn, then a frame of a video file, then a placeholder with the host.
 const Thumbnail = ({ urls, frameUrl, label }: { urls: string[]; frameUrl?: string; label?: string }) => {
   const [failedUrls, setFailedUrls] = useState<string[]>([]);
   const fail = (failed: string) => setFailedUrls((current) => [...current, failed]);
@@ -47,9 +50,23 @@ const Thumbnail = ({ urls, frameUrl, label }: { urls: string[]; frameUrl?: strin
       />
     );
   }
-  // preload='metadata' fetches only the start of the file.
+  // preload='metadata' fetches only the parts of the file it needs.
   if (frameUrl && !failedUrls.includes(frameUrl)) {
-    return <video className={styles.thumbnailImage} src={`${frameUrl}#t=0.1`} preload='metadata' muted playsInline tabIndex={-1} onError={() => fail(frameUrl)} />;
+    return (
+      <video
+        className={styles.thumbnailImage}
+        src={`${frameUrl}#t=0.1`}
+        preload='metadata'
+        muted
+        playsInline
+        tabIndex={-1}
+        // Many videos open on black, so the picture comes from a tenth of the way in, a minute at most.
+        onLoadedMetadata={({ currentTarget }) => {
+          if (Number.isFinite(currentTarget.duration)) currentTarget.currentTime = Math.min(currentTarget.duration / 10, 60);
+        }}
+        onError={() => fail(frameUrl)}
+      />
+    );
   }
   return (
     <span className={styles.thumbnailFallback}>
@@ -62,7 +79,7 @@ const Thumbnail = ({ urls, frameUrl, label }: { urls: string[]; frameUrl?: strin
 };
 
 // After an embed's page loads, how long to wait before showing it anyway: a YouTube embed reports when it
-// starts playing (useYouTubePlaying), so its wait is only a fallback; Vimeo's covers its player start-up.
+// starts playing (useYouTubeUpdates), so its wait is only a fallback; Vimeo's covers its player start-up.
 const EMBED_FALLBACK_MS = { youtube: 3000, vimeo: 1200 } as const;
 // YouTube flashes a play/pause animation in the middle of the player as playback starts; wait it out.
 const YOUTUBE_START_ANIMATION_MS = 400;
@@ -76,10 +93,12 @@ const Preview = ({ source, title, visible }: { source: PreviewSource; title: str
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [youTubePlaying, setYouTubePlaying] = useState(false);
   const markReady = useCallback(() => setReady(true), []);
-  const markYouTubePlaying = useCallback(() => setYouTubePlaying(true), []);
+  const onYouTubeUpdate = useCallback((update: YouTubeUpdate) => {
+    if (update.state === 'playing' || (update.currentTime ?? 0) > 0) setYouTubePlaying(true);
+  }, []);
   const player = source.kind === 'iframe' ? source.player : undefined;
   const embedUrl = useMemo(() => (source.kind === 'iframe' && source.player === 'youtube' ? withYouTubeJsApi(source.url, window.location.origin) : source.url), [source]);
-  useYouTubePlaying(frameRef, embedLoaded && player === 'youtube', markYouTubePlaying);
+  useYouTubeUpdates(frameRef, embedLoaded && player === 'youtube', onYouTubeUpdate);
   useEffect(() => {
     if (!youTubePlaying) return;
     const timer = window.setTimeout(markReady, YOUTUBE_START_ANIMATION_MS);
@@ -140,8 +159,24 @@ const SaveButton = ({ cid, channelAddress, title }: { cid: string; channelAddres
   );
 };
 
-export const VideoCard = ({ post, showChannel = true, layout = 'grid' }: VideoCardProps) => {
+// How far this browser has played the video, as on YouTube's thumbnails.
+const WatchedBar = ({ cid }: { cid: string }) => {
+  const { t } = useTranslation();
+  const fraction = useWatchedFraction(cid);
+  if (fraction === 0) return null;
+  return (
+    <span className={styles.watched}>
+      <span className={styles.watchedBar} style={{ width: `${fraction * 100}%` }} aria-hidden='true' />
+      <span className='visually-hidden'>{t('watched_percent', { percent: Math.round(fraction * 100) })}</span>
+    </span>
+  );
+};
+
+export const VideoCard = ({ post: listed, showChannel = true, layout = 'grid', note }: VideoCardProps) => {
   const { t, timeAgo, count } = useFormat();
+  // A list keeps the version it loaded, so the viewer's own later edit or deletion is applied here.
+  const { editedComment } = useEditedComment({ comment: listed });
+  const post = editedComment ?? listed;
   const video = useMemo(() => getVideo(post), [post]);
   const channelAddress: string = post.communityAddress;
   const channel = useChannel(showChannel ? channelAddress : undefined, { onlyIfCached: true });
@@ -154,10 +189,10 @@ export const VideoCard = ({ post, showChannel = true, layout = 'grid' }: VideoCa
     preconnect(previewSource.url);
     if (previewSource.kind === 'iframe' && previewSource.url.includes('youtube-nocookie.com')) preconnect('https://www.youtube.com');
   }, [previewSource]);
-  if (!video || !post.cid || !channelAddress) return null;
+  if (!video || !post.cid || !channelAddress || post.deleted || post.removed) return null;
 
   const href = videoPath(channelAddress, post.cid);
-  const channelTitle = channel.title || shortAddress(channelAddress);
+  const channelTitle = getChannelName(channelAddress, channel.title);
   const title = video.title || t('untitled_video');
 
   return (
@@ -168,12 +203,13 @@ export const VideoCard = ({ post, showChannel = true, layout = 'grid' }: VideoCa
           <Thumbnail urls={video.thumbnailUrls} frameUrl={video.sources.find((source) => source.kind === 'file')?.playUrl} label={video.sources[0]?.label} />
           {preview.loading && previewSource && <Preview source={previewSource} title={title} visible={preview.visible} />}
         </Link>
+        <WatchedBar cid={post.cid} />
         <SaveButton cid={post.cid} channelAddress={channelAddress} title={title} />
       </div>
       <div className={styles.details}>
         {showChannel && layout === 'grid' && (
           <Link to={channelPath(channelAddress)} className={styles.avatarLink} tabIndex={-1} aria-hidden='true'>
-            <ChannelAvatar address={channelAddress} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} />
+            <ChannelAvatar address={channelAddress} title={channelTitle} avatarUrl={channel.suggested?.avatarUrl} />
           </Link>
         )}
         <div className={styles.text}>
@@ -197,6 +233,7 @@ export const VideoCard = ({ post, showChannel = true, layout = 'grid' }: VideoCa
             )}
             {post.timestamp ? ` · ${timeAgo(post.timestamp)}` : ''}
           </p>
+          {note && <p className={styles.note}>{note}</p>}
           {layout === 'list' && video.description && <p className={styles.description}>{video.description}</p>}
         </div>
       </div>

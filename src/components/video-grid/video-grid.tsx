@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { UseFeedResult } from '@bitsocial/bitsocial-react-hooks';
 import { useLoadMore } from '../../hooks/use-load-more';
+import { useSettledFeed } from '../../hooks/use-settled-feed';
 import { useTranslation } from 'react-i18next';
 import { FeedStatus } from '../feed-status';
 import { VideoCard } from '../video-card';
@@ -9,6 +10,8 @@ import styles from './video-grid.module.css';
 interface VideoGridProps {
   result: UseFeedResult;
   channelCount: number;
+  /** The feed's sort type, so videos from several channels are in that order from the start. */
+  sort: string;
   showNewVideos?: boolean;
   showChannel?: boolean;
   emptyMessage: ReactNode;
@@ -16,18 +19,19 @@ interface VideoGridProps {
 
 const SKELETON_COUNT = 8;
 
-export const VideoGrid = ({ result, channelCount, showNewVideos, showChannel, emptyMessage }: VideoGridProps) => (
+export const VideoGrid = ({ result, channelCount, sort, showNewVideos, showChannel, emptyMessage }: VideoGridProps) => (
   <FeedStatus result={result} channelCount={channelCount} showNewVideos={showNewVideos}>
-    <Grid result={result} showChannel={showChannel} emptyMessage={emptyMessage} />
+    <Grid result={result} channelCount={channelCount} sort={sort} showChannel={showChannel} emptyMessage={emptyMessage} />
   </FeedStatus>
 );
 
-const Grid = ({ result, showChannel = true, emptyMessage }: Pick<VideoGridProps, 'result' | 'showChannel' | 'emptyMessage'>) => {
-  const { feed: posts, hasMore, loadMore } = result;
+const Grid = ({ result, channelCount, sort, showChannel = true, emptyMessage }: Omit<VideoGridProps, 'showNewVideos'>) => {
+  const { feed, hasMore, loadMore } = result;
+  const posts = useSettledFeed(feed, channelCount, sort);
   const { t } = useTranslation();
   const sentinelRef = useLoadMore(hasMore, loadMore);
 
-  if (posts.length === 0 && !hasMore) {
+  if (feed.length === 0 && !hasMore) {
     return <div className={styles.empty}>{emptyMessage}</div>;
   }
 
@@ -51,7 +55,7 @@ const Grid = ({ result, showChannel = true, emptyMessage }: Pick<VideoGridProps,
           {t('loading_videos')}
         </p>
       )}
-      {hasMore && <div key={posts.length} ref={sentinelRef} className={styles.sentinel} />}
+      {hasMore && posts.length === feed.length && <div key={posts.length} ref={sentinelRef} className={styles.sentinel} />}
     </>
   );
 };
