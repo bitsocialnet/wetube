@@ -1,12 +1,18 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Pencil, Plus } from 'lucide-react';
 import { ChannelAvatar } from '../../components/channel-avatar';
+import { UnlistedNotice } from '../../components/notice';
 import { SubscribeButton } from '../../components/subscribe-button';
+import { ui } from '../../components/ui';
 import type { useChannel } from '../../hooks/use-channel';
+import { canPublish, useChannelRole } from '../../hooks/use-channel-role';
 import { useFormat } from '../../hooks/use-format';
 import { useHorizontalOverflow } from '../../hooks/use-horizontal-overflow';
 import { getKnownVideoCount } from '../../lib/channel-posts';
-import { shortAddress } from '../../lib/channels';
+import { getChannelName, shortAddress } from '../../lib/channels';
 import { ChannelAbout } from './channel-about';
+import { CustomizeChannel } from './customize-channel';
 import styles from './channel.module.css';
 
 interface ChannelHeaderProps {
@@ -29,8 +35,10 @@ const Banner = ({ url }: { url: string | undefined }) => {
 export const ChannelHeader = ({ channelAddress, channel }: ChannelHeaderProps) => {
   const { t, count } = useFormat();
   const aboutRef = useRef<HTMLDialogElement>(null);
+  const [customizing, setCustomizing] = useState(false);
+  const role = useChannelRole(channel);
   const loaded = Boolean(channel.updatedAt);
-  const title = channel.title || shortAddress(channelAddress);
+  const title = getChannelName(channelAddress, channel.title);
   const description = (channel.description ?? '').replace(/\s+/g, ' ').trim();
   // A loaded channel without posts may publish no posts field at all.
   const videoCount = loaded ? getKnownVideoCount(channel.posts ?? {}) : undefined;
@@ -40,7 +48,7 @@ export const ChannelHeader = ({ channelAddress, channel }: ChannelHeaderProps) =
     <header className={styles.header}>
       <Banner url={channel.suggested?.bannerUrl} />
       <div className={styles.identity}>
-        <ChannelAvatar className={styles.avatar} address={channelAddress} title={channel.title} avatarUrl={channel.suggested?.avatarUrl} />
+        <ChannelAvatar className={styles.avatar} address={channelAddress} title={title} avatarUrl={channel.suggested?.avatarUrl} />
         <div className={styles.info}>
           <h1 className={styles.title} dir='auto'>
             {title}
@@ -67,8 +75,22 @@ export const ChannelHeader = ({ channelAddress, channel }: ChannelHeaderProps) =
             </button>
           </div>
           <div className={styles.headerActions}>
-            <SubscribeButton channelAddress={channelAddress} channelTitle={title} size='large' />
+            {canPublish(role) ? (
+              <>
+                <Link to={`/create/video?${new URLSearchParams({ channel: channelAddress })}`} className={ui.primary}>
+                  <Plus size={18} aria-hidden='true' />
+                  {t('publish_video')}
+                </Link>
+                <button type='button' className={ui.secondary} aria-haspopup='dialog' onClick={() => setCustomizing(true)}>
+                  <Pencil size={18} aria-hidden='true' />
+                  {t('customize_channel')}
+                </button>
+              </>
+            ) : (
+              <SubscribeButton channelAddress={channelAddress} channelTitle={title} size='large' />
+            )}
           </div>
+          {loaded && <UnlistedNotice channelAddress={channelAddress} own={Boolean(role)} />}
           {!loaded && !channel.error && (
             <p className={styles.status} role='status'>
               {t('connecting_to_channel')}
@@ -81,6 +103,7 @@ export const ChannelHeader = ({ channelAddress, channel }: ChannelHeaderProps) =
           )}
         </div>
       </div>
+      {customizing && <CustomizeChannel channelAddress={channelAddress} channel={channel} onClose={() => setCustomizing(false)} />}
       <ChannelAbout
         dialogRef={aboutRef}
         channelAddress={channelAddress}

@@ -1,0 +1,44 @@
+import { useCallback, useMemo, useRef } from 'react';
+import type { Challenge, ChallengeVerification, PublishErrorInfo } from '@bitsocial/bitsocial-react-hooks';
+import { getRejectionReason } from '../lib/challenges';
+import type { ChallengedPublication } from '../stores/use-challenges-store';
+import { usePublicationCallbacks } from './use-publication-callbacks';
+
+/**
+ * For a form that waits for the channel's answer. `callbacks` go into a publishing hook's options, and `wait`
+ * runs the hook's function: it resolves once the channel accepts, with the new post's CID if there is one, and
+ * rejects with the channel's reason. An error without a message means the viewer closed the channel's question.
+ */
+export const useAwaitedPublication = () => {
+  const { onChallenge } = usePublicationCallbacks();
+  const settle = useRef<{ resolve: (cid: string | undefined) => void; reject: (error: Error) => void } | undefined>(undefined);
+
+  const callbacks = useMemo(
+    () => ({
+      onChallenge: (challenge: Challenge, publication?: ChallengedPublication, abandonPublish?: () => Promise<void>) =>
+        onChallenge(challenge, publication, async () => {
+          // The hooks report nothing more about a publication that was given up.
+          settle.current?.reject(new Error(''));
+          await (abandonPublish ? abandonPublish() : publication?.stop?.());
+        }),
+      onChallengeVerification: async (verification: ChallengeVerification, publication?: { cid?: string }) => {
+        if (verification.challengeSuccess) settle.current?.resolve(publication?.cid ?? verification.commentUpdate?.cid);
+        else settle.current?.reject(new Error(getRejectionReason(verification)));
+      },
+      onError: (error: Error, _publication?: unknown, info?: PublishErrorInfo) => {
+        if (info?.final !== false) settle.current?.reject(error);
+      },
+    }),
+    [onChallenge],
+  );
+
+  const wait = useCallback(
+    (publish: () => Promise<void>) =>
+      new Promise<string | undefined>((resolve, reject) => {
+        settle.current = { resolve, reject };
+        publish().catch(reject);
+      }),
+    [],
+  );
+  return { callbacks, wait };
+};

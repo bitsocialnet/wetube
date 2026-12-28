@@ -14,7 +14,9 @@ const empty = { state: 'succeeded', feed: [], hasMore: false, communityKeysWithU
 const loaded = { ...empty, feed: [{ cid: 'QmItem' }] };
 const failed = { ...empty, state: 'failed', hasMore: true };
 const render = () =>
-  renderToStaticMarkup(createElement(MemoryRouter, null, createElement(ChannelHome, { channelAddress: 'channel.bso', communities: [{ name: 'channel.bso' }] })));
+  renderToStaticMarkup(
+    createElement(MemoryRouter, null, createElement(ChannelHome, { channelAddress: 'channel.bso', communities: [{ name: 'channel.bso' }], runsChannel: false })),
+  );
 
 describe('Channel Home shelves', () => {
   it('keeps loaded posts visible when the video feed fails', () => {

@@ -315,6 +315,11 @@
   scroll-snap-align: start;
 }
 
+/* A video deleted since the list loaded leaves its place. */
+.shelfItem:empty {
+  display: none;
+}
+
 .shelfItems[data-variant='videos'] .shelfItem {
   width: max(210px, calc((100% - 3 * 16px) / 4));
 }
