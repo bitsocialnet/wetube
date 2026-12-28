@@ -8,6 +8,7 @@ import { getPreferences } from './preferences';
 //     (5chan, Seedit) still render the video;
 //   - post.content is the description, optionally followed by a "Mirrors:" line and one URL per
 //     line. Authors can edit content but not link, so the mirror list is the part that can rotate.
+//     Links WeTube cannot play stay in the description, under their heading.
 
 export type VideoSourceKind = 'youtube' | 'vimeo' | 'peertube' | 'odysee' | 'bitchute' | 'streamable' | 'file';
 
@@ -195,16 +196,18 @@ const MIRRORS_HEADING = /^\s*(?:#{1,6}\s*)?(?:\*\*)?mirrors(?:\*\*)?\s*:?\s*$/i;
 const URL_IN_LINE = /(?:https?|ipfs):\/\/[^\s<>()"'\]]+/i;
 const TRAILING_PUNCTUATION = /[.,;:!?]+$/;
 
-// WeTube writes its list last, so a description may hold a heading of its own above it.
+// WeTube writes its list last, so a description may hold a heading of its own above it. Only what plays counts as a
+// mirror: `others` are the lines whose links do not, which belong to the text.
 const findMirrorSection = (lines: string[]) => {
   const headingIndex = lines.findLastIndex((line) => MIRRORS_HEADING.test(line));
   if (headingIndex === -1) return undefined;
   const mirrorUrls: string[] = [];
+  const others: string[] = [];
   let end = headingIndex + 1;
   for (; end < lines.length; end++) {
     const line = lines[end].trim();
     if (!line) {
-      if (mirrorUrls.length > 0) break;
+      if (mirrorUrls.length + others.length > 0) break;
       continue;
     }
     // WeTube writes bare URLs, which may hold parentheses or end in punctuation. The forgiving match below is for
@@ -215,19 +218,22 @@ const findMirrorSection = (lines: string[]) => {
     }
     const match = line.match(URL_IN_LINE);
     if (!match) break;
-    mirrorUrls.push(match[0].replace(TRAILING_PUNCTUATION, ''));
+    const url = match[0].replace(TRAILING_PUNCTUATION, '');
+    if (parseVideoSource(url)) mirrorUrls.push(url);
+    else others.push(lines[end]);
   }
-  return { headingIndex, end, mirrorUrls };
+  return { headingIndex, end, mirrorUrls, others };
 };
 
-/** Splits a video post's content into its description and the URLs listed under "Mirrors:". */
+/** Splits a video post's content into its description and the playable URLs listed under "Mirrors:". */
 export const splitVideoContent = (content: string | undefined): { description: string; mirrorUrls: string[] } => {
   if (!content) return { description: '', mirrorUrls: [] };
   const lines = content.split(/\r?\n/);
   const section = findMirrorSection(lines);
   if (!section) return { description: content.trim(), mirrorUrls: [] };
-  const description = [...lines.slice(0, section.headingIndex), ...lines.slice(section.end)].join('\n').trim();
-  return { description, mirrorUrls: section.mirrorUrls };
+  const { headingIndex, end, mirrorUrls, others } = section;
+  const kept = others.length > 0 ? [lines[headingIndex], ...others] : [];
+  return { description: [...lines.slice(0, headingIndex), ...kept, ...lines.slice(end)].join('\n').trim(), mirrorUrls };
 };
 
 /** The content of a video post with this description and mirrors, the reverse of splitVideoContent. */

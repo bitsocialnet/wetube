@@ -98,6 +98,12 @@ describe('splitVideoContent', () => {
     expect(splitVideoContent('## Mirrors\n\nhttps://a.example/v.mp4\nnot a link\nhttps://b.example/v.mp4').mirrorUrls).toEqual(['https://a.example/v.mp4']);
   });
 
+  it('leaves links it cannot play in the description, under their heading', () => {
+    const own = 'About.\n\nMirrors:\nhttps://rumble.example/v123-foo.html';
+    expect(splitVideoContent(own)).toEqual({ description: own, mirrorUrls: [] });
+    expect(splitVideoContent(`${own}\nhttps://odysee.com/@me/foo\n\nThanks`)).toEqual({ description: `${own}\n\nThanks`, mirrorUrls: ['https://odysee.com/@me/foo'] });
+  });
+
   it('keeps content without a mirror heading as the description', () => {
     expect(splitVideoContent('  Just a description https://youtu.be/dQw4w9WgXcQ  ')).toEqual({
       description: 'Just a description https://youtu.be/dQw4w9WgXcQ',
@@ -120,7 +126,7 @@ describe('getVideoSources and getVideo', () => {
   it('builds the video with a trimmed title and thumbnail candidates from its sources, then the community', () => {
     expect(getVideo({ ...post, thumbnailUrl: 'https://cdn.example/thumb.jpg' })).toMatchObject({
       title: 'Redundant embeds',
-      description: 'Description',
+      description: 'Description\n\nMirrors:\nhttps://example.org/not-a-video',
       thumbnailUrls: ['https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', 'https://cdn.example/thumb.jpg'],
     });
   });

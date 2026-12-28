@@ -63,6 +63,15 @@ describe('editing a video', () => {
     expect(edit).toEqual({ content: 'New text\n\nMirrors:\nhttps://cdn.example/film.mp4', nsfw: false, spoiler: false, flairs: [{ text: 'Documentary' }] });
   });
 
+  it("saves a list of the author's own that holds links WeTube cannot play", () => {
+    const own = { ...post, content: 'Mirrors:\nhttps://rumble.example/v123-foo.html\nhttps://odysee.com/@me/foo' };
+    const opened = toVideoDraft(own);
+    expect(getDraftProblem(opened, true)).toBeUndefined();
+    const { content } = toVideoEdit(own, opened);
+    expect(toVideoDraft({ ...own, content })).toEqual(opened);
+    expect(content).toContain('https://rumble.example/v123-foo.html');
+  });
+
   it('clears everything with content pkc-js still applies', () => {
     const { content } = toVideoEdit(post, { ...toVideoDraft(post), description: '', mirrors: [] });
     expect(content).toBeTruthy();
