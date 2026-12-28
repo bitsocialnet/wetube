@@ -11,9 +11,9 @@ vi.mock('../../vote-buttons', () => ({ VoteButtons: () => null }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }) }));
 
 const publicKey = '12D3KooWGrpURz4BR1EWChGnwmAavSLkW2ie6YWoj2dZE3XLU7bw';
-const render = (author: Record<string, unknown>) => {
+const render = (author: Record<string, unknown>, post: Record<string, unknown> = {}) => {
   useReplies.mockReturnValue({ replies: [{ cid: 'reply', author }], hasMore: false });
-  return renderToStaticMarkup(createElement(Comments, { post: { cid: 'post' } }));
+  return renderToStaticMarkup(createElement(Comments, { post: { cid: 'post', ...post } }));
 };
 
 describe('Comment authors', () => {
@@ -34,5 +34,14 @@ describe('Comment authors', () => {
     const html = render({ displayName: 'Alice', address: 'alice.bso', nameResolved: true, publicKey });
     expect(html).toContain('title="alice.bso"');
     expect(html).toContain('Alice');
+  });
+});
+
+describe('Closed comments', () => {
+  it('offers no reply under a video the channel has locked', () => {
+    expect(render({ displayName: 'Alice' })).toContain('>reply<');
+    const html = render({ displayName: 'Alice' }, { locked: true });
+    expect(html).toContain('comments_closed');
+    expect(html).not.toContain('>reply<');
   });
 });

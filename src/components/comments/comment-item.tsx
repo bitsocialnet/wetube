@@ -97,6 +97,8 @@ interface ChannelSide {
   moderates: boolean;
   /** Who published the video, whose own comments stand out. */
   creatorAddress: string | undefined;
+  /** The channel closed the comments. It refuses replies and votes, and changes by anyone but its moderators. */
+  locked: boolean;
 }
 
 interface RepliesProps extends ChannelSide {
@@ -134,7 +136,8 @@ interface CommentItemProps extends ChannelSide {
   nested?: boolean;
 }
 
-export const CommentItem = ({ comment: stored, moderates, creatorAddress, nested = false }: CommentItemProps) => {
+export const CommentItem = ({ comment: stored, nested = false, ...side }: CommentItemProps) => {
+  const { moderates, creatorAddress, locked } = side;
   const { t, timeAgo, count } = useFormat();
   const { editedComment } = useEditedComment({ comment: stored });
   const comment = editedComment ?? stored;
@@ -176,10 +179,12 @@ export const CommentItem = ({ comment: stored, moderates, creatorAddress, nested
           )}
           {comment.cid ? (
             <div className={styles.stats}>
-              <VoteButtons comment={comment} />
-              <button type='button' className={styles.textButton} onClick={() => setReplying(true)}>
-                {t('reply')}
-              </button>
+              <VoteButtons comment={comment} closed={locked} />
+              {!locked && (
+                <button type='button' className={styles.textButton} onClick={() => setReplying(true)}>
+                  {t('reply')}
+                </button>
+              )}
             </div>
           ) : (
             stored.index !== undefined && <Pending index={stored.index} />
@@ -201,17 +206,17 @@ export const CommentItem = ({ comment: stored, moderates, creatorAddress, nested
           )}
           {!nested && expanded && comment.cid && (
             <ul className={styles.thread}>
-              <Replies parent={stored} moderates={moderates} creatorAddress={creatorAddress} />
+              <Replies parent={stored} {...side} />
             </ul>
           )}
         </div>
-        {comment.cid && (
+        {comment.cid && (!own || !locked || moderates) && (
           <CommentMenu comment={comment} authorName={name} own={own} moderates={moderates} onEdit={() => setEditing(true)} onReport={() => setReporting(true)} />
         )}
         {reporting && <ReportDialog post={comment} onClose={() => setReporting(false)} />}
       </li>
       {/* An answer's own answers. Also open after replying, before the channel has counted the reply. */}
-      {nested && comment.cid && (replyCount > 0 || expanded) && <Replies parent={stored} moderates={moderates} creatorAddress={creatorAddress} />}
+      {nested && comment.cid && (replyCount > 0 || expanded) && <Replies parent={stored} {...side} />}
     </>
   );
   return thread;

@@ -75,7 +75,7 @@ export const Comments = ({ post, moderates = false }: CommentsProps) => {
       {visibleReplies.length > 0 && (
         <ul className={styles.list}>
           {visibleReplies.map((reply) => (
-            <CommentItem key={getCommentKey(reply)} comment={reply} moderates={moderates} creatorAddress={post.author?.address} />
+            <CommentItem key={getCommentKey(reply)} comment={reply} moderates={moderates} creatorAddress={post.author?.address} locked={Boolean(post.locked)} />
           ))}
         </ul>
       )}
