@@ -87,7 +87,10 @@ const Home = () => {
   const filters = readHomeFilters(searchParams);
   const communities = useMemo(() => (filters.channel ? [getChannelIdentifier(filters.channel)] : HOME_COMMUNITIES), [filters.channel]);
   const { source, feature, query } = filters;
-  const feedFilter = useListFilter(useMemo(() => getHomeFeedFilter({ source, feature, query }), [source, feature, query]));
+  const feedFilter = useListFilter(
+    useMemo(() => getHomeFeedFilter({ source, feature, query }), [source, feature, query]),
+    { communities },
+  );
   const result = useFeed({ communities, sortType: filters.sort, newerThan: getNewerThanSeconds(filters), postsPerPage: 24, filter: feedFilter });
 
   const setParam = (param: string, value: string | undefined) =>

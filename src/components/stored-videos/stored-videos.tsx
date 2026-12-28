@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useComment, type Comment } from '@bitsocial/bitsocial-react-hooks';
+import { useComment, useCommunity, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { usePreferences } from '../../hooks/use-preferences';
 import { useReportError } from '../../hooks/use-report-error';
@@ -29,7 +29,9 @@ const StoredVideoCard = ({ video, removeLabel, onRemove }: { video: StoredVideo 
   const community = useMemo(() => (/\.eth$/i.test(channelAddress) ? undefined : getChannelIdentifier(channelAddress)), [channelAddress]);
   const comment = useComment(community ? { commentCid: cid, community, autoUpdate: false } : undefined);
   useReportError(comment.error);
-  const post = { ...comment, cid, communityAddress: comment.communityAddress ?? channelAddress } as Comment;
+  // Nothing else on these pages loads the channel, which names the video's channel and says whether it is adult.
+  const channel = useCommunity(community && { community, autoUpdate: false });
+  const post = { ...comment, cid, communityAddress: comment.communityAddress ?? channelAddress, nsfw: comment.nsfw || channel.features?.nsfw } as Comment;
   if (!isAllowedInLists(post, showAdult)) return null;
   if (post.timestamp && isPlayableVideoPost(post)) return <VideoCard post={post} />;
 

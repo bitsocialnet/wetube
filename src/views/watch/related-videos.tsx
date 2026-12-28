@@ -31,7 +31,7 @@ export const RelatedVideos = ({ channelAddress, channelTitle, videoCid, current 
   const communities = useMemo(() => (tab === 'all' ? HOME_COMMUNITIES : [getChannelIdentifier(channelAddress)]), [tab, channelAddress]);
   const sortType = tab === 'all' ? 'hot' : 'new';
   const { title, content } = current;
-  const result = useFeed({ communities, sortType, postsPerPage: PAGE_SIZE, filter: useListFilter(videoPostsFilter) });
+  const result = useFeed({ communities, sortType, postsPerPage: PAGE_SIZE, filter: useListFilter(videoPostsFilter, { communities }) });
   const { hasMore, loadMore } = result;
   const feed = useSettledFeed(result.feed, communities.length, sortType);
   const videos = useMemo(() => {

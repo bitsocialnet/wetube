@@ -22,8 +22,8 @@ interface ChannelHomeProps {
 /** The Home tab: the channel's latest videos and latest posts, each in a shelf linking to its tab. */
 export const ChannelHome = ({ channelAddress, communities, runsChannel }: ChannelHomeProps) => {
   const { t } = useTranslation();
-  const videos = useFeed({ communities, sortType: 'new', postsPerPage: 12, filter: useListFilter(videoPostsFilter, runsChannel) });
-  const posts = useFeed({ communities, sortType: 'new', postsPerPage: 6, filter: useListFilter(feedPostsFilter, runsChannel) });
+  const videos = useFeed({ communities, sortType: 'new', postsPerPage: 12, filter: useListFilter(videoPostsFilter, { runsChannel }) });
+  const posts = useFeed({ communities, sortType: 'new', postsPerPage: 6, filter: useListFilter(feedPostsFilter, { runsChannel }) });
   const loadingVideos = videos.feed.length === 0 && videos.hasMore;
 
   const feeds = [videos, posts];

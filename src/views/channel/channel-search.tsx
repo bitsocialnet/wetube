@@ -21,7 +21,7 @@ const SearchResults = ({ communities, query, runsChannel }: ChannelSearchProps) 
   const { t } = useTranslation();
   const filter = useListFilter(
     useMemo(() => channelSearchFilter(query), [query]),
-    runsChannel,
+    { runsChannel },
   );
   const result = useFeed({ communities, sortType: 'new', postsPerPage: 20, filter });
   const { feed, hasMore, loadMore } = result;

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { getNewChannelOptions } from '../new-channel';
-import { getBlock, isAllowedInLists } from '../moderation';
+import { getAdultChannelIds, getBlock, isAllowedInLists, withModeration } from '../moderation';
 
 vi.mock('../../data/blocklist', () => ({
   BLOCKED_CHANNELS: [{ id: '12D3KooWBad', reason: 'illegal', added: '2026-12-28' }],
@@ -21,6 +21,21 @@ describe('isAllowedInLists', () => {
     expect(isAllowedInLists({ cid: 'a', communityAddress: 'x' }, false)).toBe(true);
     expect(isAllowedInLists({ cid: 'a', communityAddress: 'x', nsfw: true }, false)).toBe(false);
     expect(isAllowedInLists({ cid: 'a', communityAddress: 'x', nsfw: true }, true)).toBe(true);
+  });
+
+  it('treats every post of an adult channel as adult, whichever address the post carries', () => {
+    const adult = getAdultChannelIds([
+      { address: 'Night.bso', name: 'Night.bso', publicKey: '12D3KooWNight', features: { nsfw: true } },
+      { address: 'day.bso' },
+      undefined,
+    ]);
+    expect(isAllowedInLists({ cid: 'a', communityAddress: 'night.bso' }, false, adult)).toBe(false);
+    expect(isAllowedInLists({ cid: 'a', communityPublicKey: '12D3KooWNight' }, false, adult)).toBe(false);
+    expect(isAllowedInLists({ cid: 'a', communityAddress: 'night.bso' }, true, adult)).toBe(true);
+    expect(isAllowedInLists({ cid: 'a', communityAddress: 'day.bso' }, false, adult)).toBe(true);
+    // Feeds are cached by key, so a channel found to be adult must change it.
+    const filter = { key: 'videos', filter: () => true };
+    expect(withModeration(filter, false, adult).key).not.toBe(withModeration(filter, false).key);
   });
 });
 

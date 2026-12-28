@@ -23,7 +23,7 @@ export const ChannelVideos = ({ channelAddress, communities, runsChannel }: Chan
   const { t } = useTranslation();
   const labels: Record<Sort, string> = { new: t('latest'), topAll: t('popular') };
   const [sort, setSort] = useState<Sort>('new');
-  const result = useFeed({ communities, sortType: sort, postsPerPage: 24, filter: useListFilter(videoPostsFilter, runsChannel) });
+  const result = useFeed({ communities, sortType: sort, postsPerPage: 24, filter: useListFilter(videoPostsFilter, { runsChannel }) });
 
   return (
     <>
