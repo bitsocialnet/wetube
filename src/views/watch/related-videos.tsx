@@ -58,7 +58,8 @@ export const RelatedVideos = ({ channelAddress, channelTitle, videoCid, current 
           {videos.map(({ post, reason }) => (
             <VideoCard key={post.cid} post={post} layout='compact' showChannel={tab === 'all'} note={explain(reason)} />
           ))}
-          {result.feed.length === videos.length && videos.length === 0 && !hasMore && <p className={styles.relatedEmpty}>{t('no_other_videos')}</p>}
+          {/* The feed is empty while it settles; after that, one that holds only the video on screen has no others. */}
+          {feed.length === result.feed.length && videos.length === 0 && !hasMore && <p className={styles.relatedEmpty}>{t('no_other_videos')}</p>}
         </div>
         {hasMore && videos.length > 0 && (
           <button type='button' className={styles.showMore} onClick={() => void loadMore()}>
