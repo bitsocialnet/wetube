@@ -24,6 +24,8 @@ const Channel = () => {
   const channel = useChannel(linkBlock ? undefined : channelAddress);
   const block = linkBlock ?? getBlock([channel.publicKey, channel.name]);
   const runsChannel = Boolean(useChannelRole(channel));
+  // Whoever sees the pages of an adult channel runs it or chose to open it, so its own lists hold nothing back.
+  const showsAdult = runsChannel || Boolean(channel.features?.nsfw);
   useDocumentTitle(getChannelName(channelAddress, channel.title));
   const communities = useMemo(() => [getChannelIdentifier(channelAddress)], [channelAddress]);
 
@@ -36,10 +38,10 @@ const Channel = () => {
         <ChannelTabs channelAddress={channelAddress} section={section} query={query} />
         {/* Keyed by channel so moving between channels starts each section afresh. */}
         <div key={channelAddress} className={styles.section}>
-          {section === 'home' && <ChannelHome channelAddress={channelAddress} communities={communities} runsChannel={runsChannel} />}
-          {section === 'videos' && <ChannelVideos channelAddress={channelAddress} communities={communities} runsChannel={runsChannel} />}
-          {section === 'posts' && <ChannelPosts communities={communities} runsChannel={runsChannel} />}
-          {section === 'search' && <ChannelSearch communities={communities} query={query} runsChannel={runsChannel} />}
+          {section === 'home' && <ChannelHome channelAddress={channelAddress} communities={communities} showsAdult={showsAdult} />}
+          {section === 'videos' && <ChannelVideos channelAddress={channelAddress} communities={communities} showsAdult={showsAdult} />}
+          {section === 'posts' && <ChannelPosts communities={communities} showsAdult={showsAdult} />}
+          {section === 'search' && <ChannelSearch communities={communities} query={query} showsAdult={showsAdult} />}
         </div>
       </div>
     </AdultGate>

@@ -15,15 +15,15 @@ interface ChannelVideosProps {
   channelAddress: string;
   communities: CommunityIdentifier[];
   /** The viewer has a role here, so nothing is held back from them. */
-  runsChannel: boolean;
+  showsAdult: boolean;
 }
 
 /** The Videos tab: every video of the channel, and nothing else it posts. */
-export const ChannelVideos = ({ channelAddress, communities, runsChannel }: ChannelVideosProps) => {
+export const ChannelVideos = ({ channelAddress, communities, showsAdult }: ChannelVideosProps) => {
   const { t } = useTranslation();
   const labels: Record<Sort, string> = { new: t('latest'), topAll: t('popular') };
   const [sort, setSort] = useState<Sort>('new');
-  const result = useFeed({ communities, sortType: sort, postsPerPage: 24, filter: useListFilter(videoPostsFilter, { runsChannel }) });
+  const result = useFeed({ communities, sortType: sort, postsPerPage: 24, filter: useListFilter(videoPostsFilter, { showsAdult }) });
 
   return (
     <>

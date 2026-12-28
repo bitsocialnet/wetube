@@ -16,14 +16,14 @@ interface ChannelHomeProps {
   channelAddress: string;
   communities: CommunityIdentifier[];
   /** The viewer has a role here, so nothing is held back from them. */
-  runsChannel: boolean;
+  showsAdult: boolean;
 }
 
 /** The Home tab: the channel's latest videos and latest posts, each in a shelf linking to its tab. */
-export const ChannelHome = ({ channelAddress, communities, runsChannel }: ChannelHomeProps) => {
+export const ChannelHome = ({ channelAddress, communities, showsAdult }: ChannelHomeProps) => {
   const { t } = useTranslation();
-  const videos = useFeed({ communities, sortType: 'new', postsPerPage: 12, filter: useListFilter(videoPostsFilter, { runsChannel }) });
-  const posts = useFeed({ communities, sortType: 'new', postsPerPage: 6, filter: useListFilter(feedPostsFilter, { runsChannel }) });
+  const videos = useFeed({ communities, sortType: 'new', postsPerPage: 12, filter: useListFilter(videoPostsFilter, { showsAdult }) });
+  const posts = useFeed({ communities, sortType: 'new', postsPerPage: 6, filter: useListFilter(feedPostsFilter, { showsAdult }) });
   const loadingVideos = videos.feed.length === 0 && videos.hasMore;
 
   const feeds = [videos, posts];

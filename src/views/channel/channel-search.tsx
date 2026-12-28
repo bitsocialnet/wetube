@@ -13,15 +13,15 @@ import styles from './channel.module.css';
 interface ChannelSearchProps {
   communities: CommunityIdentifier[];
   /** The viewer has a role here, so nothing is held back from them. */
-  runsChannel: boolean;
+  showsAdult: boolean;
   query: string;
 }
 
-const SearchResults = ({ communities, query, runsChannel }: ChannelSearchProps) => {
+const SearchResults = ({ communities, query, showsAdult }: ChannelSearchProps) => {
   const { t } = useTranslation();
   const filter = useListFilter(
     useMemo(() => channelSearchFilter(query), [query]),
-    { runsChannel },
+    { showsAdult },
   );
   const result = useFeed({ communities, sortType: 'new', postsPerPage: 20, filter });
   const { feed, hasMore, loadMore } = result;
@@ -49,10 +49,10 @@ const SearchResults = ({ communities, query, runsChannel }: ChannelSearchProps) 
 };
 
 /** In-channel search results: videos as rows, posts as cards, newest first. */
-export const ChannelSearch = ({ communities, query, runsChannel }: ChannelSearchProps) => {
+export const ChannelSearch = ({ communities, query, showsAdult }: ChannelSearchProps) => {
   const { t } = useTranslation();
   return query ? (
-    <SearchResults key={query} communities={communities} query={query} runsChannel={runsChannel} />
+    <SearchResults key={query} communities={communities} query={query} showsAdult={showsAdult} />
   ) : (
     <p className={styles.empty}>{t('search_channel_hint')}</p>
   );

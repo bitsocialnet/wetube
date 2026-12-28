@@ -15,7 +15,7 @@ const loaded = { ...empty, feed: [{ cid: 'QmItem' }] };
 const failed = { ...empty, state: 'failed', hasMore: true };
 const render = () =>
   renderToStaticMarkup(
-    createElement(MemoryRouter, null, createElement(ChannelHome, { channelAddress: 'channel.bso', communities: [{ name: 'channel.bso' }], runsChannel: false })),
+    createElement(MemoryRouter, null, createElement(ChannelHome, { channelAddress: 'channel.bso', communities: [{ name: 'channel.bso' }], showsAdult: false })),
   );
 
 describe('Channel Home shelves', () => {

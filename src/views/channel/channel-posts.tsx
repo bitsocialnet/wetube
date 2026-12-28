@@ -8,9 +8,9 @@ import { feedPostsFilter } from '../../lib/channel-posts';
 import styles from './channel.module.css';
 
 /** The Posts tab: the channel's text, image and link posts, newest first, without its videos. */
-export const ChannelPosts = ({ communities, runsChannel }: { communities: CommunityIdentifier[]; runsChannel: boolean }) => {
+export const ChannelPosts = ({ communities, showsAdult }: { communities: CommunityIdentifier[]; showsAdult: boolean }) => {
   const { t } = useTranslation();
-  const result = useFeed({ communities, sortType: 'new', postsPerPage: 10, filter: useListFilter(feedPostsFilter, { runsChannel }) });
+  const result = useFeed({ communities, sortType: 'new', postsPerPage: 10, filter: useListFilter(feedPostsFilter, { showsAdult }) });
   const { feed, hasMore, loadMore } = result;
   const sentinelRef = useLoadMore(hasMore, loadMore);
 
