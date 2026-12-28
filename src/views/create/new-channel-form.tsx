@@ -31,6 +31,8 @@ export const NewChannelForm = ({ account }: { account: Account }) => {
     channel && { ...getNewChannelOptions(channel, account.author.address, installed), onError: showError },
   );
   const create = useRenderedAction(createCommunity);
+  // The node takes the name and description when it creates the channel. Later changes are for "Customize channel".
+  const taken = creating || Boolean(createdCommunity);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,11 +58,11 @@ export const NewChannelForm = ({ account }: { account: Account }) => {
     <form onSubmit={(event) => void submit(event)}>
       <label className={ui.field}>
         <span className={ui.label}>{t('channel_name')}</span>
-        <input name='title' className={ui.input} maxLength={100} dir='auto' autoComplete='off' />
+        <input name='title' className={ui.input} maxLength={100} readOnly={taken} dir='auto' autoComplete='off' />
       </label>
       <label className={ui.field}>
         <span className={ui.label}>{t('description')}</span>
-        <textarea name='description' className={ui.input} rows={3} dir='auto' />
+        <textarea name='description' className={ui.input} rows={3} readOnly={taken} dir='auto' />
       </label>
       {error && (
         <p className={ui.error} role='alert'>

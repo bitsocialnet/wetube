@@ -163,6 +163,10 @@
   outline-offset: 0;
 }
 
+.input[readonly] {
+  color: var(--muted);
+}
+
 textarea.input {
   min-height: 96px;
   resize: vertical;
