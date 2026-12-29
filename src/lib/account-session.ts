@@ -26,6 +26,14 @@ const revoke = (service: AccountService, token: string) => logOutOnForge(service
 /** The address of an account's key. Its author address can be a name. */
 export const getKeyAddress = (account: Account): string => account.signer?.address ?? account.author?.address ?? '';
 
+/** Remembers a login. Any other key this browser noted for the email no longer belongs to it. */
+const saveLogin = (address: string, login: { service: AccountService; email: string; token: string }) => {
+  for (const [other, { service, email, local }] of Object.entries(getAccessByAddress())) {
+    if (other !== address && service?.host === login.service.host && email === login.email) setAccess(other, local && { local });
+  }
+  setAccess(address, login);
+};
+
 interface Credentials {
   email: string;
   password: string;
@@ -65,7 +73,7 @@ export const signUp = async (
   onSending();
   try {
     const { authKey } = await signUpOnForge({ service, email, password, accountPrivateKey: account.signer.privateKey, turnstileToken });
-    setAccess(address, { service, email, token: authKey });
+    saveLogin(address, { service, email, token: authKey });
   } catch (error) {
     if (getForgeAccountErrorCode(error) === 'email_unverified') setAccess(address, { ...getAccessByAddress()[address], service, email, token: undefined, pending: true });
     throw error;
@@ -77,7 +85,7 @@ export const confirmSignUp = async (account: Account, { password, code }: { pass
   const { service, email, pending } = getAccessByAddress()[address] ?? {};
   if (!service || !email || !pending) throw withCode('request_failed');
   const { authKey } = await verifyForgeAccount({ service, email, password, code, accountPrivateKey: account.signer.privateKey });
-  setAccess(address, { service, email, token: authKey });
+  saveLogin(address, { service, email, token: authKey });
 };
 
 // The hooks return the account that already has the key, if there is one.
@@ -118,8 +126,7 @@ export const logIn = async (
     const address = await openKey(active, privateKey, (opened) => {
       if (earlier && earlier !== opened && acceptedAddress !== opened) throw new AccountKeyChanged(earlier, opened);
     });
-    if (earlier && earlier !== address) setAccess(earlier, undefined);
-    setAccess(address, { service, email, token: authKey });
+    saveLogin(address, { service, email, token: authKey });
   } catch (error) {
     await revoke(service, authKey);
     throw error instanceof AccountKeyChanged ? error : new AccountNotSaved();

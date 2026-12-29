@@ -150,8 +150,8 @@ const AccountForm = ({ mode, account, setMode }: { mode: AccountDialogMode; acco
       const code = getForgeAccountErrorCode(failure);
       if (failure instanceof AccountNotSaved) setError(t('try_again'));
       else if (failure instanceof AccountKeyChanged) {
+        // The step stays, so that an authenticator code is still there to continue with.
         setChanged(failure);
-        setStep('form');
       } else if (isSignUp && code === 'email_unverified') setStep('code');
       else if (!isSignUp && code === 'mfa_required') setStep('mfa');
       else setError(getErrorText(t, code));

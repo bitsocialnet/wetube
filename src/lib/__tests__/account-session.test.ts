@@ -82,6 +82,13 @@ describe('signUp', () => {
     expect(getAccessByAddress().viewer).toEqual({ service, email: 'viewer@example.com', token: 'token' });
   });
 
+  it('takes over an email from a sign-up that another key never finished', async () => {
+    setAccess('abandoned', { service, email: 'viewer@example.com', pending: true, local: true });
+    forge.signUpOnForge.mockResolvedValue({ authKey: 'token' });
+    await signUp(viewer, start());
+    expect(getAccessByAddress()).toEqual({ abandoned: { local: true }, viewer: { service, email: 'viewer@example.com', token: 'token' } });
+  });
+
   it('refuses a second key for an email this browser already has an account for', async () => {
     setAccess('earlier', { service, email: 'viewer@example.com' });
     await expect(signUp(viewer, start())).rejects.toMatchObject({ code: 'email_taken' });
@@ -99,7 +106,7 @@ describe('logIn', () => {
   });
 
   it('changes nothing until the viewer accepts a different key for an email it knows', async () => {
-    setAccess('earlier', { service, email: 'viewer@example.com', pending: true });
+    setAccess('earlier', { service, email: 'viewer@example.com' });
     const refused = await logIn(viewer, form).catch((error: unknown) => error);
     expect(refused).toBeInstanceOf(AccountKeyChanged);
     expect(refused).toMatchObject({ earlierAddress: 'earlier', address: 'address of restored' });

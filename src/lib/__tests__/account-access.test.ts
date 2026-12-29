@@ -64,4 +64,5 @@ it('finds the key an email was used with, at the same service only', () => {
   expect(findAddressForEmail(accounts, 'rpc.example', email)).toBe('key');
   expect(findAddressForEmail(accounts, 'other.example', email)).toBeUndefined();
   expect(findAddressForEmail(accounts, 'rpc.example', 'someone@example.com')).toBeUndefined();
+  expect(findAddressForEmail({ key: { service, email, pending: true } }, 'rpc.example', email)).toBeUndefined();
 });

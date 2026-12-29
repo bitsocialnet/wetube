@@ -61,9 +61,9 @@ export const setAccess = (address: string, access: AccountAccess | undefined) =>
   store.set(access ? { ...others, [address]: access } : others);
 };
 
-/** The key this browser last used an email with at a service. */
+/** The key this browser used an email with at a service. A sign-up without its code proves nothing about the email. */
 export const findAddressForEmail = (accounts: AccessByAddress, host: string, email: string) =>
-  Object.keys(accounts).find((address) => accounts[address].service?.host === host && accounts[address].email === email);
+  Object.keys(accounts).find((address) => accounts[address].service?.host === host && accounts[address].email === email && !accounts[address].pending);
 
 /** Whether an account can comment and vote, or its owner has to sign up, log in or choose this browser first. */
 export const mayPublish = (access: AccountAccess | undefined, { hasService, hasOwnNode }: { hasService: boolean; hasOwnNode: boolean }) =>
