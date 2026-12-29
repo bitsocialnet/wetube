@@ -386,10 +386,10 @@
   "health_fine": "Ingen døde links fundet. Hver video har mindst to kilder.",
   "health_gone": "Fjernet eller privat: {{sources}}",
   "health_no_answer": "Intet svar: {{sources}}",
-  "health_no_backup": "Ingen backup for {{source}}",
   "health_nothing_plays": "Ingen kilde virker",
   "health_older": "Tjek ældre videoer",
   "health_private": "Kun du kan se dette.",
   "health_problems": "Videoer med et dødt link eller kun én kilde: {{number}}",
-  "health_title": "Kildetjek"
+  "health_title": "Kildetjek",
+  "health_only_source": "Eneste kilde: {{source}}"
 }

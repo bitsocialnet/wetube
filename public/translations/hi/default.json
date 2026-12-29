@@ -386,10 +386,10 @@
   "health_fine": "कोई बंद लिंक नहीं मिला। हर वीडियो के कम से कम दो स्रोत हैं।",
   "health_gone": "हटाया गया या निजी: {{sources}}",
   "health_no_answer": "कोई जवाब नहीं: {{sources}}",
-  "health_no_backup": "{{source}} का कोई बैकअप नहीं",
   "health_nothing_plays": "कोई स्रोत काम नहीं कर रहा",
   "health_older": "पुराने वीडियो जाँचें",
   "health_private": "यह केवल आपको दिखता है।",
   "health_problems": "बंद लिंक या केवल एक स्रोत वाले वीडियो: {{number}}",
-  "health_title": "स्रोतों की जाँच"
+  "health_title": "स्रोतों की जाँच",
+  "health_only_source": "एकमात्र स्रोत: {{source}}"
 }

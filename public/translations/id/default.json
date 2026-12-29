@@ -386,10 +386,10 @@
   "health_fine": "Tidak ada tautan mati. Setiap video punya setidaknya dua sumber.",
   "health_gone": "Dihapus atau pribadi: {{sources}}",
   "health_no_answer": "Tidak ada respons: {{sources}}",
-  "health_no_backup": "Tidak ada cadangan untuk {{source}}",
   "health_nothing_plays": "Tidak ada sumber yang berfungsi",
   "health_older": "Periksa video lama",
   "health_private": "Hanya Anda yang dapat melihat ini.",
   "health_problems": "Video dengan tautan mati atau hanya satu sumber: {{number}}",
-  "health_title": "Pemeriksaan sumber"
+  "health_title": "Pemeriksaan sumber",
+  "health_only_source": "Satu-satunya sumber: {{source}}"
 }

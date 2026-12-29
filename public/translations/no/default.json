@@ -386,10 +386,10 @@
   "health_fine": "Fant ingen døde lenker. Hver video har minst to kilder.",
   "health_gone": "Fjernet eller privat: {{sources}}",
   "health_no_answer": "Ikke noe svar: {{sources}}",
-  "health_no_backup": "Ingen reserve for {{source}}",
   "health_nothing_plays": "Ingen kilde virker",
   "health_older": "Sjekk eldre videoer",
   "health_private": "Bare du kan se dette.",
   "health_problems": "Videoer med en død lenke eller bare én kilde: {{number}}",
-  "health_title": "Kildesjekk"
+  "health_title": "Kildesjekk",
+  "health_only_source": "Eneste kilde: {{source}}"
 }

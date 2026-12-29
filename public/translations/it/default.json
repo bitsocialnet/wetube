@@ -386,10 +386,10 @@
   "health_fine": "Nessun link inattivo trovato. Ogni video ha almeno due fonti.",
   "health_gone": "Rimosso o privato: {{sources}}",
   "health_no_answer": "Nessuna risposta: {{sources}}",
-  "health_no_backup": "Nessuna riserva per {{source}}",
   "health_nothing_plays": "Nessuna fonte funziona",
   "health_older": "Controlla i video meno recenti",
   "health_private": "Solo tu puoi vederlo.",
   "health_problems": "Video con un link non più attivo o una sola fonte: {{number}}",
-  "health_title": "Controllo delle fonti"
+  "health_title": "Controllo delle fonti",
+  "health_only_source": "Unica fonte: {{source}}"
 }

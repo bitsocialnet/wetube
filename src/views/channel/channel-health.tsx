@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useFeed, useIsAccountComment, type Comment, type CommunityIdentifier } from '@bitsocial/bitsocial-react-hooks';
+import { useAccountEdits, useFeed, useIsAccountComment, type Comment, type CommunityIdentifier } from '@bitsocial/bitsocial-react-hooks';
 import { EditVideoDialog } from '../../components/edit-video-dialog';
 import { ui } from '../../components/ui';
 import { useFormat } from '../../hooks/use-format';
 import { useSourceHealth } from '../../hooks/use-source-health';
 import { videoPath } from '../../lib/channels';
-import { getUrgency, getVideoProblem, type VideoHealth } from '../../lib/source-health';
-import { getVideo, getVideoSources, videoPostsFilter, type VideoSource } from '../../lib/video-sources';
+import { getUrgency, getVideoProblem, withOwnEdits, type VideoHealth } from '../../lib/source-health';
+import { getVideo, getVideoSources, parseVideoSource, videoPostsFilter, type VideoSource } from '../../lib/video-sources';
 import styles from './channel.module.css';
 
 // Checked without being asked. The owner can go on to the older ones.
@@ -26,7 +26,7 @@ const ProblemRow = ({ post, problem, channelAddress, onEdit }: ProblemRowProps) 
   const names = (sources: VideoSource[]) => new Intl.ListFormat(language, { type: 'conjunction' }).format(new Set(sources.map(({ label }) => label)));
   const { gone, noAnswer, left } = problem;
   return (
-    <li className={styles.healthRow}>
+    <li className={styles.ownerRow}>
       <div className={styles.healthText}>
         <Link to={videoPath(channelAddress, post.cid)} className={styles.healthTitle} dir='auto'>
           {getVideo(post)?.title || t('untitled_video')}
@@ -34,7 +34,7 @@ const ProblemRow = ({ post, problem, channelAddress, onEdit }: ProblemRowProps) 
         {left.length === 0 && <span className={ui.error}>{t('health_nothing_plays')}</span>}
         {gone.length > 0 && <span className={ui.hint}>{t('health_gone', { sources: names(gone) })}</span>}
         {noAnswer.length > 0 && <span className={ui.hint}>{t('health_no_answer', { sources: names(noAnswer) })}</span>}
-        {left.length === 1 && <span className={ui.hint}>{t('health_no_backup', { source: names(left) })}</span>}
+        {left.length === 1 && <span className={ui.hint}>{t('health_only_source', { source: names(left) })}</span>}
       </div>
       {own && (
         <button type='button' className={ui.secondary} aria-haspopup='dialog' onClick={() => onEdit(post)}>
@@ -55,11 +55,20 @@ export const ChannelHealth = ({ channelAddress, communities }: ChannelHealthProp
   const { t } = useFormat();
   const [editing, setEditing] = useState<Comment>();
   const { feed, hasMore, loadMore } = useFeed({ communities, sortType: 'new', postsPerPage: VIDEOS_AT_ONCE, filter: videoPostsFilter });
-  const videos = useMemo(() => feed.map((post) => ({ post, sources: getVideoSources(post) })), [feed]);
+  const { accountEdits } = useAccountEdits();
+  const videos = useMemo(
+    () =>
+      withOwnEdits(feed, accountEdits).map((post) => ({
+        post,
+        sources: getVideoSources(post),
+        linkUrl: post.link && parseVideoSource(post.link, { linkHtmlTagName: post.linkHtmlTagName })?.playUrl,
+      })),
+    [feed, accountEdits],
+  );
   const answers = useSourceHealth(useMemo(() => videos.flatMap(({ sources }) => sources), [videos]));
   const problems = videos
-    .flatMap(({ post, sources }) => {
-      const problem = getVideoProblem(sources, answers);
+    .flatMap(({ post, sources, linkUrl }) => {
+      const problem = getVideoProblem(sources, answers, linkUrl);
       return problem ? [{ post, problem }] : [];
     })
     .sort((a, b) => getUrgency(a.problem) - getUrgency(b.problem));
@@ -68,10 +77,10 @@ export const ChannelHealth = ({ channelAddress, communities }: ChannelHealthProp
   if (videos.length === 0) return null;
   const progress = checked < videos.length ? t('health_checking', { done: checked, total: videos.length }) : undefined;
   return (
-    <section className={styles.health} aria-label={t('health_title')}>
+    <section className={styles.ownerNote} aria-label={t('health_title')}>
       {problems.length > 0 ? (
         <details>
-          <summary className={styles.healthSummary}>{t('health_problems', { number: problems.length })}</summary>
+          <summary className={styles.ownerSummary}>{t('health_problems', { number: problems.length })}</summary>
           <ul className={styles.healthList}>
             {problems.map(({ post, problem }) => (
               <ProblemRow key={post.cid} post={post} problem={problem} channelAddress={channelAddress} onEdit={setEditing} />
@@ -79,7 +88,7 @@ export const ChannelHealth = ({ channelAddress, communities }: ChannelHealthProp
           </ul>
         </details>
       ) : (
-        !progress && <p className={styles.healthSummary}>{t('health_fine')}</p>
+        !progress && <p className={styles.ownerSummary}>{t('health_fine')}</p>
       )}
       <p className={ui.hint} role='status'>
         {progress ?? t('health_private')}

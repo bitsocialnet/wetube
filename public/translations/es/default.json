@@ -386,10 +386,10 @@
   "health_fine": "No se encontraron enlaces caídos. Cada vídeo tiene al menos dos fuentes.",
   "health_gone": "Eliminado o privado: {{sources}}",
   "health_no_answer": "Sin respuesta: {{sources}}",
-  "health_no_backup": "Sin respaldo para {{source}}",
   "health_nothing_plays": "No funciona ninguna fuente",
   "health_older": "Comprobar vídeos anteriores",
   "health_private": "Solo tú puedes ver esto.",
   "health_problems": "Vídeos con un enlace caído o una sola fuente: {{number}}",
-  "health_title": "Comprobación de fuentes"
+  "health_title": "Comprobación de fuentes",
+  "health_only_source": "Única fuente: {{source}}"
 }

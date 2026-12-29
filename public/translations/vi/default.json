@@ -386,10 +386,10 @@
   "health_fine": "Không tìm thấy liên kết hỏng. Mỗi video có ít nhất hai nguồn.",
   "health_gone": "Đã bị xóa hoặc riêng tư: {{sources}}",
   "health_no_answer": "Không phản hồi: {{sources}}",
-  "health_no_backup": "Không có nguồn dự phòng cho {{source}}",
   "health_nothing_plays": "Không nguồn nào hoạt động",
   "health_older": "Kiểm tra video cũ hơn",
   "health_private": "Chỉ bạn thấy mục này.",
   "health_problems": "Video có liên kết hỏng hoặc chỉ có một nguồn: {{number}}",
-  "health_title": "Kiểm tra nguồn"
+  "health_title": "Kiểm tra nguồn",
+  "health_only_source": "Nguồn duy nhất: {{source}}"
 }

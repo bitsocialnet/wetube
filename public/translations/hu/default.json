@@ -386,10 +386,10 @@
   "health_fine": "Nincs halott hivatkozás. Minden videónak legalább két forrása van.",
   "health_gone": "Eltávolítva vagy privát: {{sources}}",
   "health_no_answer": "Nem válaszol: {{sources}}",
-  "health_no_backup": "Nincs tartalék ehhez: {{source}}",
   "health_nothing_plays": "Egyik forrás sem működik",
   "health_older": "Régebbi videók ellenőrzése",
   "health_private": "Ezt csak te látod.",
   "health_problems": "Halott hivatkozású vagy egyetlen forrású videók: {{number}}",
-  "health_title": "Források ellenőrzése"
+  "health_title": "Források ellenőrzése",
+  "health_only_source": "Egyetlen forrás: {{source}}"
 }

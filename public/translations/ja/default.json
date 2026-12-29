@@ -386,10 +386,10 @@
   "health_fine": "リンク切れは見つかりませんでした。すべての動画に 2 つ以上のソースがあります。",
   "health_gone": "削除済みまたは非公開: {{sources}}",
   "health_no_answer": "応答なし: {{sources}}",
-  "health_no_backup": "{{source}} の予備がありません",
   "health_nothing_plays": "再生できるソースがありません",
   "health_older": "以前の動画を確認",
   "health_private": "これはあなただけに表示されます。",
   "health_problems": "リンク切れ、またはソースが 1 つだけの動画: {{number}}",
-  "health_title": "ソースの確認"
+  "health_title": "ソースの確認",
+  "health_only_source": "唯一のソース: {{source}}"
 }

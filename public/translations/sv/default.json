@@ -386,10 +386,10 @@
   "health_fine": "Inga döda länkar hittades. Varje video har minst två källor.",
   "health_gone": "Borttagen eller privat: {{sources}}",
   "health_no_answer": "Inget svar: {{sources}}",
-  "health_no_backup": "Ingen reserv för {{source}}",
   "health_nothing_plays": "Ingen källa fungerar",
   "health_older": "Kontrollera äldre videor",
   "health_private": "Bara du kan se detta.",
   "health_problems": "Videor med en död länk eller bara en källa: {{number}}",
-  "health_title": "Källkontroll"
+  "health_title": "Källkontroll",
+  "health_only_source": "Enda källan: {{source}}"
 }

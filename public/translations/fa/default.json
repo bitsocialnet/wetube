@@ -386,10 +386,10 @@
   "health_fine": "پیوند خرابی پیدا نشد. هر ویدیو دست‌کم دو منبع دارد.",
   "health_gone": "حذف‌شده یا خصوصی: {{sources}}",
   "health_no_answer": "بدون پاسخ: {{sources}}",
-  "health_no_backup": "بدون پشتیبان برای {{source}}",
   "health_nothing_plays": "هیچ منبعی کار نمی‌کند",
   "health_older": "بررسی ویدیوهای قدیمی‌تر",
   "health_private": "فقط شما این را می‌بینید.",
   "health_problems": "ویدیوهای دارای پیوند خراب یا فقط یک منبع: {{number}}",
-  "health_title": "بررسی منابع"
+  "health_title": "بررسی منابع",
+  "health_only_source": "تنها منبع: {{source}}"
 }

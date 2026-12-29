@@ -386,10 +386,10 @@
   "health_fine": "बंद लिंक आढळले नाहीत. प्रत्येक व्हिडिओला किमान दोन स्रोत आहेत.",
   "health_gone": "काढलेला किंवा खाजगी: {{sources}}",
   "health_no_answer": "प्रतिसाद नाही: {{sources}}",
-  "health_no_backup": "{{source}} साठी बॅकअप नाही",
   "health_nothing_plays": "एकही स्रोत चालत नाही",
   "health_older": "जुने व्हिडिओ तपासा",
   "health_private": "हे फक्त तुम्हालाच दिसते.",
   "health_problems": "बंद लिंक किंवा फक्त एकच स्रोत असलेले व्हिडिओ: {{number}}",
-  "health_title": "स्रोत तपासणी"
+  "health_title": "स्रोत तपासणी",
+  "health_only_source": "एकमेव स्रोत: {{source}}"
 }

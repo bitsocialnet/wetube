@@ -386,10 +386,10 @@
   "health_fine": "未发现失效链接。每个视频至少有两个来源。",
   "health_gone": "已移除或设为私享：{{sources}}",
   "health_no_answer": "无响应：{{sources}}",
-  "health_no_backup": "{{source}} 没有备用来源",
   "health_nothing_plays": "没有可用的来源",
   "health_older": "检查更早的视频",
   "health_private": "仅你可见。",
   "health_problems": "有失效链接或只有一个来源的视频：{{number}}",
-  "health_title": "来源检查"
+  "health_title": "来源检查",
+  "health_only_source": "唯一来源：{{source}}"
 }

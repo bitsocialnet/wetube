@@ -386,10 +386,10 @@
   "health_fine": "Nebyly nalezeny žádné nefunkční odkazy. Každé video má alespoň dva zdroje.",
   "health_gone": "Odstraněno nebo soukromé: {{sources}}",
   "health_no_answer": "Neodpovídá: {{sources}}",
-  "health_no_backup": "Bez zálohy pro {{source}}",
   "health_nothing_plays": "Žádný zdroj nefunguje",
   "health_older": "Zkontrolovat starší videa",
   "health_private": "Vidíte to jen vy.",
   "health_problems": "Videa s nefunkčním odkazem nebo jen jedním zdrojem: {{number}}",
-  "health_title": "Kontrola zdrojů"
+  "health_title": "Kontrola zdrojů",
+  "health_only_source": "Jediný zdroj: {{source}}"
 }

@@ -386,10 +386,10 @@
   "health_fine": "Aucun lien mort trouvé. Chaque vidéo a au moins deux sources.",
   "health_gone": "Supprimée ou privée : {{sources}}",
   "health_no_answer": "Pas de réponse : {{sources}}",
-  "health_no_backup": "Aucune source de secours pour {{source}}",
   "health_nothing_plays": "Aucune source ne fonctionne",
   "health_older": "Vérifier les vidéos plus anciennes",
   "health_private": "Vous seul pouvez voir ceci.",
   "health_problems": "Vidéos avec un lien mort ou une seule source : {{number}}",
-  "health_title": "Vérification des sources"
+  "health_title": "Vérification des sources",
+  "health_only_source": "Seule source : {{source}}"
 }

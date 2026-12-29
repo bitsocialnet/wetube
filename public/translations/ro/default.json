@@ -386,10 +386,10 @@
   "health_fine": "Nu s-au găsit linkuri nefuncționale. Fiecare videoclip are cel puțin două surse.",
   "health_gone": "Eliminat sau privat: {{sources}}",
   "health_no_answer": "Niciun răspuns: {{sources}}",
-  "health_no_backup": "Nicio rezervă pentru {{source}}",
   "health_nothing_plays": "Nicio sursă nu funcționează",
   "health_older": "Verifică videoclipurile mai vechi",
   "health_private": "Doar tu poți vedea asta.",
   "health_problems": "Videoclipuri cu un link nefuncțional sau o singură sursă: {{number}}",
-  "health_title": "Verificarea surselor"
+  "health_title": "Verificarea surselor",
+  "health_only_source": "Singura sursă: {{source}}"
 }

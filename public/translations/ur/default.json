@@ -386,10 +386,10 @@
   "health_fine": "کوئی ناکارہ لنک نہیں ملا۔ ہر ویڈیو کے کم از کم دو ذرائع ہیں۔",
   "health_gone": "ہٹائی گئی یا نجی: {{sources}}",
   "health_no_answer": "کوئی جواب نہیں: {{sources}}",
-  "health_no_backup": "{{source}} کا کوئی بیک اپ نہیں",
   "health_nothing_plays": "کوئی ذریعہ کام نہیں کر رہا",
   "health_older": "پرانی ویڈیوز جانچیں",
   "health_private": "یہ صرف آپ کو نظر آتا ہے۔",
   "health_problems": "ناکارہ لنک یا صرف ایک ذریعے والی ویڈیوز: {{number}}",
-  "health_title": "ذرائع کی جانچ"
+  "health_title": "ذرائع کی جانچ",
+  "health_only_source": "واحد ذریعہ: {{source}}"
 }

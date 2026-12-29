@@ -386,10 +386,10 @@
   "health_fine": "Nenhum link quebrado encontrado. Cada vídeo tem pelo menos duas fontes.",
   "health_gone": "Removido ou privado: {{sources}}",
   "health_no_answer": "Sem resposta: {{sources}}",
-  "health_no_backup": "Sem reserva para {{source}}",
   "health_nothing_plays": "Nenhuma fonte funciona",
   "health_older": "Verificar vídeos mais antigos",
   "health_private": "Só você pode ver isto.",
   "health_problems": "Vídeos com um link quebrado ou só uma fonte: {{number}}",
-  "health_title": "Verificação das fontes"
+  "health_title": "Verificação das fontes",
+  "health_only_source": "Única fonte: {{source}}"
 }

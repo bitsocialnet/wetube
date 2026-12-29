@@ -386,10 +386,10 @@
   "health_fine": "Walang nakitang patay na link. May hindi bababa sa dalawang pinagmulan ang bawat video.",
   "health_gone": "Inalis o pribado: {{sources}}",
   "health_no_answer": "Walang tugon: {{sources}}",
-  "health_no_backup": "Walang backup para sa {{source}}",
   "health_nothing_plays": "Walang gumaganang pinagmulan",
   "health_older": "Suriin ang mga mas lumang video",
   "health_private": "Ikaw lang ang nakakakita nito.",
   "health_problems": "Mga video na may patay na link o iisa lang ang pinagmulan: {{number}}",
-  "health_title": "Pagsusuri ng mga pinagmulan"
+  "health_title": "Pagsusuri ng mga pinagmulan",
+  "health_only_source": "Tanging pinagmulan: {{source}}"
 }

@@ -386,10 +386,10 @@
   "health_fine": "పని చేయని లింక్‌లు కనిపించలేదు. ప్రతి వీడియోకు కనీసం రెండు మూలాలు ఉన్నాయి.",
   "health_gone": "తీసివేయబడింది లేదా ప్రైవేట్: {{sources}}",
   "health_no_answer": "స్పందన లేదు: {{sources}}",
-  "health_no_backup": "{{source}} కు బ్యాకప్ లేదు",
   "health_nothing_plays": "ఏ మూలమూ పని చేయడం లేదు",
   "health_older": "పాత వీడియోలను తనిఖీ చేయండి",
   "health_private": "ఇది మీకు మాత్రమే కనిపిస్తుంది.",
   "health_problems": "పని చేయని లింక్ లేదా ఒకే మూలం ఉన్న వీడియోలు: {{number}}",
-  "health_title": "మూలాల తనిఖీ"
+  "health_title": "మూలాల తనిఖీ",
+  "health_only_source": "ఏకైక మూలం: {{source}}"
 }

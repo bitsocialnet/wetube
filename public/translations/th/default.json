@@ -386,10 +386,10 @@
   "health_fine": "ไม่พบลิงก์เสีย ทุกวิดีโอมีแหล่งที่มาอย่างน้อยสองแห่ง",
   "health_gone": "ถูกลบหรือเป็นส่วนตัว: {{sources}}",
   "health_no_answer": "ไม่ตอบสนอง: {{sources}}",
-  "health_no_backup": "ไม่มีแหล่งสำรองสำหรับ {{source}}",
   "health_nothing_plays": "ไม่มีแหล่งที่มาที่ใช้งานได้",
   "health_older": "ตรวจสอบวิดีโอเก่า",
   "health_private": "มีเพียงคุณที่เห็นสิ่งนี้",
   "health_problems": "วิดีโอที่มีลิงก์เสียหรือมีแหล่งที่มาเดียว: {{number}}",
-  "health_title": "การตรวจสอบแหล่งที่มา"
+  "health_title": "การตรวจสอบแหล่งที่มา",
+  "health_only_source": "แหล่งที่มาเดียว: {{source}}"
 }

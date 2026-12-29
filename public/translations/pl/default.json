@@ -386,10 +386,10 @@
   "health_fine": "Nie znaleziono martwych linków. Każdy film ma co najmniej dwa źródła.",
   "health_gone": "Usunięty lub prywatny: {{sources}}",
   "health_no_answer": "Brak odpowiedzi: {{sources}}",
-  "health_no_backup": "Brak źródła zapasowego dla {{source}}",
   "health_nothing_plays": "Żadne źródło nie działa",
   "health_older": "Sprawdź starsze filmy",
   "health_private": "Tylko Ty to widzisz.",
   "health_problems": "Filmy z martwym linkiem lub tylko jednym źródłem: {{number}}",
-  "health_title": "Sprawdzanie źródeł"
+  "health_title": "Sprawdzanie źródeł",
+  "health_only_source": "Jedyne źródło: {{source}}"
 }

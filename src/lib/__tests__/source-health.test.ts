@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { checkSource, getUrgency, getVideoProblem, type SourceHealth } from '../source-health';
+import { checkSource, getUrgency, getVideoProblem, withOwnEdits, type SourceHealth } from '../source-health';
 import { parseVideoSource, type VideoSource } from '../video-sources';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -48,12 +48,15 @@ describe('getVideoProblem', () => {
     expect(getVideoProblem([youtube], {})).toEqual({ gone: [], noAnswer: [], left: [youtube] });
   });
 
-  it('reports a dead source even when others are left', () => {
-    expect(getVideoProblem([youtube, vimeo, file], answers([youtube, 'gone'], [vimeo, 'works'], [file, 'works']))).toEqual({
-      gone: [youtube],
-      noAnswer: [],
-      left: [vimeo, file],
-    });
+  it('reports a dead mirror even when others are left', () => {
+    const health = answers([youtube, 'works'], [vimeo, 'gone'], [file, 'works']);
+    expect(getVideoProblem([youtube, vimeo, file], health, youtube.playUrl)).toEqual({ gone: [vimeo], noAnswer: [], left: [youtube, file] });
+  });
+
+  it('reports a dead post link, which cannot change, only until two mirrors play', () => {
+    const health = answers([youtube, 'gone'], [vimeo, 'works'], [file, 'works']);
+    expect(getVideoProblem([youtube, file], health, youtube.playUrl)).toEqual({ gone: [youtube], noAnswer: [], left: [file] });
+    expect(getVideoProblem([youtube, vimeo, file], health, youtube.playUrl)).toBeUndefined();
   });
 
   it('puts videos with nothing left first and those that only lack a backup last', () => {
@@ -61,5 +64,25 @@ describe('getVideoProblem', () => {
     const broken = getVideoProblem([youtube, file], answers([youtube, 'gone'], [file, 'works']));
     const dead = getVideoProblem([youtube, file], answers([youtube, 'gone'], [file, 'no-answer']));
     expect([single, broken, dead].map((problem) => problem && getUrgency(problem))).toEqual([2, 1, 0]);
+  });
+});
+
+describe('withOwnEdits', () => {
+  const posts = [
+    { cid: 'a', content: 'listed', edit: { timestamp: 20 } },
+    { cid: 'b', content: 'listed' },
+  ];
+
+  it('shows the latest change the list does not have yet', () => {
+    const edits = [
+      { commentCid: 'b', timestamp: 31, content: 'second' },
+      { commentCid: 'b', timestamp: 30, content: 'first' },
+      { commentCid: 'b', timestamp: 32 },
+    ];
+    expect(withOwnEdits(posts, edits).map(({ content }) => content)).toEqual(['listed', 'second']);
+  });
+
+  it('keeps what the channel lists once it is as new', () => {
+    expect(withOwnEdits(posts, [{ commentCid: 'a', timestamp: 20, content: 'mine' }])).toEqual(posts);
   });
 });

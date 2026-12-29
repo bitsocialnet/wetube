@@ -386,10 +386,10 @@
   "health_fine": "No dead links found. Every video has at least two sources.",
   "health_gone": "Removed or private: {{sources}}",
   "health_no_answer": "No answer: {{sources}}",
-  "health_no_backup": "No backup for {{source}}",
   "health_nothing_plays": "No source works",
   "health_older": "Check older videos",
   "health_private": "Only you can see this.",
   "health_problems": "Videos with a dead link or only one source: {{number}}",
-  "health_title": "Source check"
+  "health_title": "Source check",
+  "health_only_source": "Only source: {{source}}"
 }

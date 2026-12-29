@@ -386,10 +386,10 @@
   "health_fine": "Ölü bağlantı bulunamadı. Her videonun en az iki kaynağı var.",
   "health_gone": "Kaldırılmış veya gizli: {{sources}}",
   "health_no_answer": "Yanıt yok: {{sources}}",
-  "health_no_backup": "{{source}} için yedek yok",
   "health_nothing_plays": "Çalışan kaynak yok",
   "health_older": "Daha eski videoları denetle",
   "health_private": "Bunu yalnızca sen görebilirsin.",
   "health_problems": "Ölü bağlantısı olan veya tek kaynaklı videolar: {{number}}",
-  "health_title": "Kaynak denetimi"
+  "health_title": "Kaynak denetimi",
+  "health_only_source": "Tek kaynak: {{source}}"
 }

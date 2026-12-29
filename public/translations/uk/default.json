@@ -386,10 +386,10 @@
   "health_fine": "Непрацюючих посилань не знайдено. Кожне відео має щонайменше два джерела.",
   "health_gone": "Видалено або приватне: {{sources}}",
   "health_no_answer": "Немає відповіді: {{sources}}",
-  "health_no_backup": "Немає запасного джерела для {{source}}",
   "health_nothing_plays": "Жодне джерело не працює",
   "health_older": "Перевірити старіші відео",
   "health_private": "Це бачите лише ви.",
   "health_problems": "Відео з непрацюючим посиланням або лише одним джерелом: {{number}}",
-  "health_title": "Перевірка джерел"
+  "health_title": "Перевірка джерел",
+  "health_only_source": "Єдине джерело: {{source}}"
 }

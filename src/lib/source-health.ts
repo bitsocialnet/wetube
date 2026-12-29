@@ -1,11 +1,11 @@
 import { askHost } from './source-availability';
-import type { VideoSource } from './video-sources';
+import type { VideoComment, VideoSource } from './video-sources';
 
 /** 'gone': the host says the video was removed or made private. 'unknown': the host has no way to ask, or did not say. */
 export type SourceHealth = 'works' | 'gone' | 'no-answer' | 'unknown';
 
-// As long as the player waits for a file (file-player.tsx).
-const FILE_TIMEOUT_MS = 10_000;
+// Longer than the player waits: nobody is watching, and a slow host must not be reported as a dead one.
+const FILE_TIMEOUT_MS = 30_000;
 
 // Loads only the start of the file. A media element, unlike fetch, may read from a host that does not allow other sites.
 const opensFile = (url: string) =>
@@ -39,6 +39,21 @@ export const checkSource = async (source: VideoSource): Promise<SourceHealth> =>
   return answer === 'unreachable' ? 'no-answer' : 'unknown';
 };
 
+interface OwnEdit {
+  commentCid?: string;
+  timestamp?: number;
+  content?: string;
+}
+
+/** The posts with the account's own changes to their mirrors, which a channel's list shows only after its next update. */
+export const withOwnEdits = <T extends VideoComment>(posts: T[], edits: OwnEdit[]): T[] =>
+  posts.map((post) => {
+    const listed = (post.edit as { timestamp?: number } | undefined)?.timestamp ?? 0;
+    const newer = edits.filter(({ commentCid, content, timestamp = 0 }) => commentCid === post.cid && content !== undefined && timestamp > listed);
+    const latest = newer.toSorted((a, b) => (a.timestamp ?? 0) - (b.timestamp ?? 0)).at(-1);
+    return latest ? { ...post, content: latest.content } : post;
+  });
+
 export interface VideoHealth {
   gone: VideoSource[];
   noAnswer: VideoSource[];
@@ -46,13 +61,17 @@ export interface VideoHealth {
   left: VideoSource[];
 }
 
-/** What is wrong with a video's sources, or undefined when none is known to be dead and there is more than one. */
-export const getVideoProblem = (sources: VideoSource[], answers: Readonly<Record<string, SourceHealth>>): VideoHealth | undefined => {
+/**
+ * What the owner should fix in a video's sources, or undefined when there is nothing: more than one is left, and no
+ * mirror is dead. A dead post link doesn't count while others play, because a link can't change after publishing.
+ */
+export const getVideoProblem = (sources: VideoSource[], answers: Readonly<Record<string, SourceHealth>>, postLinkUrl?: string): VideoHealth | undefined => {
   const withHealth = (health: SourceHealth) => sources.filter(({ playUrl }) => answers[playUrl] === health);
   const gone = withHealth('gone');
   const noAnswer = withHealth('no-answer');
   const left = sources.filter((source) => !gone.includes(source) && !noAnswer.includes(source));
-  return left.length < sources.length || left.length < 2 ? { gone, noAnswer, left } : undefined;
+  const deadMirror = [...gone, ...noAnswer].some(({ playUrl }) => playUrl !== postLinkUrl);
+  return deadMirror || left.length < 2 ? { gone, noAnswer, left } : undefined;
 };
 
 /** Sorts the most urgent first: nothing left to play, then a dead source, then a single one. */

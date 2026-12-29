@@ -386,10 +386,10 @@
   "health_fine": "Kuolleita linkkejä ei löytynyt. Jokaisella videolla on vähintään kaksi lähdettä.",
   "health_gone": "Poistettu tai yksityinen: {{sources}}",
   "health_no_answer": "Ei vastausta: {{sources}}",
-  "health_no_backup": "Ei varalähdettä: {{source}}",
   "health_nothing_plays": "Mikään lähde ei toimi",
   "health_older": "Tarkista vanhemmat videot",
   "health_private": "Vain sinä näet tämän.",
   "health_problems": "Videot, joissa on kuollut linkki tai vain yksi lähde: {{number}}",
-  "health_title": "Lähteiden tarkistus"
+  "health_title": "Lähteiden tarkistus",
+  "health_only_source": "Ainoa lähde: {{source}}"
 }

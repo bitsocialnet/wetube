@@ -386,10 +386,10 @@
   "health_fine": "Keine toten Links gefunden. Jedes Video hat mindestens zwei Quellen.",
   "health_gone": "Entfernt oder privat: {{sources}}",
   "health_no_answer": "Keine Antwort: {{sources}}",
-  "health_no_backup": "Kein Ersatz für {{source}}",
   "health_nothing_plays": "Keine Quelle funktioniert",
   "health_older": "Ältere Videos prüfen",
   "health_private": "Nur du siehst das.",
   "health_problems": "Videos mit totem Link oder nur einer Quelle: {{number}}",
-  "health_title": "Quellenprüfung"
+  "health_title": "Quellenprüfung",
+  "health_only_source": "Einzige Quelle: {{source}}"
 }

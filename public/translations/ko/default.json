@@ -386,10 +386,10 @@
   "health_fine": "끊어진 링크가 없습니다. 모든 동영상에 소스가 두 개 이상 있습니다.",
   "health_gone": "삭제되었거나 비공개: {{sources}}",
   "health_no_answer": "응답 없음: {{sources}}",
-  "health_no_backup": "{{source}}의 백업 없음",
   "health_nothing_plays": "작동하는 소스가 없습니다",
   "health_older": "이전 동영상 확인",
   "health_private": "나에게만 표시됩니다.",
   "health_problems": "끊어진 링크가 있거나 소스가 하나뿐인 동영상: {{number}}",
-  "health_title": "소스 확인"
+  "health_title": "소스 확인",
+  "health_only_source": "유일한 소스: {{source}}"
 }

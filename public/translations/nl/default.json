@@ -386,10 +386,10 @@
   "health_fine": "Geen dode links gevonden. Elke video heeft minstens twee bronnen.",
   "health_gone": "Verwijderd of privé: {{sources}}",
   "health_no_answer": "Geen antwoord: {{sources}}",
-  "health_no_backup": "Geen reserve voor {{source}}",
   "health_nothing_plays": "Geen enkele bron werkt",
   "health_older": "Oudere video's controleren",
   "health_private": "Alleen jij kunt dit zien.",
   "health_problems": "Video's met een dode link of maar één bron: {{number}}",
-  "health_title": "Broncontrole"
+  "health_title": "Broncontrole",
+  "health_only_source": "Enige bron: {{source}}"
 }

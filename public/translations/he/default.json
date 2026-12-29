@@ -386,10 +386,10 @@
   "health_fine": "לא נמצאו קישורים שבורים. לכל סרטון יש לפחות שני מקורות.",
   "health_gone": "הוסר או פרטי: {{sources}}",
   "health_no_answer": "אין תגובה: {{sources}}",
-  "health_no_backup": "אין גיבוי ל-{{source}}",
   "health_nothing_plays": "אף מקור לא פועל",
   "health_older": "בדיקת סרטונים ישנים יותר",
   "health_private": "רק לך זה מוצג.",
   "health_problems": "סרטונים עם קישור שבור או מקור אחד בלבד: {{number}}",
-  "health_title": "בדיקת מקורות"
+  "health_title": "בדיקת מקורות",
+  "health_only_source": "המקור היחיד: {{source}}"
 }
