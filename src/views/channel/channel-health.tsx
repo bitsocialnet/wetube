@@ -8,7 +8,7 @@ import { useListFilter } from '../../hooks/use-list-filter';
 import { useSourceHealth } from '../../hooks/use-source-health';
 import { videoPath } from '../../lib/channels';
 import { getUrgency, getVideoProblem, withOwnEdits, type VideoHealth } from '../../lib/source-health';
-import { getVideo, getVideoSources, parseVideoSource, videoPostsFilter, type VideoSource } from '../../lib/video-sources';
+import { getVideo, getVideoSources, isPlayableVideoPost, parseVideoSource, videoPostsFilter, type VideoSource } from '../../lib/video-sources';
 import styles from './channel.module.css';
 
 // Checked without being asked. The owner can go on to the older ones.
@@ -60,11 +60,13 @@ export const ChannelHealth = ({ channelAddress, communities }: ChannelHealthProp
   const { accountEdits } = useAccountEdits();
   const videos = useMemo(
     () =>
-      withOwnEdits(feed, accountEdits).map((post) => ({
-        post,
-        sources: getVideoSources(post),
-        linkUrl: post.link && parseVideoSource(post.link, { linkHtmlTagName: post.linkHtmlTagName })?.playUrl,
-      })),
+      withOwnEdits(feed, accountEdits)
+        .filter(isPlayableVideoPost)
+        .map((post) => ({
+          post,
+          sources: getVideoSources(post),
+          linkUrl: post.link && parseVideoSource(post.link, { linkHtmlTagName: post.linkHtmlTagName })?.playUrl,
+        })),
     [feed, accountEdits],
   );
   const answers = useSourceHealth(useMemo(() => videos.flatMap(({ sources }) => sources), [videos]));

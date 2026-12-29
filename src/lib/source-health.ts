@@ -54,6 +54,8 @@ interface OwnEdit {
   timestamp?: number;
   content?: string;
   nsfw?: boolean;
+  deleted?: boolean;
+  commentModeration?: { removed?: boolean };
 }
 
 /** The posts with the account's own changes, which a channel's list shows only after its next update. */
@@ -63,7 +65,10 @@ export const withOwnEdits = <T extends VideoComment>(posts: T[], edits: OwnEdit[
     return edits
       .filter(({ commentCid, timestamp = 0 }) => commentCid === post.cid && timestamp > listed)
       .toSorted((a, b) => (a.timestamp ?? 0) - (b.timestamp ?? 0))
-      .reduce((current, { content, nsfw }) => ({ ...current, ...(content !== undefined && { content }), ...(nsfw !== undefined && { nsfw }) }), post);
+      .reduce((current, { content, nsfw, deleted, commentModeration }) => {
+        const changes = Object.entries({ content, nsfw, deleted, removed: commentModeration?.removed }).filter(([, value]) => value !== undefined);
+        return { ...current, ...Object.fromEntries(changes) };
+      }, post);
   });
 
 export interface VideoHealth {

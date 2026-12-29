@@ -112,6 +112,13 @@ describe('withOwnEdits', () => {
     expect(withOwnEdits(posts, edits)[1]).toEqual({ cid: 'b', content: 'newer', nsfw: true });
   });
 
+  it.each([
+    ['deleted', { deleted: true }],
+    ['removed', { commentModeration: { removed: true } }],
+  ])('marks a video the account just %s', (mark, edit) => {
+    expect(withOwnEdits(posts, [{ commentCid: 'b', timestamp: 30, ...edit }])[1]).toEqual({ cid: 'b', content: 'listed', [mark]: true });
+  });
+
   it('keeps what the channel lists once it is as new', () => {
     expect(withOwnEdits(posts, [{ commentCid: 'a', timestamp: 20, content: 'mine' }])).toEqual(posts);
   });
