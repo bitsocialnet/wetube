@@ -31,7 +31,7 @@ In this example, choose **archive.org · 4 sources** under the title to switch h
 
 ## Browse the preview
 
-Each channel is a Bitsocial community. Pick **Open Movies** on the home page or type a community address into search. Choose **Filters** → **Mirrored (2+ sources)** to find videos with a backup.
+The preview runs at [wetube.me](https://wetube.me). Each channel is a Bitsocial community. Pick **Open Movies** on the home page or type a community address into search. Choose **Filters** → **Mirrored (2+ sources)** to find videos with a backup.
 
 ![The WeTube home feed with the Open Movies channel selected: five Blender films, with a source count under each video.](docs/readme/feed.webp)
 
