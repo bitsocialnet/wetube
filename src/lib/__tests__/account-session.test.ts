@@ -116,6 +116,22 @@ describe('logIn', () => {
     expect(Object.keys(getAccessByAddress())).toEqual(['address of restored']);
   });
 
+  it('ends the sessions it replaces, and no other', async () => {
+    const email = 'viewer@example.com';
+    setAccess('address of restored', { service, email, token: 'replaced' });
+    setAccess('earlier', { service, email, token: 'earlier' });
+    setAccess('someone else', { service, email: 'other@example.com', token: 'kept' });
+    await logIn(viewer, { ...form, acceptedAddress: 'address of restored' });
+    expect(forge.logOutOnForge.mock.calls).toEqual([
+      [service, 'replaced'],
+      [service, 'earlier'],
+    ]);
+    expect(getAccessByAddress()).toEqual({
+      'address of restored': { service, email, token: 'token' },
+      'someone else': { service, email: 'other@example.com', token: 'kept' },
+    });
+  });
+
   it('ends the session when the account cannot be saved', async () => {
     hooks.importAccount.mockRejectedValue(new Error('failed with the key: restored'));
     const refused = await logIn(viewer, form).catch((error: unknown) => error);

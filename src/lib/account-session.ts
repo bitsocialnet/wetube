@@ -26,10 +26,15 @@ const revoke = (service: AccountService, token: string) => logOutOnForge(service
 /** The address of an account's key. Its author address can be a name. */
 export const getKeyAddress = (account: Account): string => account.signer?.address ?? account.author?.address ?? '';
 
-/** Remembers a login. Any other key this browser noted for the email no longer belongs to it. */
+/**
+ * Remembers a login. Any other key this browser noted for the email no longer belongs to it. Sessions this replaces
+ * end at the service too, because nothing here could end them later.
+ */
 const saveLogin = (address: string, login: { service: AccountService; email: string; token: string }) => {
-  for (const [other, { service, email, local }] of Object.entries(getAccessByAddress())) {
-    if (other !== address && service?.host === login.service.host && email === login.email) setAccess(other, local && { local });
+  for (const [other, { service, email, token, local }] of Object.entries(getAccessByAddress())) {
+    if (other !== address && (service?.host !== login.service.host || email !== login.email)) continue;
+    if (service && token && token !== login.token) void revoke(service, token);
+    if (other !== address) setAccess(other, local && { local });
   }
   setAccess(address, login);
 };
