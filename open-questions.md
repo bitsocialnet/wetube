@@ -41,7 +41,7 @@ What is decided is in [moderation.md](moderation.md). Remaining:
 
 - **Decided 2026-12-28:** an import pairs videos by title and the creator confirms the list. No content check.
 - Do clients verify that different sources contain the *same* video (e.g. a content hash the embeds should match), or is the owner trusted since it's their channel?
-- How do clients report dead sources back to the owner without a central telemetry service? (Detection is decided: the client checks YouTube, Vimeo and PeerTube sources against the host's oEmbed or API, and listens to YouTube's own errors.) The owner's own browser could check their channel when they visit it, with no telemetry at all.
+- **Decided 2026-12-29:** viewers report nothing. The owner's own browser checks their channel's sources when they visit it, against the host's oEmbed or API, or by opening the file. Remaining: an owner who doesn't visit hears nothing, and Odysee and other hosts that can't be asked stay unchecked.
 - Can viewers propose mirror sources for a video (owner-approved), so the community helps keep videos alive?
 
 ## Likes, Dislikes, and Rankings

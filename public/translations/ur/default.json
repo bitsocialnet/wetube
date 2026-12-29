@@ -416,5 +416,15 @@
   "sign_up": "سائن اپ",
   "signing_up": "آپ کا اکاؤنٹ بنایا جا رہا ہے…",
   "too_many_attempts": "بہت زیادہ کوششیں ہو چکی ہیں۔ چند منٹ انتظار کریں اور دوبارہ کوشش کریں۔",
-  "verification_code": "ای میل کا تصدیقی کوڈ"
+  "verification_code": "ای میل کا تصدیقی کوڈ",
+  "health_checking": "آپ کی ویڈیوز جانچی جا رہی ہیں: {{total}} میں سے {{done}}",
+  "health_fine": "ٹھیک کرنے کو کچھ نہیں۔ جانچی گئی ہر ویڈیو کے کم از کم دو ذرائع ہیں۔",
+  "health_gone": "ہٹائی گئی یا نجی: {{sources}}",
+  "health_no_answer": "کوئی جواب نہیں: {{sources}}",
+  "health_nothing_plays": "کوئی کام کرنے والا ذریعہ نہیں ملا",
+  "health_older": "پرانی ویڈیوز جانچیں",
+  "health_private": "یہ صرف آپ کو نظر آتا ہے۔",
+  "health_problems": "لنک کے مسئلے یا صرف ایک ذریعے والی ویڈیوز: {{number}}",
+  "health_title": "ذرائع کی جانچ",
+  "health_only_source": "واحد ذریعہ: {{source}}"
 }

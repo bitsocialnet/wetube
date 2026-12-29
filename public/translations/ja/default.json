@@ -416,5 +416,15 @@
   "sign_up": "新規登録",
   "signing_up": "アカウントを作成中…",
   "too_many_attempts": "試行回数が多すぎます。数分待ってからもう一度お試しください。",
-  "verification_code": "メール認証コード"
+  "verification_code": "メール認証コード",
+  "health_checking": "動画を確認しています: {{done}} / {{total}}",
+  "health_fine": "修正が必要なものはありません。確認したすべての動画に 2 つ以上のソースがあります。",
+  "health_gone": "削除済みまたは非公開: {{sources}}",
+  "health_no_answer": "応答なし: {{sources}}",
+  "health_nothing_plays": "再生できるソースが見つかりませんでした",
+  "health_older": "以前の動画を確認",
+  "health_private": "これはあなただけに表示されます。",
+  "health_problems": "リンクに問題がある、またはソースが 1 つだけの動画: {{number}}",
+  "health_title": "ソースの確認",
+  "health_only_source": "唯一のソース: {{source}}"
 }

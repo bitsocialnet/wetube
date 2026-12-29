@@ -416,5 +416,15 @@
   "sign_up": "הרשמה",
   "signing_up": "יוצרים את החשבון שלך…",
   "too_many_attempts": "יותר מדי ניסיונות. יש להמתין כמה דקות ולנסות שוב.",
-  "verification_code": "קוד אימות בדוא״ל"
+  "verification_code": "קוד אימות בדוא״ל",
+  "health_checking": "בודק את הסרטונים שלך: {{done}} מתוך {{total}}",
+  "health_fine": "אין מה לתקן. לכל סרטון שנבדק יש לפחות שני מקורות.",
+  "health_gone": "הוסר או פרטי: {{sources}}",
+  "health_no_answer": "אין תגובה: {{sources}}",
+  "health_nothing_plays": "לא נמצא מקור פעיל",
+  "health_older": "בדיקת סרטונים ישנים יותר",
+  "health_private": "רק לך זה מוצג.",
+  "health_problems": "סרטונים עם בעיה בקישור או מקור אחד בלבד: {{number}}",
+  "health_title": "בדיקת מקורות",
+  "health_only_source": "המקור היחיד: {{source}}"
 }

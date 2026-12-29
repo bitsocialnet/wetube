@@ -416,5 +416,15 @@
   "sign_up": "Zarejestruj się",
   "signing_up": "Tworzenie konta…",
   "too_many_attempts": "Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.",
-  "verification_code": "Kod weryfikacyjny z wiadomości e-mail"
+  "verification_code": "Kod weryfikacyjny z wiadomości e-mail",
+  "health_checking": "Sprawdzanie Twoich filmów: {{done}} z {{total}}",
+  "health_fine": "Nie ma nic do naprawy. Każdy sprawdzony film ma co najmniej dwa źródła.",
+  "health_gone": "Usunięty lub prywatny: {{sources}}",
+  "health_no_answer": "Brak odpowiedzi: {{sources}}",
+  "health_nothing_plays": "Nie znaleziono działającego źródła",
+  "health_older": "Sprawdź starsze filmy",
+  "health_private": "Tylko Ty to widzisz.",
+  "health_problems": "Filmy z problemem z linkiem lub tylko jednym źródłem: {{number}}",
+  "health_title": "Sprawdzanie źródeł",
+  "health_only_source": "Jedyne źródło: {{source}}"
 }

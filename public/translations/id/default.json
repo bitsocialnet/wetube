@@ -416,5 +416,15 @@
   "sign_up": "Daftar",
   "signing_up": "Membuat akun Anda…",
   "too_many_attempts": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
-  "verification_code": "Kode verifikasi email"
+  "verification_code": "Kode verifikasi email",
+  "health_checking": "Memeriksa video Anda: {{done}} dari {{total}}",
+  "health_fine": "Tidak ada yang perlu diperbaiki. Setiap video yang diperiksa punya setidaknya dua sumber.",
+  "health_gone": "Dihapus atau pribadi: {{sources}}",
+  "health_no_answer": "Tidak ada respons: {{sources}}",
+  "health_nothing_plays": "Tidak ditemukan sumber yang berfungsi",
+  "health_older": "Periksa video lama",
+  "health_private": "Hanya Anda yang dapat melihat ini.",
+  "health_problems": "Video dengan masalah tautan atau hanya satu sumber: {{number}}",
+  "health_title": "Pemeriksaan sumber",
+  "health_only_source": "Satu-satunya sumber: {{source}}"
 }

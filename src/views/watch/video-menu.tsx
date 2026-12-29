@@ -10,10 +10,10 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/react/menu';
 import { toast } from '@ui-sdk/react/toast';
 import { Ellipsis, Flag, Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { EditVideoDialog } from '../../components/edit-video-dialog';
 import { ReportDialog } from '../../components/report-dialog';
 import { AppDialog, ui } from '../../components/ui';
 import { usePublicationCallbacks } from '../../hooks/use-publication-callbacks';
-import { EditVideoDialog } from './edit-video-dialog';
 import styles from './watch.module.css';
 
 interface VideoMenuProps {

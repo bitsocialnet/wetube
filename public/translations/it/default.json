@@ -416,5 +416,15 @@
   "sign_up": "Registrati",
   "signing_up": "Creazione del tuo account…",
   "too_many_attempts": "Troppi tentativi. Aspetta qualche minuto e riprova.",
-  "verification_code": "Codice di verifica dell’email"
+  "verification_code": "Codice di verifica dell’email",
+  "health_checking": "Controllo dei tuoi video: {{done}} di {{total}}",
+  "health_fine": "Niente da correggere. Ogni video controllato ha almeno due fonti.",
+  "health_gone": "Rimosso o privato: {{sources}}",
+  "health_no_answer": "Nessuna risposta: {{sources}}",
+  "health_nothing_plays": "Nessuna fonte funzionante trovata",
+  "health_older": "Controlla i video meno recenti",
+  "health_private": "Solo tu puoi vederlo.",
+  "health_problems": "Video con un problema in un link o una sola fonte: {{number}}",
+  "health_title": "Controllo delle fonti",
+  "health_only_source": "Unica fonte: {{source}}"
 }

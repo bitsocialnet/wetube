@@ -416,5 +416,15 @@
   "sign_up": "Tilmeld dig",
   "signing_up": "Opretter din konto…",
   "too_many_attempts": "For mange forsøg. Vent et par minutter, og prøv igen.",
-  "verification_code": "Bekræftelseskode fra e-mail"
+  "verification_code": "Bekræftelseskode fra e-mail",
+  "health_checking": "Tjekker dine videoer: {{done}} af {{total}}",
+  "health_fine": "Intet at rette. Hver tjekket video har mindst to kilder.",
+  "health_gone": "Fjernet eller privat: {{sources}}",
+  "health_no_answer": "Intet svar: {{sources}}",
+  "health_nothing_plays": "Ingen fungerende kilde fundet",
+  "health_older": "Tjek ældre videoer",
+  "health_private": "Kun du kan se dette.",
+  "health_problems": "Videoer med et linkproblem eller kun én kilde: {{number}}",
+  "health_title": "Kildetjek",
+  "health_only_source": "Eneste kilde: {{source}}"
 }

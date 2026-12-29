@@ -416,5 +416,15 @@
   "sign_up": "Kaydol",
   "signing_up": "Hesabınız oluşturuluyor…",
   "too_many_attempts": "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.",
-  "verification_code": "E-posta doğrulama kodu"
+  "verification_code": "E-posta doğrulama kodu",
+  "health_checking": "Videoların denetleniyor: {{done}}/{{total}}",
+  "health_fine": "Düzeltilecek bir şey yok. Denetlenen her videonun en az iki kaynağı var.",
+  "health_gone": "Kaldırılmış veya gizli: {{sources}}",
+  "health_no_answer": "Yanıt yok: {{sources}}",
+  "health_nothing_plays": "Çalışan kaynak bulunamadı",
+  "health_older": "Daha eski videoları denetle",
+  "health_private": "Bunu yalnızca sen görebilirsin.",
+  "health_problems": "Bağlantı sorunu olan veya tek kaynaklı videolar: {{number}}",
+  "health_title": "Kaynak denetimi",
+  "health_only_source": "Tek kaynak: {{source}}"
 }

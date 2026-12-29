@@ -416,5 +416,15 @@
   "sign_up": "ثبت‌نام",
   "signing_up": "در حال ساخت حساب شما…",
   "too_many_attempts": "تعداد تلاش‌ها بیش از حد است. چند دقیقه صبر کنید و دوباره تلاش کنید.",
-  "verification_code": "کد تأیید ایمیل"
+  "verification_code": "کد تأیید ایمیل",
+  "health_checking": "در حال بررسی ویدیوهای شما: {{done}} از {{total}}",
+  "health_fine": "چیزی برای اصلاح نیست. هر ویدیوی بررسی‌شده دست‌کم دو منبع دارد.",
+  "health_gone": "حذف‌شده یا خصوصی: {{sources}}",
+  "health_no_answer": "بدون پاسخ: {{sources}}",
+  "health_nothing_plays": "منبع سالمی پیدا نشد",
+  "health_older": "بررسی ویدیوهای قدیمی‌تر",
+  "health_private": "فقط شما این را می‌بینید.",
+  "health_problems": "ویدیوهای دارای مشکل پیوند یا فقط یک منبع: {{number}}",
+  "health_title": "بررسی منابع",
+  "health_only_source": "تنها منبع: {{source}}"
 }

@@ -416,5 +416,15 @@
   "sign_up": "Registrieren",
   "signing_up": "Dein Konto wird erstellt…",
   "too_many_attempts": "Zu viele Versuche. Warte ein paar Minuten und versuche es noch einmal.",
-  "verification_code": "Bestätigungscode aus der E-Mail"
+  "verification_code": "Bestätigungscode aus der E-Mail",
+  "health_checking": "Deine Videos werden geprüft: {{done}} von {{total}}",
+  "health_fine": "Nichts zu beheben. Jedes geprüfte Video hat mindestens zwei Quellen.",
+  "health_gone": "Entfernt oder privat: {{sources}}",
+  "health_no_answer": "Keine Antwort: {{sources}}",
+  "health_nothing_plays": "Keine funktionierende Quelle gefunden",
+  "health_older": "Ältere Videos prüfen",
+  "health_private": "Nur du siehst das.",
+  "health_problems": "Videos mit einem Linkproblem oder nur einer Quelle: {{number}}",
+  "health_title": "Quellenprüfung",
+  "health_only_source": "Einzige Quelle: {{source}}"
 }

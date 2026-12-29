@@ -416,5 +416,15 @@
   "sign_up": "Regjistrohu",
   "signing_up": "Po krijohet llogaria juaj…",
   "too_many_attempts": "Shumë përpjekje. Prisni disa minuta dhe provoni përsëri.",
-  "verification_code": "Kodi i verifikimit të emailit"
+  "verification_code": "Kodi i verifikimit të emailit",
+  "health_checking": "Po kontrollohen videot e tua: {{done}} nga {{total}}",
+  "health_fine": "Asgjë për të rregulluar. Çdo video e kontrolluar ka të paktën dy burime.",
+  "health_gone": "E hequr ose private: {{sources}}",
+  "health_no_answer": "Pa përgjigje: {{sources}}",
+  "health_nothing_plays": "Nuk u gjet asnjë burim që funksionon",
+  "health_older": "Kontrollo videot më të vjetra",
+  "health_private": "Vetëm ti mund ta shohësh këtë.",
+  "health_problems": "Video me një problem lidhjeje ose vetëm një burim: {{number}}",
+  "health_title": "Kontrolli i burimeve",
+  "health_only_source": "Burimi i vetëm: {{source}}"
 }

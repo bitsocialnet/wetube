@@ -416,5 +416,15 @@
   "sign_up": "Înregistrare",
   "signing_up": "Se creează contul tău…",
   "too_many_attempts": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
-  "verification_code": "Cod de verificare a e-mailului"
+  "verification_code": "Cod de verificare a e-mailului",
+  "health_checking": "Se verifică videoclipurile tale: {{done}} din {{total}}",
+  "health_fine": "Nimic de remediat. Fiecare videoclip verificat are cel puțin două surse.",
+  "health_gone": "Eliminat sau privat: {{sources}}",
+  "health_no_answer": "Niciun răspuns: {{sources}}",
+  "health_nothing_plays": "Nu s-a găsit nicio sursă funcțională",
+  "health_older": "Verifică videoclipurile mai vechi",
+  "health_private": "Doar tu poți vedea asta.",
+  "health_problems": "Videoclipuri cu o problemă de link sau o singură sursă: {{number}}",
+  "health_title": "Verificarea surselor",
+  "health_only_source": "Singura sursă: {{source}}"
 }

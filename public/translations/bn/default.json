@@ -416,5 +416,15 @@
   "sign_up": "সাইন আপ",
   "signing_up": "আপনার অ্যাকাউন্ট তৈরি হচ্ছে…",
   "too_many_attempts": "অনেকবার চেষ্টা করা হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
-  "verification_code": "ইমেল যাচাইকরণ কোড"
+  "verification_code": "ইমেল যাচাইকরণ কোড",
+  "health_checking": "আপনার ভিডিও যাচাই করা হচ্ছে: {{total}}টির মধ্যে {{done}}টি",
+  "health_fine": "ঠিক করার কিছু নেই। যাচাই করা প্রতিটি ভিডিওর অন্তত দুটি উৎস আছে।",
+  "health_gone": "সরানো হয়েছে বা ব্যক্তিগত: {{sources}}",
+  "health_no_answer": "সাড়া নেই: {{sources}}",
+  "health_nothing_plays": "চালু কোনো উৎস পাওয়া যায়নি",
+  "health_older": "পুরোনো ভিডিও যাচাই করুন",
+  "health_private": "শুধু আপনিই এটি দেখতে পান।",
+  "health_problems": "লিংকে সমস্যা বা শুধু একটি উৎস আছে এমন ভিডিও: {{number}}",
+  "health_title": "উৎস যাচাই",
+  "health_only_source": "একমাত্র উৎস: {{source}}"
 }

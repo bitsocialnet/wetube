@@ -416,5 +416,15 @@
   "sign_up": "Regisztráció",
   "signing_up": "Fiók létrehozása…",
   "too_many_attempts": "Túl sok próbálkozás. Várj néhány percet, és próbáld újra.",
-  "verification_code": "E-mailes ellenőrzőkód"
+  "verification_code": "E-mailes ellenőrzőkód",
+  "health_checking": "Videóid ellenőrzése: {{done}} / {{total}}",
+  "health_fine": "Nincs mit javítani. Minden ellenőrzött videónak legalább két forrása van.",
+  "health_gone": "Eltávolítva vagy privát: {{sources}}",
+  "health_no_answer": "Nem válaszol: {{sources}}",
+  "health_nothing_plays": "Nem található működő forrás",
+  "health_older": "Régebbi videók ellenőrzése",
+  "health_private": "Ezt csak te látod.",
+  "health_problems": "Hibás hivatkozású vagy egyetlen forrású videók: {{number}}",
+  "health_title": "Források ellenőrzése",
+  "health_only_source": "Egyetlen forrás: {{source}}"
 }

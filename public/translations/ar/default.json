@@ -416,5 +416,15 @@
   "sign_up": "إنشاء حساب",
   "signing_up": "جارٍ إنشاء حسابك…",
   "too_many_attempts": "محاولات كثيرة جدًا. انتظر بضع دقائق ثم حاول مرة أخرى.",
-  "verification_code": "رمز التحقق من البريد"
+  "verification_code": "رمز التحقق من البريد",
+  "health_checking": "جارٍ فحص فيديوهاتك: {{done}} من {{total}}",
+  "health_fine": "لا شيء يحتاج إلى إصلاح. لكل فيديو تم فحصه مصدران على الأقل.",
+  "health_gone": "محذوف أو خاص: {{sources}}",
+  "health_no_answer": "لا استجابة: {{sources}}",
+  "health_nothing_plays": "لم يُعثر على مصدر يعمل",
+  "health_older": "فحص الفيديوهات الأقدم",
+  "health_private": "أنت فقط من يرى هذا.",
+  "health_problems": "فيديوهات فيها مشكلة في رابط أو لها مصدر واحد فقط: {{number}}",
+  "health_title": "فحص المصادر",
+  "health_only_source": "المصدر الوحيد: {{source}}"
 }

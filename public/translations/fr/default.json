@@ -416,5 +416,15 @@
   "sign_up": "S'inscrire",
   "signing_up": "Création de votre compte…",
   "too_many_attempts": "Trop de tentatives. Patientez quelques minutes et réessayez.",
-  "verification_code": "Code de vérification par e-mail"
+  "verification_code": "Code de vérification par e-mail",
+  "health_checking": "Vérification de vos vidéos : {{done}} sur {{total}}",
+  "health_fine": "Rien à corriger. Chaque vidéo vérifiée a au moins deux sources.",
+  "health_gone": "Supprimée ou privée : {{sources}}",
+  "health_no_answer": "Pas de réponse : {{sources}}",
+  "health_nothing_plays": "Aucune source fonctionnelle trouvée",
+  "health_older": "Vérifier les vidéos plus anciennes",
+  "health_private": "Vous seul pouvez voir ceci.",
+  "health_problems": "Vidéos avec un problème de lien ou une seule source : {{number}}",
+  "health_title": "Vérification des sources",
+  "health_only_source": "Seule source : {{source}}"
 }

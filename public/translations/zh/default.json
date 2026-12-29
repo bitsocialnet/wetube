@@ -416,5 +416,15 @@
   "sign_up": "注册",
   "signing_up": "正在创建您的帐户…",
   "too_many_attempts": "尝试次数过多。请等待几分钟后再试。",
-  "verification_code": "邮箱验证码"
+  "verification_code": "邮箱验证码",
+  "health_checking": "正在检查你的视频：{{done}}/{{total}}",
+  "health_fine": "没有需要修复的内容。每个已检查的视频至少有两个来源。",
+  "health_gone": "已移除或设为私享：{{sources}}",
+  "health_no_answer": "无响应：{{sources}}",
+  "health_nothing_plays": "未找到可用的来源",
+  "health_older": "检查更早的视频",
+  "health_private": "仅你可见。",
+  "health_problems": "链接有问题或只有一个来源的视频：{{number}}",
+  "health_title": "来源检查",
+  "health_only_source": "唯一来源：{{source}}"
 }

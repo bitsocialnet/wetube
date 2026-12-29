@@ -416,5 +416,15 @@
   "sign_up": "Registreren",
   "signing_up": "Je account wordt aangemaakt…",
   "too_many_attempts": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
-  "verification_code": "Verificatiecode uit de e-mail"
+  "verification_code": "Verificatiecode uit de e-mail",
+  "health_checking": "Je video's worden gecontroleerd: {{done}} van {{total}}",
+  "health_fine": "Niets te herstellen. Elke gecontroleerde video heeft minstens twee bronnen.",
+  "health_gone": "Verwijderd of privé: {{sources}}",
+  "health_no_answer": "Geen antwoord: {{sources}}",
+  "health_nothing_plays": "Geen werkende bron gevonden",
+  "health_older": "Oudere video's controleren",
+  "health_private": "Alleen jij kunt dit zien.",
+  "health_problems": "Video's met een linkprobleem of maar één bron: {{number}}",
+  "health_title": "Broncontrole",
+  "health_only_source": "Enige bron: {{source}}"
 }

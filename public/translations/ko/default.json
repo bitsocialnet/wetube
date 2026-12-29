@@ -416,5 +416,15 @@
   "sign_up": "회원가입",
   "signing_up": "계정을 만드는 중…",
   "too_many_attempts": "시도 횟수가 너무 많습니다. 몇 분 후에 다시 시도하세요.",
-  "verification_code": "이메일 인증 코드"
+  "verification_code": "이메일 인증 코드",
+  "health_checking": "동영상 확인 중: {{total}}개 중 {{done}}개",
+  "health_fine": "고칠 것이 없습니다. 확인한 모든 동영상에 소스가 두 개 이상 있습니다.",
+  "health_gone": "삭제되었거나 비공개: {{sources}}",
+  "health_no_answer": "응답 없음: {{sources}}",
+  "health_nothing_plays": "작동하는 소스를 찾지 못했습니다",
+  "health_older": "이전 동영상 확인",
+  "health_private": "나에게만 표시됩니다.",
+  "health_problems": "링크에 문제가 있거나 소스가 하나뿐인 동영상: {{number}}",
+  "health_title": "소스 확인",
+  "health_only_source": "유일한 소스: {{source}}"
 }

@@ -416,5 +416,15 @@
   "sign_up": "Registrarse",
   "signing_up": "Creando tu cuenta…",
   "too_many_attempts": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
-  "verification_code": "Código de verificación del correo"
+  "verification_code": "Código de verificación del correo",
+  "health_checking": "Comprobando tus vídeos: {{done}} de {{total}}",
+  "health_fine": "No hay nada que corregir. Cada vídeo comprobado tiene al menos dos fuentes.",
+  "health_gone": "Eliminado o privado: {{sources}}",
+  "health_no_answer": "Sin respuesta: {{sources}}",
+  "health_nothing_plays": "No se encontró ninguna fuente que funcione",
+  "health_older": "Comprobar vídeos anteriores",
+  "health_private": "Solo tú puedes ver esto.",
+  "health_problems": "Vídeos con un problema en un enlace o una sola fuente: {{number}}",
+  "health_title": "Comprobación de fuentes",
+  "health_only_source": "Única fuente: {{source}}"
 }

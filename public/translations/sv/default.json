@@ -416,5 +416,15 @@
   "sign_up": "Registrera dig",
   "signing_up": "Skapar ditt konto…",
   "too_many_attempts": "För många försök. Vänta några minuter och försök igen.",
-  "verification_code": "Verifieringskod från e-post"
+  "verification_code": "Verifieringskod från e-post",
+  "health_checking": "Kontrollerar dina videor: {{done}} av {{total}}",
+  "health_fine": "Inget att åtgärda. Varje kontrollerad video har minst två källor.",
+  "health_gone": "Borttagen eller privat: {{sources}}",
+  "health_no_answer": "Inget svar: {{sources}}",
+  "health_nothing_plays": "Ingen fungerande källa hittades",
+  "health_older": "Kontrollera äldre videor",
+  "health_private": "Bara du kan se detta.",
+  "health_problems": "Videor med ett länkproblem eller bara en källa: {{number}}",
+  "health_title": "Källkontroll",
+  "health_only_source": "Enda källan: {{source}}"
 }

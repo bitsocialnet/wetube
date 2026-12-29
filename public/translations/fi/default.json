@@ -416,5 +416,15 @@
   "sign_up": "Rekisteröidy",
   "signing_up": "Luodaan tiliäsi…",
   "too_many_attempts": "Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.",
-  "verification_code": "Sähköpostin vahvistuskoodi"
+  "verification_code": "Sähköpostin vahvistuskoodi",
+  "health_checking": "Tarkistetaan videoitasi: {{done}}/{{total}}",
+  "health_fine": "Ei korjattavaa. Jokaisella tarkistetulla videolla on vähintään kaksi lähdettä.",
+  "health_gone": "Poistettu tai yksityinen: {{sources}}",
+  "health_no_answer": "Ei vastausta: {{sources}}",
+  "health_nothing_plays": "Toimivaa lähdettä ei löytynyt",
+  "health_older": "Tarkista vanhemmat videot",
+  "health_private": "Vain sinä näet tämän.",
+  "health_problems": "Videot, joissa on linkkiongelma tai vain yksi lähde: {{number}}",
+  "health_title": "Lähteiden tarkistus",
+  "health_only_source": "Ainoa lähde: {{source}}"
 }

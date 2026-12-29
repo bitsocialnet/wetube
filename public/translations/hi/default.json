@@ -416,5 +416,15 @@
   "sign_up": "साइन अप",
   "signing_up": "आपका खाता बनाया जा रहा है…",
   "too_many_attempts": "बहुत ज़्यादा प्रयास हुए। कुछ मिनट रुककर फिर कोशिश करें।",
-  "verification_code": "ईमेल सत्यापन कोड"
+  "verification_code": "ईमेल सत्यापन कोड",
+  "health_checking": "आपके वीडियो जाँचे जा रहे हैं: {{total}} में से {{done}}",
+  "health_fine": "ठीक करने के लिए कुछ नहीं है। जाँचे गए हर वीडियो के कम से कम दो स्रोत हैं।",
+  "health_gone": "हटाया गया या निजी: {{sources}}",
+  "health_no_answer": "कोई जवाब नहीं: {{sources}}",
+  "health_nothing_plays": "कोई चालू स्रोत नहीं मिला",
+  "health_older": "पुराने वीडियो जाँचें",
+  "health_private": "यह केवल आपको दिखता है।",
+  "health_problems": "लिंक की समस्या या केवल एक स्रोत वाले वीडियो: {{number}}",
+  "health_title": "स्रोतों की जाँच",
+  "health_only_source": "एकमात्र स्रोत: {{source}}"
 }

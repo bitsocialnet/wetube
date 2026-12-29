@@ -416,5 +416,15 @@
   "sign_up": "Đăng ký",
   "signing_up": "Đang tạo tài khoản của bạn…",
   "too_many_attempts": "Quá nhiều lần thử. Hãy đợi vài phút rồi thử lại.",
-  "verification_code": "Mã xác minh email"
+  "verification_code": "Mã xác minh email",
+  "health_checking": "Đang kiểm tra video của bạn: {{done}}/{{total}}",
+  "health_fine": "Không có gì cần sửa. Mỗi video đã kiểm tra có ít nhất hai nguồn.",
+  "health_gone": "Đã bị xóa hoặc riêng tư: {{sources}}",
+  "health_no_answer": "Không phản hồi: {{sources}}",
+  "health_nothing_plays": "Không tìm thấy nguồn nào hoạt động",
+  "health_older": "Kiểm tra video cũ hơn",
+  "health_private": "Chỉ bạn thấy mục này.",
+  "health_problems": "Video có vấn đề về liên kết hoặc chỉ có một nguồn: {{number}}",
+  "health_title": "Kiểm tra nguồn",
+  "health_only_source": "Nguồn duy nhất: {{source}}"
 }
