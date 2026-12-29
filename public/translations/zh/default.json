@@ -447,5 +447,6 @@
   "channel_restore_name": "将文件重命名为频道地址，不带扩展名：",
   "channel_restore_once": "切勿在两个节点上同时运行同一个频道。",
   "channel_restore_start": "启动节点，然后运行：",
-  "channel_restore_stop": "停止节点，或设置一个新节点。"
+  "channel_restore_stop": "停止节点，或设置一个新节点。",
+  "channel_backup_saved": "我已保存文件"
 }

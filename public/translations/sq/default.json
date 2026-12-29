@@ -447,5 +447,6 @@
   "channel_restore_name": "Riemërtojeni skedarin me adresën e kanalit, pa prapashtesë:",
   "channel_restore_once": "Mos e përdorni kurrë të njëjtin kanal në dy nyje njëkohësisht.",
   "channel_restore_start": "Niseni nyjen, pastaj ekzekutoni:",
-  "channel_restore_stop": "Ndaloni nyjen ose konfiguroni një të re."
+  "channel_restore_stop": "Ndaloni nyjen ose konfiguroni një të re.",
+  "channel_backup_saved": "E kam skedarin"
 }

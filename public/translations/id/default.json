@@ -447,5 +447,6 @@
   "channel_restore_name": "Ganti nama file menjadi alamat channel, tanpa ekstensi:",
   "channel_restore_once": "Jangan pernah menjalankan channel yang sama di dua node sekaligus.",
   "channel_restore_start": "Jalankan node, lalu jalankan perintah:",
-  "channel_restore_stop": "Hentikan node, atau siapkan yang baru."
+  "channel_restore_stop": "Hentikan node, atau siapkan yang baru.",
+  "channel_backup_saved": "File sudah ada pada saya"
 }

@@ -447,5 +447,6 @@
   "channel_restore_name": "Gi filen kanalens adresse som navn, uten filendelse:",
   "channel_restore_once": "Kjør aldri den samme kanalen på to noder samtidig.",
   "channel_restore_start": "Start noden, og kjør deretter:",
-  "channel_restore_stop": "Stopp noden, eller sett opp en ny."
+  "channel_restore_stop": "Stopp noden, eller sett opp en ny.",
+  "channel_backup_saved": "Jeg har filen"
 }

@@ -447,5 +447,6 @@
   "channel_restore_name": "Cambia el nombre del archivo por la dirección del canal, sin extensión:",
   "channel_restore_once": "Nunca ejecutes el mismo canal en dos nodos a la vez.",
   "channel_restore_start": "Inicia el nodo y luego ejecuta:",
-  "channel_restore_stop": "Detén el nodo o configura uno nuevo."
+  "channel_restore_stop": "Detén el nodo o configura uno nuevo.",
+  "channel_backup_saved": "Tengo el archivo"
 }

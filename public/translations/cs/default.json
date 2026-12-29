@@ -447,5 +447,6 @@
   "channel_restore_name": "Přejmenujte soubor na adresu kanálu, bez přípony:",
   "channel_restore_once": "Nikdy neprovozujte stejný kanál na dvou uzlech najednou.",
   "channel_restore_start": "Spusťte uzel a pak zadejte:",
-  "channel_restore_stop": "Zastavte uzel, nebo si připravte nový."
+  "channel_restore_stop": "Zastavte uzel, nebo si připravte nový.",
+  "channel_backup_saved": "Soubor mám"
 }

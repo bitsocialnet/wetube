@@ -447,5 +447,6 @@
   "channel_restore_name": "फ़ाइल का नाम बदलकर चैनल का पता रखें, बिना एक्सटेंशन के:",
   "channel_restore_once": "एक ही चैनल को कभी दो नोड पर एक साथ न चलाएँ।",
   "channel_restore_start": "नोड चालू करें, फिर यह चलाएँ:",
-  "channel_restore_stop": "नोड बंद करें, या नया नोड सेट करें।"
+  "channel_restore_stop": "नोड बंद करें, या नया नोड सेट करें।",
+  "channel_backup_saved": "फ़ाइल मेरे पास है"
 }

@@ -1,6 +1,6 @@
 import { createLocalStore } from './local-store';
 
-// When this browser last downloaded a backup of each channel, by the channel's address, in seconds.
+// When the owner last confirmed having a backup of each channel, by the channel's address, in seconds.
 type ChannelBackups = Readonly<Record<string, number>>;
 
 const store = createLocalStore<ChannelBackups>('wetube:channel-backups', (stored) =>

@@ -447,5 +447,6 @@
   "channel_restore_name": "فائل کا نام بدل کر چینل کا پتہ رکھیں، بغیر ایکسٹینشن کے:",
   "channel_restore_once": "ایک ہی چینل کو کبھی بیک وقت دو نوڈز پر نہ چلائیں۔",
   "channel_restore_start": "نوڈ شروع کریں، پھر یہ چلائیں:",
-  "channel_restore_stop": "نوڈ بند کریں، یا نیا نوڈ ترتیب دیں۔"
+  "channel_restore_stop": "نوڈ بند کریں، یا نیا نوڈ ترتیب دیں۔",
+  "channel_backup_saved": "فائل میرے پاس ہے"
 }

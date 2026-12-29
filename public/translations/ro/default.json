@@ -447,5 +447,6 @@
   "channel_restore_name": "Redenumește fișierul cu adresa canalului, fără extensie:",
   "channel_restore_once": "Nu rula niciodată același canal pe două noduri simultan.",
   "channel_restore_start": "Pornește nodul, apoi rulează:",
-  "channel_restore_stop": "Oprește nodul sau configurează unul nou."
+  "channel_restore_stop": "Oprește nodul sau configurează unul nou.",
+  "channel_backup_saved": "Am fișierul"
 }

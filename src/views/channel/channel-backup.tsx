@@ -66,18 +66,33 @@ export const ChannelBackup = ({ channelAddress }: { channelAddress: string }) =>
         )}
         <div className={ui.actions}>
           {url && url === usedUrl ? (
-            <p role='status'>{t('channel_backup_check', { file: url.split('/').at(-1) })}</p>
+            <>
+              <p role='status'>{t('channel_backup_check', { file: url.split('/').at(-1) })}</p>
+              <button type='button' className={ui.secondary} onClick={() => void exportCommunity()}>
+                {t('try_again')}
+              </button>
+              {/* Only the owner can tell whether the file arrived: the browser reports nothing about a download. */}
+              <button
+                type='button'
+                className={ui.primary}
+                onClick={() => {
+                  recordChannelBackup(channelAddress);
+                  setOpen(false);
+                }}
+              >
+                {t('channel_backup_saved')}
+              </button>
+            </>
           ) : url ? (
             // Opened apart from the app: the file comes from another site, and a used link shows an empty page.
+            // A middle click opens it too, without a click event.
             <a
               className={ui.primary}
               href={url}
               target='_blank'
               rel='noopener noreferrer'
-              onClick={() => {
-                setUsedUrl(url);
-                recordChannelBackup(channelAddress);
-              }}
+              onClick={() => setUsedUrl(url)}
+              onAuxClick={({ button }) => button === 1 && setUsedUrl(url)}
             >
               {t('download_backup')}
             </a>
