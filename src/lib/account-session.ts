@@ -164,9 +164,14 @@ export const logOut = async (account: Account, accounts: Account[]) => {
   const address = getKeyAddress(account);
   const { service, email, token } = getAccessByAddress()[address] ?? {};
   if (!service || !token) return;
-  const guest = pickGuest(accounts, getAccessByAddress());
-  if (!guest.exists) await createAccount(guest.name);
-  await setActiveAccount(guest.name);
+  // The session ends even if this browser cannot store another account to browse with.
+  try {
+    const guest = pickGuest(accounts, getAccessByAddress());
+    if (!guest.exists) await createAccount(guest.name);
+    await setActiveAccount(guest.name);
+  } catch {
+    console.warn('Could not switch to an unused account');
+  }
   setAccess(address, { service, email });
   await revoke(service, token);
 };

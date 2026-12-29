@@ -55,7 +55,7 @@ Done when five creators have channels with a mirror on most videos, and at least
 
 ### Accounts and hosting without a node
 
-Email sign-up and channels without a node come from Forge RPC, which is not public yet. The sign-up is in the app, with the same flow and the same account as Seedit and Bitsocial Forum; until Forge RPC opens it fails, and viewers have to choose **Continue without email** before they comment or like. WeTube needs from Forge RPC:
+Email sign-up and channels without a node come from Forge RPC, which is not public yet. The sign-up is in the app, with the same flow and the same account as Seedit and Bitsocial Forum; until Forge RPC opens it fails, and viewers without a node of their own have to choose **Continue without email** before they comment or like. WeTube needs from Forge RPC:
 
 - [ ] `wetube.me` on the sign-up form's bot check: in the Turnstile widget and in `FORGE_TURNSTILE_HOSTNAMES`;
 - [ ] channels created with WeTube's configuration, at a key of their own rather than the account's;

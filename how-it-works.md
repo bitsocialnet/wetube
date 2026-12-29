@@ -63,7 +63,7 @@ The Open Movies demo channel runs this configuration, and a fresh signer's video
 
 ## Starting a Channel
 
-Watching, commenting and liking need no node, and watching needs no account. WeTube makes an account's key in the browser on the first visit. Before the first comment or like it asks for an email and a password: Forge RPC then keeps the key, encrypted with the password, so the same Bitsocial account opens on other devices and in other Bitsocial apps. **Continue without email** keeps the key in the browser only. The sign-up opens once Forge RPC is public.
+Watching, commenting and liking need no node, and watching needs no account. WeTube makes an account's key in the browser on the first visit. Before the first comment or like it asks for an email and a password: Forge RPC then keeps the key, encrypted with the password, so the same Bitsocial account opens on other devices and in other Bitsocial apps. **Continue without email** keeps the key in the browser only. Someone connected to their own node is not asked. The sign-up opens once Forge RPC is public.
 
 A channel needs a node that stays online to accept comments and publish updates. There are three ways to get one:
 

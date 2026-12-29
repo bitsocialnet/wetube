@@ -105,6 +105,9 @@ const AccountForm = ({ mode, account, setMode }: { mode: AccountDialogMode; acco
     form.current?.querySelector<HTMLInputElement>('[name="name"]')?.focus();
   };
 
+  // A new code needs everything but the code again: a password is never stored, so it is gone after a reload.
+  const canResend = () => [...(form.current?.querySelectorAll<HTMLInputElement>('input:not([name="code"])') ?? [])].every((input) => input.reportValidity());
+
   const submitSignUp = async (controller: AbortController, resend: boolean) => {
     const { email, password, displayName, code } = read();
     if (!displayName) return askForName();
@@ -140,6 +143,7 @@ const AccountForm = ({ mode, account, setMode }: { mode: AccountDialogMode; acco
     event.preventDefault();
     if (busy) return;
     const resend = (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'resend';
+    if (resend && !canResend()) return;
     const controller = new AbortController();
     setError(undefined);
     try {

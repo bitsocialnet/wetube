@@ -136,6 +136,15 @@ describe('logOut', () => {
     expect(forge.logOutOnForge).toHaveBeenCalledWith(service, 'token');
   });
 
+  it('ends the session when no other account can be stored', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    hooks.createAccount.mockRejectedValue(new Error('storage unavailable'));
+    setAccess('viewer', { service, email: 'viewer@example.com', token: 'token' });
+    await logOut(viewer, [viewer]);
+    expect(getAccessByAddress()).toEqual({ viewer: { service, email: 'viewer@example.com' } });
+    expect(forge.logOutOnForge).toHaveBeenCalledWith(service, 'token');
+  });
+
   it('reuses a guest nobody signed up with', () => {
     const accounts = [viewer, account('a', 'Guest'), account('b', 'Guest 2')];
     expect(pickGuest(accounts, {})).toEqual({ name: 'Guest', exists: true });
