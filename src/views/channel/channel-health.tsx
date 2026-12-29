@@ -4,6 +4,7 @@ import { useAccountEdits, useFeed, useIsAccountComment, type Comment, type Commu
 import { EditVideoDialog } from '../../components/edit-video-dialog';
 import { ui } from '../../components/ui';
 import { useFormat } from '../../hooks/use-format';
+import { useListFilter } from '../../hooks/use-list-filter';
 import { useSourceHealth } from '../../hooks/use-source-health';
 import { videoPath } from '../../lib/channels';
 import { getUrgency, getVideoProblem, withOwnEdits, type VideoHealth } from '../../lib/source-health';
@@ -54,7 +55,8 @@ interface ChannelHealthProps {
 export const ChannelHealth = ({ channelAddress, communities }: ChannelHealthProps) => {
   const { t } = useFormat();
   const [editing, setEditing] = useState<Comment>();
-  const { feed, hasMore, loadMore } = useFeed({ communities, sortType: 'new', postsPerPage: VIDEOS_AT_ONCE, filter: videoPostsFilter });
+  const filter = useListFilter(videoPostsFilter, { showsAdult: true });
+  const { feed, hasMore, loadMore } = useFeed({ communities, sortType: 'new', postsPerPage: VIDEOS_AT_ONCE, filter });
   const { accountEdits } = useAccountEdits();
   const videos = useMemo(
     () =>

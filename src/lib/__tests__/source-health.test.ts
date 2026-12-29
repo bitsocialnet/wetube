@@ -82,6 +82,14 @@ describe('withOwnEdits', () => {
     expect(withOwnEdits(posts, edits).map(({ content }) => content)).toEqual(['listed', 'second']);
   });
 
+  it('keeps the adult mark of the latest change, which the edit form starts from', () => {
+    const edits = [
+      { commentCid: 'b', timestamp: 30, content: 'mine', nsfw: true },
+      { commentCid: 'b', timestamp: 31, content: 'newer' },
+    ];
+    expect(withOwnEdits(posts, edits)[1]).toEqual({ cid: 'b', content: 'newer', nsfw: true });
+  });
+
   it('keeps what the channel lists once it is as new', () => {
     expect(withOwnEdits(posts, [{ commentCid: 'a', timestamp: 20, content: 'mine' }])).toEqual(posts);
   });

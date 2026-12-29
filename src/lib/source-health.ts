@@ -43,15 +43,17 @@ interface OwnEdit {
   commentCid?: string;
   timestamp?: number;
   content?: string;
+  nsfw?: boolean;
 }
 
-/** The posts with the account's own changes to their mirrors, which a channel's list shows only after its next update. */
+/** The posts with the account's own changes, which a channel's list shows only after its next update. */
 export const withOwnEdits = <T extends VideoComment>(posts: T[], edits: OwnEdit[]): T[] =>
   posts.map((post) => {
     const listed = (post.edit as { timestamp?: number } | undefined)?.timestamp ?? 0;
-    const newer = edits.filter(({ commentCid, content, timestamp = 0 }) => commentCid === post.cid && content !== undefined && timestamp > listed);
-    const latest = newer.toSorted((a, b) => (a.timestamp ?? 0) - (b.timestamp ?? 0)).at(-1);
-    return latest ? { ...post, content: latest.content } : post;
+    return edits
+      .filter(({ commentCid, timestamp = 0 }) => commentCid === post.cid && timestamp > listed)
+      .toSorted((a, b) => (a.timestamp ?? 0) - (b.timestamp ?? 0))
+      .reduce((current, { content, nsfw }) => ({ ...current, ...(content !== undefined && { content }), ...(nsfw !== undefined && { nsfw }) }), post);
   });
 
 export interface VideoHealth {
