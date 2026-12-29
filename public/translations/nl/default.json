@@ -431,5 +431,22 @@
   "account_disabled": "De dienst heeft dit account uitgeschakeld.",
   "account_connection_restricted": "Via een VPN, proxy of privédoorgifte kun je geen nieuw account aanmaken. Schakel die uit en probeer het opnieuw. Daarna kun je via elke verbinding inloggen.",
   "account_address_limit": "Voor deze verbinding is het maximale aantal nieuwe accounts bereikt. Log in bij een bestaand account of probeer het later opnieuw.",
-  "account_unlock_failed": "Het account kon niet worden geopend. Zet in plaats daarvan een back-up van de sleutel terug."
+  "account_unlock_failed": "Het account kon niet worden geopend. Zet in plaats daarvan een back-up van de sleutel terug.",
+  "back_up_channel": "Back-up van kanaal maken",
+  "channel_backup": "Back-up van het kanaal",
+  "channel_backup_account": "Je account staat hier los van. Download ook de back-up daarvan bij",
+  "channel_backup_check": "Controleer of het bestand {{file}} bij je downloads staat. De link werkt maar één keer.",
+  "channel_backup_failed": "Kan de back-up niet voorbereiden: {{error}}",
+  "channel_backup_last": "Laatste back-up: {{time}}",
+  "channel_backup_none": "Als je je node zonder back-up kwijtraakt, ben je dit kanaal kwijt.",
+  "channel_backup_note": "Het bestand bevat de videolinks, reacties en privésleutel van het kanaal, maar niet de videobestanden zelf. Wie het heeft, kan het kanaal overnemen, dus bewaar het op een veilige plek.",
+  "channel_backup_preparing": "Back-up voorbereiden…",
+  "channel_backup_refused": "Je node geeft de sleutels van zijn kanalen niet vrij. Wie de node beheert, moet de back-up maken.",
+  "channel_backup_restore": "Zo zet je hem terug",
+  "channel_restore_folder": "Verplaats het naar de map \"{{folder}}\" in de gegevensmap van de node.",
+  "channel_restore_name": "Hernoem het bestand naar het adres van het kanaal, zonder extensie:",
+  "channel_restore_once": "Laat hetzelfde kanaal nooit op twee nodes tegelijk draaien.",
+  "channel_restore_start": "Start de node en voer dan uit:",
+  "channel_restore_stop": "Stop de node of zet een nieuwe op.",
+  "channel_backup_saved": "Ik heb het bestand"
 }

@@ -255,9 +255,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@bitsocial/bitsocial-react-hooks@npm:0.12.0":
-  version: 0.12.0
-  resolution: "@bitsocial/bitsocial-react-hooks@npm:0.12.0"
+"@bitsocial/bitsocial-react-hooks@npm:0.13.0":
+  version: 0.13.0
+  resolution: "@bitsocial/bitsocial-react-hooks@npm:0.13.0"
   dependencies:
     "@bitsocial/bso-resolver": "npm:0.3.2"
     "@bitsocial/wordfilter-challenge": "npm:0.5.4"
@@ -277,7 +277,7 @@ __metadata:
     zustand: "npm:4.5.7"
   peerDependencies:
     react: ">=16.8"
-  checksum: 10c0/3150ab4f656bd2fe6537f979d3616d01a83a686dcf57b704b11e96cc11c50e2e2034c87fdab0bdbc653b35718ae1c722c44a76e230c8aaa038b0628de0219d19
+  checksum: 10c0/9722db2ed3d56b00bad809c9574b5344e944ce0d0234cdb9080e4d8e548995035813f609c7bd9773d0e5b11bbd92e43de5d7e89be8c99ddb7f9d0f4665162bdf
   languageName: node
   linkType: hard
 
@@ -10746,7 +10746,7 @@ __metadata:
   resolution: "wetube@workspace:."
   dependencies:
     "@bitsocial/account-client": "npm:0.1.0"
-    "@bitsocial/bitsocial-react-hooks": "npm:0.12.0"
+    "@bitsocial/bitsocial-react-hooks": "npm:0.13.0"
     "@fontsource-variable/ibm-plex-sans": "npm:5.3.1"
     "@pkcprotocol/pkc-js": "npm:0.0.198"
     "@playwright/cli": "npm:0.1.22"

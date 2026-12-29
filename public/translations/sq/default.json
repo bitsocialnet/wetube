@@ -431,5 +431,22 @@
   "account_disabled": "Shërbimi e ka çaktivizuar këtë llogari.",
   "account_connection_restricted": "Llogaritë e reja nuk mund të krijohen përmes VPN-së, proxy-t ose një releje private. Çaktivizojeni dhe provoni përsëri. Më pas mund të hyni nga çdo lidhje.",
   "account_address_limit": "Kjo lidhje ka arritur kufirin e llogarive të reja. Hyni në një llogari që keni tashmë ose provoni përsëri më vonë.",
-  "account_unlock_failed": "Llogaria nuk mund të hapej. Riktheni në vend të kësaj një kopje rezervë të çelësit të saj."
+  "account_unlock_failed": "Llogaria nuk mund të hapej. Riktheni në vend të kësaj një kopje rezervë të çelësit të saj.",
+  "back_up_channel": "Ruaj një kopje të kanalit",
+  "channel_backup": "Kopja rezervë e kanalit",
+  "channel_backup_account": "Llogaria juaj është e ndarë. Shkarkoni edhe kopjen e saj rezervë te",
+  "channel_backup_check": "Kontrolloni që skedari {{file}} të jetë te shkarkimet tuaja. Lidhja funksionon vetëm një herë.",
+  "channel_backup_failed": "Kopja rezervë nuk u përgatit dot: {{error}}",
+  "channel_backup_last": "Kopja e fundit rezervë: {{time}}",
+  "channel_backup_none": "Nëse humbni nyjen tuaj pa një kopje rezervë, humbni këtë kanal.",
+  "channel_backup_note": "Skedari përmban lidhjet e videove, komentet dhe çelësin privat të kanalit, por jo vetë skedarët e videove. Kushdo që e ka mund ta marrë kanalin nën kontroll, prandaj ruajeni në një vend të sigurt.",
+  "channel_backup_preparing": "Po përgatitet kopja rezervë…",
+  "channel_backup_refused": "Nyja juaj nuk i jep çelësat e kanaleve të saj. Kopjen rezervë duhet ta bëjë ai që e administron.",
+  "channel_backup_restore": "Si ta riktheni",
+  "channel_restore_folder": "Zhvendoseni te dosja \"{{folder}}\" në dosjen e të dhënave të nyjes.",
+  "channel_restore_name": "Riemërtojeni skedarin me adresën e kanalit, pa prapashtesë:",
+  "channel_restore_once": "Mos e përdorni kurrë të njëjtin kanal në dy nyje njëkohësisht.",
+  "channel_restore_start": "Niseni nyjen, pastaj ekzekutoni:",
+  "channel_restore_stop": "Ndaloni nyjen ose konfiguroni një të re.",
+  "channel_backup_saved": "E kam skedarin"
 }

@@ -431,5 +431,22 @@
   "account_disabled": "A szolgáltatás letiltotta ezt a fiókot.",
   "account_connection_restricted": "VPN-en, proxyn vagy privát átjátszón keresztül nem hozható létre új fiók. Kapcsold ki, és próbáld újra. Utána bármilyen kapcsolatról bejelentkezhetsz.",
   "account_address_limit": "Erről a kapcsolatról már nem hozható létre több új fiók. Jelentkezz be egy meglévő fiókodba, vagy próbáld újra később.",
-  "account_unlock_failed": "A fiókot nem sikerült megnyitni. Állítsd vissza inkább a kulcsa biztonsági mentését."
+  "account_unlock_failed": "A fiókot nem sikerült megnyitni. Állítsd vissza inkább a kulcsa biztonsági mentését.",
+  "back_up_channel": "Csatorna mentése",
+  "channel_backup": "A csatorna biztonsági mentése",
+  "channel_backup_account": "A fiókod különálló. Töltsd le annak a mentését is itt:",
+  "channel_backup_check": "Ellenőrizd, hogy a(z) {{file}} fájl megvan-e a letöltéseid között. A link csak egyszer működik.",
+  "channel_backup_failed": "Nem sikerült előkészíteni a mentést: {{error}}",
+  "channel_backup_last": "Utolsó biztonsági mentés: {{time}}",
+  "channel_backup_none": "Ha biztonsági mentés nélkül elveszíted a csomópontodat, elveszíted ezt a csatornát.",
+  "channel_backup_note": "A fájl a csatorna videóinak linkjeit, hozzászólásait és privát kulcsát tartalmazza, de magukat a videofájlokat nem. Akinél megvan, átveheti a csatornát, ezért tartsd biztonságos helyen.",
+  "channel_backup_preparing": "A mentés előkészítése…",
+  "channel_backup_refused": "A csomópontod nem adja ki a csatornái kulcsait. A mentést annak kell elkészítenie, aki üzemelteti.",
+  "channel_backup_restore": "Hogyan állítható vissza",
+  "channel_restore_folder": "Helyezd át a csomópont adatmappájának „{{folder}}” mappájába.",
+  "channel_restore_name": "Nevezd át a fájlt a csatorna címére, kiterjesztés nélkül:",
+  "channel_restore_once": "Soha ne futtasd ugyanazt a csatornát egyszerre két csomóponton.",
+  "channel_restore_start": "Indítsd el a csomópontot, majd futtasd:",
+  "channel_restore_stop": "Állítsd le a csomópontot, vagy állíts be egy újat.",
+  "channel_backup_saved": "Megvan a fájl"
 }

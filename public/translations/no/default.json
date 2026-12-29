@@ -431,5 +431,22 @@
   "account_disabled": "Tjenesten har deaktivert denne kontoen.",
   "account_connection_restricted": "Nye kontoer kan ikke opprettes via VPN, proxy eller privat relé. Slå det av og prøv igjen. Etterpå kan du logge inn fra hvilken som helst tilkobling.",
   "account_address_limit": "Denne tilkoblingen har nådd grensen for nye kontoer. Logg inn på en konto du allerede har, eller prøv igjen senere.",
-  "account_unlock_failed": "Kontoen kunne ikke åpnes. Gjenopprett en sikkerhetskopi av nøkkelen i stedet."
+  "account_unlock_failed": "Kontoen kunne ikke åpnes. Gjenopprett en sikkerhetskopi av nøkkelen i stedet.",
+  "back_up_channel": "Sikkerhetskopier kanalen",
+  "channel_backup": "Sikkerhetskopi av kanalen",
+  "channel_backup_account": "Kontoen din er atskilt. Last også ned sikkerhetskopien av den under",
+  "channel_backup_check": "Sjekk at filen {{file}} ligger i nedlastingene dine. Lenken virker bare én gang.",
+  "channel_backup_failed": "Kunne ikke forberede sikkerhetskopien: {{error}}",
+  "channel_backup_last": "Siste sikkerhetskopi: {{time}}",
+  "channel_backup_none": "Hvis du mister noden din uten en sikkerhetskopi, mister du denne kanalen.",
+  "channel_backup_note": "Filen inneholder kanalens videolenker, kommentarer og private nøkkel, men ikke selve videofilene. Den som har den, kan ta over kanalen, så oppbevar den på et trygt sted.",
+  "channel_backup_preparing": "Forbereder sikkerhetskopien…",
+  "channel_backup_refused": "Noden din gir ikke ut nøklene til kanalene sine. Den som driver den, må lage sikkerhetskopien.",
+  "channel_backup_restore": "Slik gjenoppretter du den",
+  "channel_restore_folder": "Flytt den til mappen «{{folder}}» i nodens datamappe.",
+  "channel_restore_name": "Gi filen kanalens adresse som navn, uten filendelse:",
+  "channel_restore_once": "Kjør aldri den samme kanalen på to noder samtidig.",
+  "channel_restore_start": "Start noden, og kjør deretter:",
+  "channel_restore_stop": "Stopp noden, eller sett opp en ny.",
+  "channel_backup_saved": "Jeg har filen"
 }

@@ -431,5 +431,22 @@
   "account_disabled": "Palvelu on poistanut tämän tilin käytöstä.",
   "account_connection_restricted": "Uusia tilejä ei voi luoda VPN:n, välityspalvelimen tai yksityisen välityksen kautta. Poista se käytöstä ja yritä uudelleen. Sen jälkeen voit kirjautua sisään mistä tahansa yhteydestä.",
   "account_address_limit": "Tämän yhteyden uusien tilien raja on täynnä. Kirjaudu tilille, joka sinulla jo on, tai yritä myöhemmin uudelleen.",
-  "account_unlock_failed": "Tiliä ei voitu avata. Palauta sen sijaan sen avaimen varmuuskopio."
+  "account_unlock_failed": "Tiliä ei voitu avata. Palauta sen sijaan sen avaimen varmuuskopio.",
+  "back_up_channel": "Varmuuskopioi kanava",
+  "channel_backup": "Kanavan varmuuskopio",
+  "channel_backup_account": "Tilisi on erillinen. Lataa myös sen varmuuskopio kohdasta",
+  "channel_backup_check": "Tarkista, että tiedosto {{file}} on latauksissasi. Linkki toimii vain kerran.",
+  "channel_backup_failed": "Varmuuskopion valmistelu epäonnistui: {{error}}",
+  "channel_backup_last": "Viimeisin varmuuskopio: {{time}}",
+  "channel_backup_none": "Jos menetät solmusi ilman varmuuskopiota, menetät tämän kanavan.",
+  "channel_backup_note": "Tiedosto sisältää kanavan videolinkit, kommentit ja yksityisen avaimen, mutta ei itse videotiedostoja. Se, jolla tiedosto on, voi ottaa kanavan haltuunsa, joten säilytä se turvallisessa paikassa.",
+  "channel_backup_preparing": "Valmistellaan varmuuskopiota…",
+  "channel_backup_refused": "Solmusi ei luovuta kanaviensa avaimia. Sen ylläpitäjän on tehtävä varmuuskopio.",
+  "channel_backup_restore": "Näin palautat sen",
+  "channel_restore_folder": "Siirrä se solmun datakansion kansioon ”{{folder}}”.",
+  "channel_restore_name": "Nimeä tiedosto kanavan osoitteeksi ilman päätettä:",
+  "channel_restore_once": "Älä koskaan aja samaa kanavaa kahdella solmulla yhtä aikaa.",
+  "channel_restore_start": "Käynnistä solmu ja suorita sitten:",
+  "channel_restore_stop": "Pysäytä solmu tai ota käyttöön uusi.",
+  "channel_backup_saved": "Minulla on tiedosto"
 }

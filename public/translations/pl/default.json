@@ -431,5 +431,22 @@
   "account_disabled": "Usługa wyłączyła to konto.",
   "account_connection_restricted": "Nie można tworzyć nowych kont przez VPN, proxy ani przekaźnik prywatny. Wyłącz je i spróbuj ponownie. Potem możesz logować się z dowolnego połączenia.",
   "account_address_limit": "To połączenie osiągnęło limit nowych kont. Zaloguj się na konto, które już masz, lub spróbuj ponownie później.",
-  "account_unlock_failed": "Nie udało się otworzyć konta. Zamiast tego przywróć kopię zapasową jego klucza."
+  "account_unlock_failed": "Nie udało się otworzyć konta. Zamiast tego przywróć kopię zapasową jego klucza.",
+  "back_up_channel": "Utwórz kopię kanału",
+  "channel_backup": "Kopia zapasowa kanału",
+  "channel_backup_account": "Twoje konto jest osobne. Pobierz też jego kopię zapasową tutaj:",
+  "channel_backup_check": "Sprawdź, czy plik {{file}} jest w pobranych. Link działa tylko raz.",
+  "channel_backup_failed": "Nie udało się przygotować kopii zapasowej: {{error}}",
+  "channel_backup_last": "Ostatnia kopia zapasowa: {{time}}",
+  "channel_backup_none": "Jeśli stracisz swój węzeł bez kopii zapasowej, stracisz ten kanał.",
+  "channel_backup_note": "Plik zawiera linki do filmów, komentarze i klucz prywatny kanału, ale nie same pliki wideo. Kto go ma, może przejąć kanał, więc przechowuj go w bezpiecznym miejscu.",
+  "channel_backup_preparing": "Przygotowywanie kopii zapasowej…",
+  "channel_backup_refused": "Twój węzeł nie udostępnia kluczy swoich kanałów. Kopię zapasową musi utworzyć osoba, która go prowadzi.",
+  "channel_backup_restore": "Jak ją przywrócić",
+  "channel_restore_folder": "Przenieś go do folderu „{{folder}}” w folderze danych węzła.",
+  "channel_restore_name": "Zmień nazwę pliku na adres kanału, bez rozszerzenia:",
+  "channel_restore_once": "Nigdy nie uruchamiaj tego samego kanału na dwóch węzłach jednocześnie.",
+  "channel_restore_start": "Uruchom węzeł, a potem wykonaj:",
+  "channel_restore_stop": "Zatrzymaj węzeł lub skonfiguruj nowy.",
+  "channel_backup_saved": "Mam plik"
 }

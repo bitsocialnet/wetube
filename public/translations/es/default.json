@@ -431,5 +431,22 @@
   "account_disabled": "El servicio ha desactivado esta cuenta.",
   "account_connection_restricted": "No se pueden crear cuentas nuevas a través de una VPN, un proxy o un relay privado. Desactívalo y vuelve a intentarlo. Después podrás iniciar sesión desde cualquier conexión.",
   "account_address_limit": "Esta conexión ha alcanzado el límite de cuentas nuevas. Inicia sesión en una cuenta que ya tengas o vuelve a intentarlo más tarde.",
-  "account_unlock_failed": "No se ha podido abrir la cuenta. Restaura una copia de seguridad de su clave."
+  "account_unlock_failed": "No se ha podido abrir la cuenta. Restaura una copia de seguridad de su clave.",
+  "back_up_channel": "Hacer copia del canal",
+  "channel_backup": "Copia de seguridad del canal",
+  "channel_backup_account": "Tu cuenta es aparte. Descarga también su copia de seguridad en",
+  "channel_backup_check": "Comprueba que el archivo {{file}} esté en tus descargas. El enlace solo funciona una vez.",
+  "channel_backup_failed": "No se pudo preparar la copia de seguridad: {{error}}",
+  "channel_backup_last": "Última copia de seguridad: {{time}}",
+  "channel_backup_none": "Si pierdes tu nodo sin una copia de seguridad, pierdes este canal.",
+  "channel_backup_note": "El archivo contiene los enlaces de los videos, los comentarios y la clave privada del canal, pero no los archivos de video. Quien lo tenga puede tomar el control del canal, así que guárdalo en un lugar seguro.",
+  "channel_backup_preparing": "Preparando la copia de seguridad…",
+  "channel_backup_refused": "Tu nodo no entrega las claves de sus canales. Quien lo administra tiene que hacer la copia de seguridad.",
+  "channel_backup_restore": "Cómo restaurarla",
+  "channel_restore_folder": "Muévelo a la carpeta «{{folder}}» de la carpeta de datos del nodo.",
+  "channel_restore_name": "Cambia el nombre del archivo por la dirección del canal, sin extensión:",
+  "channel_restore_once": "Nunca ejecutes el mismo canal en dos nodos a la vez.",
+  "channel_restore_start": "Inicia el nodo y luego ejecuta:",
+  "channel_restore_stop": "Detén el nodo o configura uno nuevo.",
+  "channel_backup_saved": "Tengo el archivo"
 }
