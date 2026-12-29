@@ -30,6 +30,26 @@ describe('checkSource', () => {
     expect(await checkSource(youtube)).toBe('no-answer');
   });
 
+  it.each([
+    ['https://archive.org/download/sintel/sintel.mp4', 'no-answer'],
+    ['https://archive.org/download/sintel/sintel.webm', 'no-answer'],
+    ['https://archive.org/download/sintel/sintel.ogv', 'unknown'],
+    ['https://archive.org/download/sintel/SINTEL.MOV?download=1', 'unknown'],
+  ])('reads a failure of %s as %s in a browser that plays only MP4 and WebM', async (url, health) => {
+    vi.stubGlobal('window', { setTimeout, clearTimeout });
+    vi.stubGlobal('document', {
+      createElement: () => ({
+        load: () => {},
+        removeAttribute: () => {},
+        canPlayType: (type: string) => (type === 'video/webm' ? 'maybe' : ''),
+        set src(_: string) {
+          queueMicrotask(() => (this as unknown as { onerror: () => void }).onerror());
+        },
+      }),
+    });
+    expect(await checkSource(source(url))).toBe(health);
+  });
+
   it('claims nothing about a host that cannot be asked', async () => {
     const host = vi.fn();
     vi.stubGlobal('fetch', host);
