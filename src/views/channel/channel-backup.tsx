@@ -29,7 +29,8 @@ export const ChannelBackup = ({ channelAddress }: { channelAddress: string }) =>
 
   const start = () => {
     setOpen(true);
-    void exportCommunity();
+    // Each file stays on the node, key included, until it is downloaded. So a link that wasn't used is offered again.
+    if (state !== 'exporting' && (!url || url === usedUrl)) void exportCommunity();
   };
   const refused = (error as { code?: string } | undefined)?.code === 'ERR_PRIVATE_KEY_EXPORT_NOT_ALLOWED';
   return (
