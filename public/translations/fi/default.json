@@ -383,13 +383,13 @@
   "your_node_note": "Yhdistä itse ylläpitämäsi solmu, niin voit isännöidä kanavia ja lataus nopeutuu. Jos haluat oman solmun, asenna",
   "post_was_deleted": "Kanava on poistanut tämän julkaisun.",
   "health_checking": "Tarkistetaan videoitasi: {{done}}/{{total}}",
-  "health_fine": "Kuolleita linkkejä ei löytynyt. Jokaisella videolla on vähintään kaksi lähdettä.",
+  "health_fine": "Ei korjattavaa. Jokaisella tarkistetulla videolla on vähintään kaksi lähdettä.",
   "health_gone": "Poistettu tai yksityinen: {{sources}}",
   "health_no_answer": "Ei vastausta: {{sources}}",
-  "health_nothing_plays": "Mikään lähde ei toimi",
+  "health_nothing_plays": "Toimivaa lähdettä ei löytynyt",
   "health_older": "Tarkista vanhemmat videot",
   "health_private": "Vain sinä näet tämän.",
-  "health_problems": "Videot, joissa on kuollut linkki tai vain yksi lähde: {{number}}",
+  "health_problems": "Videot, joissa on linkkiongelma tai vain yksi lähde: {{number}}",
   "health_title": "Lähteiden tarkistus",
   "health_only_source": "Ainoa lähde: {{source}}"
 }

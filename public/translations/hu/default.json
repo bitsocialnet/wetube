@@ -383,13 +383,13 @@
   "your_node_note": "Csatlakoztass egy általad futtatott csomópontot, hogy csatornákat üzemeltethess, és gyorsabb legyen a betöltés. Csomópont futtatásához telepítsd ezt:",
   "post_was_deleted": "Ezt a bejegyzést a csatornája törölte.",
   "health_checking": "Videóid ellenőrzése: {{done}} / {{total}}",
-  "health_fine": "Nincs halott hivatkozás. Minden videónak legalább két forrása van.",
+  "health_fine": "Nincs mit javítani. Minden ellenőrzött videónak legalább két forrása van.",
   "health_gone": "Eltávolítva vagy privát: {{sources}}",
   "health_no_answer": "Nem válaszol: {{sources}}",
-  "health_nothing_plays": "Egyik forrás sem működik",
+  "health_nothing_plays": "Nem található működő forrás",
   "health_older": "Régebbi videók ellenőrzése",
   "health_private": "Ezt csak te látod.",
-  "health_problems": "Halott hivatkozású vagy egyetlen forrású videók: {{number}}",
+  "health_problems": "Hibás hivatkozású vagy egyetlen forrású videók: {{number}}",
   "health_title": "Források ellenőrzése",
   "health_only_source": "Egyetlen forrás: {{source}}"
 }

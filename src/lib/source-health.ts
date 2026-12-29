@@ -27,12 +27,13 @@ const opensFile = (url: string) =>
     media.src = url;
   });
 
-// The formats only some browsers play. Chrome still opens Ogg for its sound, so its video codec is named.
-const FILE_TYPES: Record<string, string> = { mov: 'video/quicktime', ogv: 'video/ogg; codecs="theora"', webm: 'video/webm' };
+// Chrome opens Ogg files for their sound alone, so their video codec is named.
+const FILE_TYPES: Record<string, string> = { m4v: 'video/mp4', mov: 'video/quicktime', mp4: 'video/mp4', ogv: 'video/ogg; codecs="theora"', webm: 'video/webm' };
 
-const playsHere = (url: string) => {
-  const type = FILE_TYPES[new URL(url).pathname.split('.').at(-1)?.toLowerCase() ?? ''];
-  return !type || document.createElement('video').canPlayType(type) !== '';
+// An address without a file extension, like most on IPFS, says nothing about the format.
+const mayPlayHere = (url: string) => {
+  const extension = /\.(\w+)$/.exec(new URL(url).pathname)?.[1].toLowerCase();
+  return !extension || document.createElement('video').canPlayType(FILE_TYPES[extension] ?? '') !== '';
 };
 
 /** Whether a source still has its video, found out the way the player does. */
@@ -40,7 +41,7 @@ export const checkSource = async (source: VideoSource): Promise<SourceHealth> =>
   if (source.kind === 'file') {
     for (const url of [source.playUrl, ...(source.alternativeUrls ?? [])]) if (await opensFile(url)) return 'works';
     // Another browser may play a file that this one can't, so its failure says nothing about the host.
-    return playsHere(source.playUrl) ? 'no-answer' : 'unknown';
+    return mayPlayHere(source.playUrl) ? 'no-answer' : 'unknown';
   }
   const answer = source.availabilityUrl && (await askHost(source.availabilityUrl));
   if (answer === 'available') return 'works';

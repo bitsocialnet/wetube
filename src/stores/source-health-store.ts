@@ -4,11 +4,12 @@ import type { VideoSource } from '../lib/video-sources';
 
 // A channel can have hundreds of videos on one host, which would turn away a burst of questions.
 const CHECKS_AT_ONCE = 4;
+const CLEAR_ANSWERS = new Set<SourceHealth | undefined>(['works', 'gone']);
 
 interface SourceHealthState {
   /** What each check found, by the source's playUrl. */
   answers: Readonly<Record<string, SourceHealth>>;
-  /** Checks these sources, in place of those still waiting. An answer is kept until the page reloads; a host that gave none is asked again each time. */
+  /** Checks these sources, in place of those still waiting. A clear answer is kept until the page reloads; without one, the host is asked again each time. */
   check: (sources: VideoSource[]) => void;
 }
 
@@ -20,7 +21,7 @@ export const createSourceHealthStore = (checkOne = checkSource) =>
       const source = waiting.shift();
       if (!source) return;
       const { playUrl } = source;
-      if (!checking.has(playUrl) && (get().answers[playUrl] ?? 'no-answer') === 'no-answer') {
+      if (!checking.has(playUrl) && !CLEAR_ANSWERS.has(get().answers[playUrl])) {
         checking.add(playUrl);
         const health = await checkOne(source);
         checking.delete(playUrl);

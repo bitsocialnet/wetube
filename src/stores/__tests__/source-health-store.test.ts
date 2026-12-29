@@ -31,16 +31,16 @@ describe('source health', () => {
     expect(getState().answers).toEqual({ a: 'gone', b: 'works', c: 'works', d: 'works', e: 'works' });
   });
 
-  it('asks a host that gave no answer again the next time, and keeps the old result until then', async () => {
+  it.each<SourceHealth>(['no-answer', 'unknown'])('asks a host again the next time after %s, and keeps the old result until then', async (health) => {
     const { check, answer, asked } = manualChecks();
     const { getState } = createSourceHealthStore(check);
     getState().check(sources('a', 'b', 'a'));
-    await answer('a', 'no-answer');
+    await answer('a', health);
     await answer('b');
     expect(asked()).toEqual(['a', 'b']);
     getState().check(sources('a', 'b'));
     expect(asked()).toEqual(['a', 'b', 'a']);
-    expect(getState().answers).toEqual({ a: 'no-answer', b: 'works' });
+    expect(getState().answers).toEqual({ a: health, b: 'works' });
     await answer('a');
     expect(getState().answers).toEqual({ a: 'works', b: 'works' });
   });

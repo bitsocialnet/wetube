@@ -383,13 +383,13 @@
   "your_node_note": "Conectează un nod al tău pentru a găzdui canale și a încărca mai repede. Pentru a rula unul, instalează",
   "post_was_deleted": "Canalul a șters această postare.",
   "health_checking": "Se verifică videoclipurile tale: {{done}} din {{total}}",
-  "health_fine": "Nu s-au găsit linkuri nefuncționale. Fiecare videoclip are cel puțin două surse.",
+  "health_fine": "Nimic de remediat. Fiecare videoclip verificat are cel puțin două surse.",
   "health_gone": "Eliminat sau privat: {{sources}}",
   "health_no_answer": "Niciun răspuns: {{sources}}",
-  "health_nothing_plays": "Nicio sursă nu funcționează",
+  "health_nothing_plays": "Nu s-a găsit nicio sursă funcțională",
   "health_older": "Verifică videoclipurile mai vechi",
   "health_private": "Doar tu poți vedea asta.",
-  "health_problems": "Videoclipuri cu un link nefuncțional sau o singură sursă: {{number}}",
+  "health_problems": "Videoclipuri cu o problemă de link sau o singură sursă: {{number}}",
   "health_title": "Verificarea surselor",
   "health_only_source": "Singura sursă: {{source}}"
 }

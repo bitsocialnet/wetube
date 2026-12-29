@@ -35,19 +35,21 @@ describe('checkSource', () => {
     ['https://archive.org/download/sintel/sintel.webm', 'no-answer'],
     ['https://archive.org/download/sintel/sintel.ogv', 'unknown'],
     ['https://archive.org/download/sintel/SINTEL.MOV?download=1', 'unknown'],
+    ['https://archive.org/download/sintel/sintel.avi', 'unknown'],
+    ['https://ipfs.io/ipfs/bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi', 'no-answer'],
   ])('reads a failure of %s as %s in a browser that plays only MP4 and WebM', async (url, health) => {
     vi.stubGlobal('window', { setTimeout, clearTimeout });
     vi.stubGlobal('document', {
       createElement: () => ({
         load: () => {},
         removeAttribute: () => {},
-        canPlayType: (type: string) => (type === 'video/webm' ? 'maybe' : ''),
+        canPlayType: (type: string) => (['video/mp4', 'video/webm'].includes(type) ? 'maybe' : ''),
         set src(_: string) {
           queueMicrotask(() => (this as unknown as { onerror: () => void }).onerror());
         },
       }),
     });
-    expect(await checkSource(source(url))).toBe(health);
+    expect(await checkSource(parseVideoSource(url, { linkHtmlTagName: 'video' }) as VideoSource)).toBe(health);
   });
 
   it('claims nothing about a host that cannot be asked', async () => {
