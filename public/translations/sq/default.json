@@ -426,5 +426,10 @@
   "health_private": "Vetëm ti mund ta shohësh këtë.",
   "health_problems": "Video me një problem lidhjeje ose vetëm një burim: {{number}}",
   "health_title": "Kontrolli i burimeve",
-  "health_only_source": "Burimi i vetëm: {{source}}"
+  "health_only_source": "Burimi i vetëm: {{source}}",
+  "account_service_invalid": "Shkruani emrin e hostit të një shërbimi llogarish Bitsocial.",
+  "account_disabled": "Shërbimi e ka çaktivizuar këtë llogari.",
+  "account_connection_restricted": "Llogaritë e reja nuk mund të krijohen përmes VPN-së, proxy-t ose një releje private. Çaktivizojeni dhe provoni përsëri. Më pas mund të hyni nga çdo lidhje.",
+  "account_address_limit": "Kjo lidhje ka arritur kufirin e llogarive të reja. Hyni në një llogari që keni tashmë ose provoni përsëri më vonë.",
+  "account_unlock_failed": "Llogaria nuk mund të hapej. Riktheni në vend të kësaj një kopje rezervë të çelësit të saj."
 }

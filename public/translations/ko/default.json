@@ -426,5 +426,10 @@
   "health_private": "나에게만 표시됩니다.",
   "health_problems": "링크에 문제가 있거나 소스가 하나뿐인 동영상: {{number}}",
   "health_title": "소스 확인",
-  "health_only_source": "유일한 소스: {{source}}"
+  "health_only_source": "유일한 소스: {{source}}",
+  "account_service_invalid": "Bitsocial 계정 서비스의 호스트 이름을 입력하세요.",
+  "account_disabled": "서비스에서 이 계정을 비활성화했습니다.",
+  "account_connection_restricted": "VPN, 프록시, 비공개 릴레이로 연결된 상태에서는 새 계정을 만들 수 없습니다. 끄고 다시 시도하세요. 계정을 만든 뒤에는 어떤 연결에서든 로그인할 수 있습니다.",
+  "account_address_limit": "이 연결에서 만들 수 있는 새 계정 수가 한도에 도달했습니다. 기존 계정으로 로그인하거나 나중에 다시 시도하세요.",
+  "account_unlock_failed": "계정을 열지 못했습니다. 대신 계정 키의 백업을 복원하세요."
 }

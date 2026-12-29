@@ -426,5 +426,10 @@
   "health_private": "Bara du kan se detta.",
   "health_problems": "Videor med ett länkproblem eller bara en källa: {{number}}",
   "health_title": "Källkontroll",
-  "health_only_source": "Enda källan: {{source}}"
+  "health_only_source": "Enda källan: {{source}}",
+  "account_service_invalid": "Ange värdnamnet för en Bitsocial-kontotjänst.",
+  "account_disabled": "Tjänsten har inaktiverat det här kontot.",
+  "account_connection_restricted": "Nya konton kan inte skapas via VPN, proxy eller privat relä. Stäng av det och försök igen. Därefter kan du logga in från vilken anslutning som helst.",
+  "account_address_limit": "Den här anslutningen har nått gränsen för nya konton. Logga in på ett konto du redan har, eller försök igen senare.",
+  "account_unlock_failed": "Kontot kunde inte öppnas. Återställ en säkerhetskopia av dess nyckel i stället."
 }

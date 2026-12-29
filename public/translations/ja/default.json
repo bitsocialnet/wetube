@@ -426,5 +426,10 @@
   "health_private": "これはあなただけに表示されます。",
   "health_problems": "リンクに問題がある、またはソースが 1 つだけの動画: {{number}}",
   "health_title": "ソースの確認",
-  "health_only_source": "唯一のソース: {{source}}"
+  "health_only_source": "唯一のソース: {{source}}",
+  "account_service_invalid": "Bitsocial アカウントサービスのホスト名を入力してください。",
+  "account_disabled": "このアカウントはサービス側で無効にされています。",
+  "account_connection_restricted": "VPN、プロキシ、プライベートリレーを使った接続では、新しいアカウントを作成できません。オフにしてもう一度試してください。作成後は、どの接続からでもログインできます。",
+  "account_address_limit": "この接続から作成できる新規アカウント数の上限に達しました。お持ちのアカウントでログインするか、時間をおいてもう一度試してください。",
+  "account_unlock_failed": "アカウントを開けませんでした。代わりに鍵のバックアップを復元してください。"
 }

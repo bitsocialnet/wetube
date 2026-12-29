@@ -426,5 +426,10 @@
   "health_private": "仅你可见。",
   "health_problems": "链接有问题或只有一个来源的视频：{{number}}",
   "health_title": "来源检查",
-  "health_only_source": "唯一来源：{{source}}"
+  "health_only_source": "唯一来源：{{source}}",
+  "account_service_invalid": "请输入 Bitsocial 账号服务的主机名。",
+  "account_disabled": "此服务已停用该账号。",
+  "account_connection_restricted": "使用 VPN、代理服务器或专用代理（Private Relay）时无法创建新账号。请将其关闭后重试。创建完成后，使用任何网络连接都可以登录。",
+  "account_address_limit": "此网络连接可创建的新账号数量已达上限。请登录已有账号，或稍后再试。",
+  "account_unlock_failed": "无法打开账号。请改为恢复其密钥的备份。"
 }

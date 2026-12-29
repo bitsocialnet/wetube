@@ -426,5 +426,10 @@
   "health_private": "Alleen jij kunt dit zien.",
   "health_problems": "Video's met een linkprobleem of maar één bron: {{number}}",
   "health_title": "Broncontrole",
-  "health_only_source": "Enige bron: {{source}}"
+  "health_only_source": "Enige bron: {{source}}",
+  "account_service_invalid": "Voer de hostnaam van een Bitsocial-accountdienst in.",
+  "account_disabled": "De dienst heeft dit account uitgeschakeld.",
+  "account_connection_restricted": "Via een VPN, proxy of privédoorgifte kun je geen nieuw account aanmaken. Schakel die uit en probeer het opnieuw. Daarna kun je via elke verbinding inloggen.",
+  "account_address_limit": "Voor deze verbinding is het maximale aantal nieuwe accounts bereikt. Log in bij een bestaand account of probeer het later opnieuw.",
+  "account_unlock_failed": "Het account kon niet worden geopend. Zet in plaats daarvan een back-up van de sleutel terug."
 }

@@ -426,5 +426,10 @@
   "health_private": "Bunu yalnızca sen görebilirsin.",
   "health_problems": "Bağlantı sorunu olan veya tek kaynaklı videolar: {{number}}",
   "health_title": "Kaynak denetimi",
-  "health_only_source": "Tek kaynak: {{source}}"
+  "health_only_source": "Tek kaynak: {{source}}",
+  "account_service_invalid": "Bir Bitsocial hesap hizmetinin ana makine adını girin.",
+  "account_disabled": "Hizmet bu hesabı devre dışı bıraktı.",
+  "account_connection_restricted": "VPN, proxy veya özel geçiş üzerinden yeni hesap oluşturulamaz. Kapatıp tekrar deneyin. Sonrasında herhangi bir bağlantıdan giriş yapabilirsiniz.",
+  "account_address_limit": "Bu bağlantı yeni hesap sınırına ulaştı. Zaten sahip olduğunuz bir hesaba giriş yapın veya daha sonra tekrar deneyin.",
+  "account_unlock_failed": "Hesap açılamadı. Bunun yerine anahtarının yedeğini geri yükleyin."
 }

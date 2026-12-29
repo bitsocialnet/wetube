@@ -426,5 +426,10 @@
   "health_private": "Bare du kan se dette.",
   "health_problems": "Videoer med et lenkeproblem eller bare én kilde: {{number}}",
   "health_title": "Kildesjekk",
-  "health_only_source": "Eneste kilde: {{source}}"
+  "health_only_source": "Eneste kilde: {{source}}",
+  "account_service_invalid": "Skriv inn vertsnavnet til en Bitsocial-kontotjeneste.",
+  "account_disabled": "Tjenesten har deaktivert denne kontoen.",
+  "account_connection_restricted": "Nye kontoer kan ikke opprettes via VPN, proxy eller privat relé. Slå det av og prøv igjen. Etterpå kan du logge inn fra hvilken som helst tilkobling.",
+  "account_address_limit": "Denne tilkoblingen har nådd grensen for nye kontoer. Logg inn på en konto du allerede har, eller prøv igjen senere.",
+  "account_unlock_failed": "Kontoen kunne ikke åpnes. Gjenopprett en sikkerhetskopi av nøkkelen i stedet."
 }

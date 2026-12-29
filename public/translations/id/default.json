@@ -426,5 +426,10 @@
   "health_private": "Hanya Anda yang dapat melihat ini.",
   "health_problems": "Video dengan masalah tautan atau hanya satu sumber: {{number}}",
   "health_title": "Pemeriksaan sumber",
-  "health_only_source": "Satu-satunya sumber: {{source}}"
+  "health_only_source": "Satu-satunya sumber: {{source}}",
+  "account_service_invalid": "Masukkan nama host layanan akun Bitsocial.",
+  "account_disabled": "Layanan telah menonaktifkan akun ini.",
+  "account_connection_restricted": "Akun baru tidak dapat dibuat melalui VPN, proxy, atau relay pribadi. Matikan lalu coba lagi. Setelah itu, Anda dapat masuk dari koneksi mana pun.",
+  "account_address_limit": "Koneksi ini telah mencapai batas akun baru. Masuk ke akun yang sudah Anda miliki, atau coba lagi nanti.",
+  "account_unlock_failed": "Akun tidak dapat dibuka. Pulihkan cadangan kuncinya sebagai gantinya."
 }

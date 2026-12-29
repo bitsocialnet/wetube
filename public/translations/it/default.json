@@ -426,5 +426,10 @@
   "health_private": "Solo tu puoi vederlo.",
   "health_problems": "Video con un problema in un link o una sola fonte: {{number}}",
   "health_title": "Controllo delle fonti",
-  "health_only_source": "Unica fonte: {{source}}"
+  "health_only_source": "Unica fonte: {{source}}",
+  "account_service_invalid": "Inserisci il nome host di un servizio account Bitsocial.",
+  "account_disabled": "Il servizio ha disattivato questo account.",
+  "account_connection_restricted": "Non è possibile creare nuovi account tramite VPN, proxy o relay privato. Disattivalo e riprova. In seguito potrai accedere da qualsiasi connessione.",
+  "account_address_limit": "Questa connessione ha raggiunto il limite di nuovi account. Accedi a un account che hai già o riprova più tardi.",
+  "account_unlock_failed": "Impossibile aprire l’account. Ripristina invece un backup della sua chiave."
 }

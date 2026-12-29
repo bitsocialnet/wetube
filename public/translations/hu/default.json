@@ -426,5 +426,10 @@
   "health_private": "Ezt csak te látod.",
   "health_problems": "Hibás hivatkozású vagy egyetlen forrású videók: {{number}}",
   "health_title": "Források ellenőrzése",
-  "health_only_source": "Egyetlen forrás: {{source}}"
+  "health_only_source": "Egyetlen forrás: {{source}}",
+  "account_service_invalid": "Add meg egy Bitsocial-fiókszolgáltatás gazdagépnevét.",
+  "account_disabled": "A szolgáltatás letiltotta ezt a fiókot.",
+  "account_connection_restricted": "VPN-en, proxyn vagy privát átjátszón keresztül nem hozható létre új fiók. Kapcsold ki, és próbáld újra. Utána bármilyen kapcsolatról bejelentkezhetsz.",
+  "account_address_limit": "Erről a kapcsolatról már nem hozható létre több új fiók. Jelentkezz be egy meglévő fiókodba, vagy próbáld újra később.",
+  "account_unlock_failed": "A fiókot nem sikerült megnyitni. Állítsd vissza inkább a kulcsa biztonsági mentését."
 }

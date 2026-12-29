@@ -426,5 +426,10 @@
   "health_private": "Ikaw lang ang nakakakita nito.",
   "health_problems": "Mga video na may problema sa link o iisa lang ang pinagmulan: {{number}}",
   "health_title": "Pagsusuri ng mga pinagmulan",
-  "health_only_source": "Tanging pinagmulan: {{source}}"
+  "health_only_source": "Tanging pinagmulan: {{source}}",
+  "account_service_invalid": "Ilagay ang hostname ng isang serbisyo ng account ng Bitsocial.",
+  "account_disabled": "Na-disable ng serbisyo ang account na ito.",
+  "account_connection_restricted": "Hindi makakagawa ng bagong account gamit ang VPN, proxy o private relay. I-off ito at subukan ulit. Pagkatapos nito, makakapag-log in ka mula sa anumang koneksyon.",
+  "account_address_limit": "Naabot na ng koneksyong ito ang limitasyon sa mga bagong account. Mag-log in sa account na mayroon ka na, o subukan ulit mamaya.",
+  "account_unlock_failed": "Hindi mabuksan ang account. I-restore na lang ang backup ng susi nito."
 }

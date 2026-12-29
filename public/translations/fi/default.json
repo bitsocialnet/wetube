@@ -426,5 +426,10 @@
   "health_private": "Vain sinä näet tämän.",
   "health_problems": "Videot, joissa on linkkiongelma tai vain yksi lähde: {{number}}",
   "health_title": "Lähteiden tarkistus",
-  "health_only_source": "Ainoa lähde: {{source}}"
+  "health_only_source": "Ainoa lähde: {{source}}",
+  "account_service_invalid": "Anna Bitsocial-tilipalvelun isäntänimi.",
+  "account_disabled": "Palvelu on poistanut tämän tilin käytöstä.",
+  "account_connection_restricted": "Uusia tilejä ei voi luoda VPN:n, välityspalvelimen tai yksityisen välityksen kautta. Poista se käytöstä ja yritä uudelleen. Sen jälkeen voit kirjautua sisään mistä tahansa yhteydestä.",
+  "account_address_limit": "Tämän yhteyden uusien tilien raja on täynnä. Kirjaudu tilille, joka sinulla jo on, tai yritä myöhemmin uudelleen.",
+  "account_unlock_failed": "Tiliä ei voitu avata. Palauta sen sijaan sen avaimen varmuuskopio."
 }

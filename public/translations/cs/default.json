@@ -426,5 +426,10 @@
   "health_private": "Vidíte to jen vy.",
   "health_problems": "Videa s problémem s odkazem nebo jen jedním zdrojem: {{number}}",
   "health_title": "Kontrola zdrojů",
-  "health_only_source": "Jediný zdroj: {{source}}"
+  "health_only_source": "Jediný zdroj: {{source}}",
+  "account_service_invalid": "Zadejte název hostitele služby účtů Bitsocial.",
+  "account_disabled": "Služba tento účet deaktivovala.",
+  "account_connection_restricted": "Přes VPN, proxy ani soukromý přenos nelze vytvářet nové účty. Vypněte je a zkuste to znovu. Potom se můžete přihlásit z jakéhokoli připojení.",
+  "account_address_limit": "Toto připojení dosáhlo limitu nových účtů. Přihlaste se k účtu, který už máte, nebo to zkuste později.",
+  "account_unlock_failed": "Účet se nepodařilo otevřít. Obnovte místo toho zálohu jeho klíče."
 }

@@ -426,5 +426,10 @@
   "health_private": "Tylko Ty to widzisz.",
   "health_problems": "Filmy z problemem z linkiem lub tylko jednym źródłem: {{number}}",
   "health_title": "Sprawdzanie źródeł",
-  "health_only_source": "Jedyne źródło: {{source}}"
+  "health_only_source": "Jedyne źródło: {{source}}",
+  "account_service_invalid": "Wpisz nazwę hosta usługi kont Bitsocial.",
+  "account_disabled": "Usługa wyłączyła to konto.",
+  "account_connection_restricted": "Nie można tworzyć nowych kont przez VPN, proxy ani przekaźnik prywatny. Wyłącz je i spróbuj ponownie. Potem możesz logować się z dowolnego połączenia.",
+  "account_address_limit": "To połączenie osiągnęło limit nowych kont. Zaloguj się na konto, które już masz, lub spróbuj ponownie później.",
+  "account_unlock_failed": "Nie udało się otworzyć konta. Zamiast tego przywróć kopię zapasową jego klucza."
 }

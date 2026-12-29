@@ -45,6 +45,16 @@ const getErrorText = (t: TFunction, code: string) => {
       return t('bot_check_failed');
     case 'rate_limited':
       return t('too_many_attempts');
+    case 'invalid_service':
+      return t('account_service_invalid');
+    case 'account_disabled':
+      return t('account_disabled');
+    case 'unlock_failed':
+      return t('account_unlock_failed');
+    case 'connection_restricted':
+      return t('account_connection_restricted');
+    case 'address_limit':
+      return t('account_address_limit');
     default:
       return t('account_service_unavailable');
   }
