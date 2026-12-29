@@ -97,7 +97,7 @@ export const ChannelHealth = ({ channelAddress, communities }: ChannelHealthProp
       <p className={ui.hint} role='status'>
         {progress ?? t('health_private')}
       </p>
-      {!progress && hasMore && videos.length >= VIDEOS_AT_ONCE && (
+      {!progress && hasMore && feed.length >= VIDEOS_AT_ONCE && (
         <button type='button' className={ui.quiet} onClick={() => void loadMore()}>
           {t('health_older')}
         </button>
