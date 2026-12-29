@@ -381,5 +381,15 @@
   "your_channels": "Mga channel mo",
   "your_node": "Ang Bitsocial node mo",
   "your_node_note": "Ikonekta ang isang node na pinapatakbo mo para mag-host ng mga channel at mas mabilis na mag-load. Para magpatakbo ng node, i-install ang",
-  "post_was_deleted": "Na-delete ng channel nito ang post na ito."
+  "post_was_deleted": "Na-delete ng channel nito ang post na ito.",
+  "health_checking": "Sinusuri ang mga video mo: {{done}} sa {{total}}",
+  "health_fine": "Walang kailangang ayusin. May hindi bababa sa dalawang pinagmulan ang bawat nasuring video.",
+  "health_gone": "Inalis o pribado: {{sources}}",
+  "health_no_answer": "Walang tugon: {{sources}}",
+  "health_nothing_plays": "Walang nakitang gumaganang pinagmulan",
+  "health_older": "Suriin ang mga mas lumang video",
+  "health_private": "Ikaw lang ang nakakakita nito.",
+  "health_problems": "Mga video na may problema sa link o iisa lang ang pinagmulan: {{number}}",
+  "health_title": "Pagsusuri ng mga pinagmulan",
+  "health_only_source": "Tanging pinagmulan: {{source}}"
 }

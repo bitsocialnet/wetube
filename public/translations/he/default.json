@@ -381,5 +381,15 @@
   "your_channels": "הערוצים שלך",
   "your_node": "צומת Bitsocial שלך",
   "your_node_note": "אפשר לחבר צומת בהפעלתך כדי לארח ערוצים ולטעון מהר יותר. כדי להפעיל צומת, יש להתקין את",
-  "post_was_deleted": "הערוץ מחק את הפוסט הזה."
+  "post_was_deleted": "הערוץ מחק את הפוסט הזה.",
+  "health_checking": "בודק את הסרטונים שלך: {{done}} מתוך {{total}}",
+  "health_fine": "אין מה לתקן. לכל סרטון שנבדק יש לפחות שני מקורות.",
+  "health_gone": "הוסר או פרטי: {{sources}}",
+  "health_no_answer": "אין תגובה: {{sources}}",
+  "health_nothing_plays": "לא נמצא מקור פעיל",
+  "health_older": "בדיקת סרטונים ישנים יותר",
+  "health_private": "רק לך זה מוצג.",
+  "health_problems": "סרטונים עם בעיה בקישור או מקור אחד בלבד: {{number}}",
+  "health_title": "בדיקת מקורות",
+  "health_only_source": "המקור היחיד: {{source}}"
 }

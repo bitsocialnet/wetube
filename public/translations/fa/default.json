@@ -381,5 +381,15 @@
   "your_channels": "کانال‌های شما",
   "your_node": "گره Bitsocial شما",
   "your_node_note": "برای میزبانی کانال‌ها و بارگیری سریع‌تر، به گره‌ای که خودتان اجرا می‌کنید وصل شوید. برای راه‌اندازی گره، این را نصب کنید:",
-  "post_was_deleted": "کانال این پست را حذف کرده است."
+  "post_was_deleted": "کانال این پست را حذف کرده است.",
+  "health_checking": "در حال بررسی ویدیوهای شما: {{done}} از {{total}}",
+  "health_fine": "چیزی برای اصلاح نیست. هر ویدیوی بررسی‌شده دست‌کم دو منبع دارد.",
+  "health_gone": "حذف‌شده یا خصوصی: {{sources}}",
+  "health_no_answer": "بدون پاسخ: {{sources}}",
+  "health_nothing_plays": "منبع سالمی پیدا نشد",
+  "health_older": "بررسی ویدیوهای قدیمی‌تر",
+  "health_private": "فقط شما این را می‌بینید.",
+  "health_problems": "ویدیوهای دارای مشکل پیوند یا فقط یک منبع: {{number}}",
+  "health_title": "بررسی منابع",
+  "health_only_source": "تنها منبع: {{source}}"
 }

@@ -381,5 +381,15 @@
   "your_channels": "Kanallarınız",
   "your_node": "Bitsocial düğümünüz",
   "your_node_note": "Kanal barındırmak ve daha hızlı yüklemek için kendi çalıştırdığınız bir düğümü bağlayın. Düğüm çalıştırmak için şunu yükleyin:",
-  "post_was_deleted": "Bu gönderi, kanalı tarafından silindi."
+  "post_was_deleted": "Bu gönderi, kanalı tarafından silindi.",
+  "health_checking": "Videoların denetleniyor: {{done}}/{{total}}",
+  "health_fine": "Düzeltilecek bir şey yok. Denetlenen her videonun en az iki kaynağı var.",
+  "health_gone": "Kaldırılmış veya gizli: {{sources}}",
+  "health_no_answer": "Yanıt yok: {{sources}}",
+  "health_nothing_plays": "Çalışan kaynak bulunamadı",
+  "health_older": "Daha eski videoları denetle",
+  "health_private": "Bunu yalnızca sen görebilirsin.",
+  "health_problems": "Bağlantı sorunu olan veya tek kaynaklı videolar: {{number}}",
+  "health_title": "Kaynak denetimi",
+  "health_only_source": "Tek kaynak: {{source}}"
 }

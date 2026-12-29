@@ -381,5 +381,15 @@
   "your_channels": "Je kanalen",
   "your_node": "Je Bitsocial-node",
   "your_node_note": "Verbind een node die je zelf draait om kanalen te hosten en sneller te laden. Installeer hiervoor",
-  "post_was_deleted": "Het kanaal heeft deze post verwijderd."
+  "post_was_deleted": "Het kanaal heeft deze post verwijderd.",
+  "health_checking": "Je video's worden gecontroleerd: {{done}} van {{total}}",
+  "health_fine": "Niets te herstellen. Elke gecontroleerde video heeft minstens twee bronnen.",
+  "health_gone": "Verwijderd of privé: {{sources}}",
+  "health_no_answer": "Geen antwoord: {{sources}}",
+  "health_nothing_plays": "Geen werkende bron gevonden",
+  "health_older": "Oudere video's controleren",
+  "health_private": "Alleen jij kunt dit zien.",
+  "health_problems": "Video's met een linkprobleem of maar één bron: {{number}}",
+  "health_title": "Broncontrole",
+  "health_only_source": "Enige bron: {{source}}"
 }

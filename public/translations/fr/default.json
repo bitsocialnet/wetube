@@ -381,5 +381,15 @@
   "your_channels": "Vos chaînes",
   "your_node": "Votre nœud Bitsocial",
   "your_node_note": "Connectez un nœud que vous gérez pour héberger des chaînes et charger plus vite. Pour en lancer un, installez",
-  "post_was_deleted": "Sa chaîne a supprimé ce post."
+  "post_was_deleted": "Sa chaîne a supprimé ce post.",
+  "health_checking": "Vérification de vos vidéos : {{done}} sur {{total}}",
+  "health_fine": "Rien à corriger. Chaque vidéo vérifiée a au moins deux sources.",
+  "health_gone": "Supprimée ou privée : {{sources}}",
+  "health_no_answer": "Pas de réponse : {{sources}}",
+  "health_nothing_plays": "Aucune source fonctionnelle trouvée",
+  "health_older": "Vérifier les vidéos plus anciennes",
+  "health_private": "Vous seul pouvez voir ceci.",
+  "health_problems": "Vidéos avec un problème de lien ou une seule source : {{number}}",
+  "health_title": "Vérification des sources",
+  "health_only_source": "Seule source : {{source}}"
 }

@@ -381,5 +381,15 @@
   "your_channels": "내 채널",
   "your_node": "내 Bitsocial 노드",
   "your_node_note": "직접 운영하는 노드를 연결하면 채널을 호스팅하고 더 빠르게 로드할 수 있습니다. 노드를 운영하려면 다음을 설치하세요:",
-  "post_was_deleted": "채널에서 이 게시물을 삭제했습니다."
+  "post_was_deleted": "채널에서 이 게시물을 삭제했습니다.",
+  "health_checking": "동영상 확인 중: {{total}}개 중 {{done}}개",
+  "health_fine": "고칠 것이 없습니다. 확인한 모든 동영상에 소스가 두 개 이상 있습니다.",
+  "health_gone": "삭제되었거나 비공개: {{sources}}",
+  "health_no_answer": "응답 없음: {{sources}}",
+  "health_nothing_plays": "작동하는 소스를 찾지 못했습니다",
+  "health_older": "이전 동영상 확인",
+  "health_private": "나에게만 표시됩니다.",
+  "health_problems": "링크에 문제가 있거나 소스가 하나뿐인 동영상: {{number}}",
+  "health_title": "소스 확인",
+  "health_only_source": "유일한 소스: {{source}}"
 }

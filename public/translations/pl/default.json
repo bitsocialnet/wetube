@@ -381,5 +381,15 @@
   "your_channels": "Twoje kanały",
   "your_node": "Twój węzeł Bitsocial",
   "your_node_note": "Połącz własny węzeł, aby hostować kanały i szybciej wczytywać treści. Aby go uruchomić, zainstaluj",
-  "post_was_deleted": "Kanał skasował ten post."
+  "post_was_deleted": "Kanał skasował ten post.",
+  "health_checking": "Sprawdzanie Twoich filmów: {{done}} z {{total}}",
+  "health_fine": "Nie ma nic do naprawy. Każdy sprawdzony film ma co najmniej dwa źródła.",
+  "health_gone": "Usunięty lub prywatny: {{sources}}",
+  "health_no_answer": "Brak odpowiedzi: {{sources}}",
+  "health_nothing_plays": "Nie znaleziono działającego źródła",
+  "health_older": "Sprawdź starsze filmy",
+  "health_private": "Tylko Ty to widzisz.",
+  "health_problems": "Filmy z problemem z linkiem lub tylko jednym źródłem: {{number}}",
+  "health_title": "Sprawdzanie źródeł",
+  "health_only_source": "Jedyne źródło: {{source}}"
 }

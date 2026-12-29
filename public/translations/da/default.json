@@ -381,5 +381,15 @@
   "your_channels": "Dine kanaler",
   "your_node": "Din Bitsocial-node",
   "your_node_note": "Tilslut en node, du selv driver, for at hoste kanaler og indlæse hurtigere. For at køre en skal du installere",
-  "post_was_deleted": "Kanalen har slettet dette opslag."
+  "post_was_deleted": "Kanalen har slettet dette opslag.",
+  "health_checking": "Tjekker dine videoer: {{done}} af {{total}}",
+  "health_fine": "Intet at rette. Hver tjekket video har mindst to kilder.",
+  "health_gone": "Fjernet eller privat: {{sources}}",
+  "health_no_answer": "Intet svar: {{sources}}",
+  "health_nothing_plays": "Ingen fungerende kilde fundet",
+  "health_older": "Tjek ældre videoer",
+  "health_private": "Kun du kan se dette.",
+  "health_problems": "Videoer med et linkproblem eller kun én kilde: {{number}}",
+  "health_title": "Kildetjek",
+  "health_only_source": "Eneste kilde: {{source}}"
 }

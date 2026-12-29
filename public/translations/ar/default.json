@@ -381,5 +381,15 @@
   "your_channels": "قنواتك",
   "your_node": "عقدة Bitsocial الخاصة بك",
   "your_node_note": "اربط عقدة تشغّلها بنفسك لاستضافة القنوات والتحميل بسرعة أكبر. لتشغيل عقدة، ثبِّت",
-  "post_was_deleted": "حذفت القناة هذا المنشور."
+  "post_was_deleted": "حذفت القناة هذا المنشور.",
+  "health_checking": "جارٍ فحص فيديوهاتك: {{done}} من {{total}}",
+  "health_fine": "لا شيء يحتاج إلى إصلاح. لكل فيديو تم فحصه مصدران على الأقل.",
+  "health_gone": "محذوف أو خاص: {{sources}}",
+  "health_no_answer": "لا استجابة: {{sources}}",
+  "health_nothing_plays": "لم يُعثر على مصدر يعمل",
+  "health_older": "فحص الفيديوهات الأقدم",
+  "health_private": "أنت فقط من يرى هذا.",
+  "health_problems": "فيديوهات فيها مشكلة في رابط أو لها مصدر واحد فقط: {{number}}",
+  "health_title": "فحص المصادر",
+  "health_only_source": "المصدر الوحيد: {{source}}"
 }
