@@ -381,5 +381,15 @@
   "your_channels": "Kanalet e tua",
   "your_node": "Nyja jote Bitsocial",
   "your_node_note": "Lidh një nyje tënden për të strehuar kanale dhe për të ngarkuar më shpejt. Për të vënë në punë një të tillë, instalo",
-  "post_was_deleted": "Kanali e fshiu këtë postim."
+  "post_was_deleted": "Kanali e fshiu këtë postim.",
+  "health_checking": "Po kontrollohen videot e tua: {{done}} nga {{total}}",
+  "health_fine": "Nuk u gjetën lidhje të vdekura. Çdo video ka të paktën dy burime.",
+  "health_gone": "E hequr ose private: {{sources}}",
+  "health_no_answer": "Pa përgjigje: {{sources}}",
+  "health_no_backup": "Pa burim rezervë për {{source}}",
+  "health_nothing_plays": "Asnjë burim nuk funksionon",
+  "health_older": "Kontrollo videot më të vjetra",
+  "health_private": "Vetëm ti mund ta shohësh këtë.",
+  "health_problems": "Video me një lidhje të vdekur ose vetëm një burim: {{number}}",
+  "health_title": "Kontrolli i burimeve"
 }

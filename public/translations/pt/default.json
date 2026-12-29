@@ -381,5 +381,15 @@
   "your_channels": "Seus canais",
   "your_node": "Seu nó do Bitsocial",
   "your_node_note": "Conecte um nó seu para hospedar canais e carregar mais rápido. Para ter um, instale",
-  "post_was_deleted": "O canal excluiu este post."
+  "post_was_deleted": "O canal excluiu este post.",
+  "health_checking": "Verificando seus vídeos: {{done}} de {{total}}",
+  "health_fine": "Nenhum link quebrado encontrado. Cada vídeo tem pelo menos duas fontes.",
+  "health_gone": "Removido ou privado: {{sources}}",
+  "health_no_answer": "Sem resposta: {{sources}}",
+  "health_no_backup": "Sem reserva para {{source}}",
+  "health_nothing_plays": "Nenhuma fonte funciona",
+  "health_older": "Verificar vídeos mais antigos",
+  "health_private": "Só você pode ver isto.",
+  "health_problems": "Vídeos com um link quebrado ou só uma fonte: {{number}}",
+  "health_title": "Verificação das fontes"
 }

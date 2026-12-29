@@ -381,5 +381,15 @@
   "your_channels": "Omat kanavat",
   "your_node": "Oma Bitsocial-solmu",
   "your_node_note": "Yhdistä itse ylläpitämäsi solmu, niin voit isännöidä kanavia ja lataus nopeutuu. Jos haluat oman solmun, asenna",
-  "post_was_deleted": "Kanava on poistanut tämän julkaisun."
+  "post_was_deleted": "Kanava on poistanut tämän julkaisun.",
+  "health_checking": "Tarkistetaan videoitasi: {{done}}/{{total}}",
+  "health_fine": "Kuolleita linkkejä ei löytynyt. Jokaisella videolla on vähintään kaksi lähdettä.",
+  "health_gone": "Poistettu tai yksityinen: {{sources}}",
+  "health_no_answer": "Ei vastausta: {{sources}}",
+  "health_no_backup": "Ei varalähdettä: {{source}}",
+  "health_nothing_plays": "Mikään lähde ei toimi",
+  "health_older": "Tarkista vanhemmat videot",
+  "health_private": "Vain sinä näet tämän.",
+  "health_problems": "Videot, joissa on kuollut linkki tai vain yksi lähde: {{number}}",
+  "health_title": "Lähteiden tarkistus"
 }

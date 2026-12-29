@@ -381,5 +381,15 @@
   "your_channels": "Kanalene dine",
   "your_node": "Bitsocial-noden din",
   "your_node_note": "Koble til en node du driver selv, for å være vert for kanaler og laste inn raskere. For å drive en node installerer du",
-  "post_was_deleted": "Kanalen har slettet dette innlegget."
+  "post_was_deleted": "Kanalen har slettet dette innlegget.",
+  "health_checking": "Sjekker videoene dine: {{done}} av {{total}}",
+  "health_fine": "Fant ingen døde lenker. Hver video har minst to kilder.",
+  "health_gone": "Fjernet eller privat: {{sources}}",
+  "health_no_answer": "Ikke noe svar: {{sources}}",
+  "health_no_backup": "Ingen reserve for {{source}}",
+  "health_nothing_plays": "Ingen kilde virker",
+  "health_older": "Sjekk eldre videoer",
+  "health_private": "Bare du kan se dette.",
+  "health_problems": "Videoer med en død lenke eller bare én kilde: {{number}}",
+  "health_title": "Kildesjekk"
 }

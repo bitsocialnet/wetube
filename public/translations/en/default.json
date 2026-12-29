@@ -381,5 +381,15 @@
   "intro": "Every channel here belongs to its creator, not to a site. If one site drops a video, WeTube plays the next copy.",
   "page_crashed": "Something went wrong on this page",
   "reload": "Reload",
-  "post_was_deleted": "Its channel deleted this post."
+  "post_was_deleted": "Its channel deleted this post.",
+  "health_checking": "Checking your videos: {{done}} of {{total}}",
+  "health_fine": "No dead links found. Every video has at least two sources.",
+  "health_gone": "Removed or private: {{sources}}",
+  "health_no_answer": "No answer: {{sources}}",
+  "health_no_backup": "No backup for {{source}}",
+  "health_nothing_plays": "No source works",
+  "health_older": "Check older videos",
+  "health_private": "Only you can see this.",
+  "health_problems": "Videos with a dead link or only one source: {{number}}",
+  "health_title": "Source check"
 }

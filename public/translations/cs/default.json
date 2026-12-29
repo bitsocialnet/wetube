@@ -381,5 +381,15 @@
   "your_channels": "Vaše kanály",
   "your_node": "Váš uzel Bitsocial",
   "your_node_note": "Připojte vlastní uzel, abyste mohli hostovat kanály a načítat rychleji. Pokud chcete uzel provozovat, nainstalujte",
-  "post_was_deleted": "Kanál tento příspěvek smazal."
+  "post_was_deleted": "Kanál tento příspěvek smazal.",
+  "health_checking": "Kontrola vašich videí: {{done}} z {{total}}",
+  "health_fine": "Nebyly nalezeny žádné nefunkční odkazy. Každé video má alespoň dva zdroje.",
+  "health_gone": "Odstraněno nebo soukromé: {{sources}}",
+  "health_no_answer": "Neodpovídá: {{sources}}",
+  "health_no_backup": "Bez zálohy pro {{source}}",
+  "health_nothing_plays": "Žádný zdroj nefunguje",
+  "health_older": "Zkontrolovat starší videa",
+  "health_private": "Vidíte to jen vy.",
+  "health_problems": "Videa s nefunkčním odkazem nebo jen jedním zdrojem: {{number}}",
+  "health_title": "Kontrola zdrojů"
 }

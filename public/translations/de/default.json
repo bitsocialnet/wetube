@@ -381,5 +381,15 @@
   "your_channels": "Deine Kanäle",
   "your_node": "Deine Bitsocial-Node",
   "your_node_note": "Verbinde eine Node, die du betreibst, um Kanäle zu hosten und schneller zu laden. Um eine zu betreiben, installiere",
-  "post_was_deleted": "Der Kanal hat diesen Beitrag gelöscht."
+  "post_was_deleted": "Der Kanal hat diesen Beitrag gelöscht.",
+  "health_checking": "Deine Videos werden geprüft: {{done}} von {{total}}",
+  "health_fine": "Keine toten Links gefunden. Jedes Video hat mindestens zwei Quellen.",
+  "health_gone": "Entfernt oder privat: {{sources}}",
+  "health_no_answer": "Keine Antwort: {{sources}}",
+  "health_no_backup": "Kein Ersatz für {{source}}",
+  "health_nothing_plays": "Keine Quelle funktioniert",
+  "health_older": "Ältere Videos prüfen",
+  "health_private": "Nur du siehst das.",
+  "health_problems": "Videos mit totem Link oder nur einer Quelle: {{number}}",
+  "health_title": "Quellenprüfung"
 }

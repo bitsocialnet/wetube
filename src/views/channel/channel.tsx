@@ -2,11 +2,12 @@ import { useMemo } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { AdultGate, BlockedNotice } from '../../components/notice';
 import { useChannel } from '../../hooks/use-channel';
-import { useChannelRole } from '../../hooks/use-channel-role';
+import { canPublish, useChannelRole } from '../../hooks/use-channel-role';
 import { useDocumentTitle } from '../../hooks/use-document-title';
 import { getChannelAddressFromHandle, getChannelIdentifier, getChannelSection, getChannelName } from '../../lib/channels';
 import { getBlock } from '../../lib/moderation';
 import { ChannelHeader } from './channel-header';
+import { ChannelHealth } from './channel-health';
 import { ChannelHome } from './channel-home';
 import { ChannelPosts } from './channel-posts';
 import { ChannelSearch } from './channel-search';
@@ -23,7 +24,8 @@ const Channel = () => {
   const linkBlock = getBlock([channelAddress]);
   const channel = useChannel(linkBlock ? undefined : channelAddress);
   const block = linkBlock ?? getBlock([channel.publicKey, channel.name]);
-  const runsChannel = Boolean(useChannelRole(channel));
+  const role = useChannelRole(channel);
+  const runsChannel = Boolean(role);
   // Whoever sees the pages of an adult channel runs it or chose to open it, so its own lists hold nothing back.
   const showsAdult = runsChannel || Boolean(channel.features?.nsfw);
   useDocumentTitle(getChannelName(channelAddress, channel.title));
@@ -38,6 +40,7 @@ const Channel = () => {
         <ChannelTabs channelAddress={channelAddress} section={section} query={query} />
         {/* Keyed by channel so moving between channels starts each section afresh. */}
         <div key={channelAddress} className={styles.section}>
+          {canPublish(role) && (section === 'home' || section === 'videos') && <ChannelHealth channelAddress={channelAddress} communities={communities} />}
           {section === 'home' && <ChannelHome channelAddress={channelAddress} communities={communities} showsAdult={showsAdult} />}
           {section === 'videos' && <ChannelVideos channelAddress={channelAddress} communities={communities} showsAdult={showsAdult} />}
           {section === 'posts' && <ChannelPosts communities={communities} showsAdult={showsAdult} />}

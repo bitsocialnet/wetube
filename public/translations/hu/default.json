@@ -381,5 +381,15 @@
   "your_channels": "Csatornáid",
   "your_node": "A Bitsocial-csomópontod",
   "your_node_note": "Csatlakoztass egy általad futtatott csomópontot, hogy csatornákat üzemeltethess, és gyorsabb legyen a betöltés. Csomópont futtatásához telepítsd ezt:",
-  "post_was_deleted": "Ezt a bejegyzést a csatornája törölte."
+  "post_was_deleted": "Ezt a bejegyzést a csatornája törölte.",
+  "health_checking": "Videóid ellenőrzése: {{done}} / {{total}}",
+  "health_fine": "Nincs halott hivatkozás. Minden videónak legalább két forrása van.",
+  "health_gone": "Eltávolítva vagy privát: {{sources}}",
+  "health_no_answer": "Nem válaszol: {{sources}}",
+  "health_no_backup": "Nincs tartalék ehhez: {{source}}",
+  "health_nothing_plays": "Egyik forrás sem működik",
+  "health_older": "Régebbi videók ellenőrzése",
+  "health_private": "Ezt csak te látod.",
+  "health_problems": "Halott hivatkozású vagy egyetlen forrású videók: {{number}}",
+  "health_title": "Források ellenőrzése"
 }

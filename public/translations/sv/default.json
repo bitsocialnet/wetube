@@ -381,5 +381,15 @@
   "your_channels": "Dina kanaler",
   "your_node": "Din Bitsocial-nod",
   "your_node_note": "Anslut en nod som du själv kör för att vara värd för kanaler och läsa in snabbare. Om du vill köra en nod installerar du",
-  "post_was_deleted": "Kanalen har raderat det här inlägget."
+  "post_was_deleted": "Kanalen har raderat det här inlägget.",
+  "health_checking": "Kontrollerar dina videor: {{done}} av {{total}}",
+  "health_fine": "Inga döda länkar hittades. Varje video har minst två källor.",
+  "health_gone": "Borttagen eller privat: {{sources}}",
+  "health_no_answer": "Inget svar: {{sources}}",
+  "health_no_backup": "Ingen reserv för {{source}}",
+  "health_nothing_plays": "Ingen källa fungerar",
+  "health_older": "Kontrollera äldre videor",
+  "health_private": "Bara du kan se detta.",
+  "health_problems": "Videor med en död länk eller bara en källa: {{number}}",
+  "health_title": "Källkontroll"
 }

@@ -381,5 +381,15 @@
   "your_channels": "Kênh của bạn",
   "your_node": "Nút Bitsocial của bạn",
   "your_node_note": "Hãy kết nối nút do bạn vận hành để lưu trữ kênh và tải nhanh hơn. Để chạy một nút, hãy cài đặt",
-  "post_was_deleted": "Kênh đã xóa bài đăng này."
+  "post_was_deleted": "Kênh đã xóa bài đăng này.",
+  "health_checking": "Đang kiểm tra video của bạn: {{done}}/{{total}}",
+  "health_fine": "Không tìm thấy liên kết hỏng. Mỗi video có ít nhất hai nguồn.",
+  "health_gone": "Đã bị xóa hoặc riêng tư: {{sources}}",
+  "health_no_answer": "Không phản hồi: {{sources}}",
+  "health_no_backup": "Không có nguồn dự phòng cho {{source}}",
+  "health_nothing_plays": "Không nguồn nào hoạt động",
+  "health_older": "Kiểm tra video cũ hơn",
+  "health_private": "Chỉ bạn thấy mục này.",
+  "health_problems": "Video có liên kết hỏng hoặc chỉ có một nguồn: {{number}}",
+  "health_title": "Kiểm tra nguồn"
 }

@@ -381,5 +381,15 @@
   "your_channels": "आपके चैनल",
   "your_node": "आपका Bitsocial नोड",
   "your_node_note": "चैनल होस्ट करने और तेज़ी से लोड करने के लिए, अपना चलाया हुआ नोड कनेक्ट करें। नोड चलाने के लिए यह इंस्टॉल करें:",
-  "post_was_deleted": "यह पोस्ट इसके चैनल ने मिटा दी है।"
+  "post_was_deleted": "यह पोस्ट इसके चैनल ने मिटा दी है।",
+  "health_checking": "आपके वीडियो जाँचे जा रहे हैं: {{total}} में से {{done}}",
+  "health_fine": "कोई बंद लिंक नहीं मिला। हर वीडियो के कम से कम दो स्रोत हैं।",
+  "health_gone": "हटाया गया या निजी: {{sources}}",
+  "health_no_answer": "कोई जवाब नहीं: {{sources}}",
+  "health_no_backup": "{{source}} का कोई बैकअप नहीं",
+  "health_nothing_plays": "कोई स्रोत काम नहीं कर रहा",
+  "health_older": "पुराने वीडियो जाँचें",
+  "health_private": "यह केवल आपको दिखता है।",
+  "health_problems": "बंद लिंक या केवल एक स्रोत वाले वीडियो: {{number}}",
+  "health_title": "स्रोतों की जाँच"
 }
