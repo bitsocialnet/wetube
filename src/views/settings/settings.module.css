@@ -36,6 +36,15 @@
   flex: 1 1 220px;
 }
 
+/* A link drawn as a button. */
+.row a {
+  text-decoration: none;
+}
+
+.login {
+  margin: 12px 0 16px;
+}
+
 .address {
   flex: 1 1 220px;
   min-width: 0;

@@ -55,13 +55,13 @@ Done when five creators have channels with a mirror on most videos, and at least
 
 ### Accounts and hosting without a node
 
-Email sign-up and channels without a node come from Forge RPC, the same flow as Seedit and Bitsocial Forum. It is not public yet. WeTube needs from it:
+Email sign-up and channels without a node come from Forge RPC, which is not public yet. The sign-up is in the app, with the same flow and the same account as Seedit and Bitsocial Forum; until Forge RPC opens it fails, and viewers have to choose **Continue without email** before they comment or like. WeTube needs from Forge RPC:
 
-- [ ] its hostname on the sign-up form's bot check;
+- [ ] `wetube.me` on the sign-up form's bot check: in the Turnstile widget and in `FORGE_TURNSTILE_HOSTNAMES`;
 - [ ] channels created with WeTube's configuration, at a key of their own rather than the account's;
 - [ ] a way to download the channel's key, offered right after creating it;
 - [ ] channels that are not stopped after 30 idle days: a backup is idle by design;
-- [ ] the sign-up code as a shared package, so WeTube does not carry a third copy of it.
+- [x] the sign-up code as a shared package: [`@bitsocial/account-client`](https://github.com/bitsocialnet/account-client).
 
 ### Legal and moderation
 
@@ -105,7 +105,7 @@ A Show HN post is worth one try. On top of everything above:
 | Why would a creator come without money or viewers? | As insurance. Do not claim more |
 | What if I lose my key? | The channel is lost with it, unless its host has a copy. The app asks for a backup. **Recovery does not exist** |
 | You run the default list, the default host and the domain. Is that decentralized? | Channels, comments and votes do not depend on us, and anyone can run the app or a node. **Until someone else does, it is a promise** |
-| If an account is made in my browser, what about spam? | Each channel chooses its check. Accounts are free, so likes can be farmed. They can only reorder videos of reviewed channels |
+| If anyone can continue without email, what about spam? | Each channel chooses its check. Accounts are free, so likes can be farmed. They can only reorder videos of reviewed channels |
 | Where are the view counts? | Nobody can count peer-to-peer views honestly without a server. [The plan](views.md) is optional counters you choose |
 
 ## Can wait

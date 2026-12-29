@@ -1,7 +1,10 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { exportAccount, importAccount, setAccount, setActiveAccount, useAccounts, type Account } from '@bitsocial/bitsocial-react-hooks';
+import { accountSettingsUrl } from '@bitsocial/account-client';
+import { exportAccount, setActiveAccount, useAccounts, type Account } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { ui } from '../../components/ui';
+import { useAccountAccess } from '../../hooks/use-account-access';
+import { downloadAccountKey, logOut, restoreAccount, setDisplayName } from '../../lib/account-session';
 import { copyText } from '../../lib/clipboard';
 import { shortAddress } from '../../lib/channels';
 import { downloadText } from '../../lib/download';
@@ -11,7 +14,50 @@ const MAX_NAME_LENGTH = 50;
 
 type Status = { kind: 'done' | 'error'; text: string };
 
-/** The account this browser made for the viewer: its name, its address, and a file that restores it elsewhere. */
+/** Sign-up and log-in, or the account that is logged in and how to leave it. */
+const Login = ({ account, accounts }: { account: Account; accounts: Account[] }) => {
+  const { t } = useTranslation();
+  const { access, hasService, openDialog } = useAccountAccess();
+  if (!access?.token) {
+    return (
+      <>
+        {/* An account that was logged out is still stored at its service, encrypted. */}
+        {(!access?.email || access.pending) && <p className={ui.hint}>{t('account_note')}</p>}
+        {hasService && (
+          <div className={`${styles.row} ${styles.login}`}>
+            <button type='button' className={ui.primary} onClick={() => openDialog('signup')}>
+              {t('sign_up')}
+            </button>
+            <button type='button' className={ui.secondary} onClick={() => openDialog('login')}>
+              {t('log_in')}
+            </button>
+          </div>
+        )}
+      </>
+    );
+  }
+  const securityUrl = accountSettingsUrl(access.service);
+  return (
+    <div className={ui.field}>
+      <span className={ui.label}>{t('logged_in_as')}</span>
+      <span className={ui.hint}>
+        <bdi>{access.email}</bdi> · <bdi>{access.service?.host}</bdi>
+      </span>
+      <span className={styles.row}>
+        {securityUrl && (
+          <a className={ui.secondary} href={securityUrl} target='_blank' rel='noopener noreferrer'>
+            {t('account_security')}
+          </a>
+        )}
+        <button type='button' className={ui.secondary} onClick={() => void logOut(account, accounts)}>
+          {t('log_out')}
+        </button>
+      </span>
+    </div>
+  );
+};
+
+/** The active account: how it is logged in, its name, its address, and files that restore it elsewhere. */
 export const AccountSettings = ({ account }: { account: Account }) => {
   const { t } = useTranslation();
   const { accounts } = useAccounts();
@@ -21,8 +67,7 @@ export const AccountSettings = ({ account }: { account: Account }) => {
 
   const saveName = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const displayName = String(new FormData(event.currentTarget).get('name')).trim();
-    await setAccount({ ...account, author: { ...account.author, displayName: displayName || undefined } });
+    await setDisplayName(account, String(new FormData(event.currentTarget).get('name')));
     setStatus({ kind: 'done', text: t('saved') });
   };
 
@@ -36,20 +81,17 @@ export const AccountSettings = ({ account }: { account: Account }) => {
     event.target.value = '';
     if (!backup) return;
     try {
-      const known = new Set(accounts.map(({ id }) => id));
-      const imported = (await importAccount(await backup.text())) as Account | undefined;
-      const restored = imported ?? accounts.find(({ id }) => !known.has(id));
-      if (restored?.name) await setActiveAccount(restored.name);
+      await restoreAccount(account, accounts, await backup.text());
       setStatus({ kind: 'done', text: t('account_restored') });
-    } catch (error) {
-      console.warn('Could not restore an account', error);
+    } catch {
+      // The hooks' message can hold the private key, so it stays out of the console.
       setStatus({ kind: 'error', text: t('account_restore_failed') });
     }
   };
 
   return (
     <>
-      <p className={ui.hint}>{t('account_note')}</p>
+      <Login account={account} accounts={accounts} />
       {/* Restoring a backup adds an account; the one it replaces stays here and may run channels. */}
       {accounts.length > 1 && (
         <label className={ui.field}>
@@ -102,10 +144,13 @@ export const AccountSettings = ({ account }: { account: Account }) => {
           <button type='button' className={ui.primary} onClick={() => void backUp()}>
             {t('download_backup')}
           </button>
+          <button type='button' className={ui.secondary} onClick={() => downloadAccountKey(account)}>
+            {t('download_account_key')}
+          </button>
           <button type='button' className={ui.secondary} onClick={() => file.current?.click()}>
             {t('restore_backup')}
           </button>
-          <input ref={file} type='file' accept='application/json,.json' hidden onChange={(event) => void restore(event)} />
+          <input ref={file} type='file' accept='application/json,.json,text/plain,.txt' hidden onChange={(event) => void restore(event)} />
         </span>
       </div>
       {status && (

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useAccount, usePublishComment, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useAccountAccess } from '../../hooks/use-account-access';
 import { usePublicationCallbacks } from '../../hooks/use-publication-callbacks';
 import { ui } from '../ui';
 import { CommentAvatar } from './comment-avatar';
@@ -18,11 +19,12 @@ interface CommentComposerProps {
 
 /**
  * YouTube's comment box. The comment shows in the list as soon as it is sent, marked until the channel has
- * accepted it. No sign-up: it is signed by the account this browser made for itself.
+ * accepted it. Someone without an account is asked for one when they send, and their text stays.
  */
 export const CommentComposer = ({ parent, onClose }: CommentComposerProps) => {
   const { t } = useTranslation();
   const account = useAccount();
+  const { requireAccount } = useAccountAccess();
   const callbacks = usePublicationCallbacks();
   const [text, setText] = useState('');
   const [active, setActive] = useState(Boolean(onClose));
@@ -49,7 +51,7 @@ export const CommentComposer = ({ parent, onClose }: CommentComposerProps) => {
     onClose?.();
   };
   const send = () => {
-    if (!content) return;
+    if (!content || !requireAccount()) return;
     void publishComment();
     close();
   };

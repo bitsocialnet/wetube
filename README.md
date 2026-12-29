@@ -37,7 +37,7 @@ The preview runs at [wetube.me](https://wetube.me). Each channel is a Bitsocial 
 
 <sub>Screenshots show the preview client with the Open Movies demo channel. Film artwork by Blender Foundation and Blender Studio.</sub>
 
-**Early preview.** Watch, comment, like and subscribe without signing up. To start a channel, connect a Bitsocial node in the settings: then you can publish videos with their mirrors, change the mirrors later, and import what you already have from YouTube's export or PeerTube. Channels without a node, uploads, view counts and monetization are [planned](roadmap.md).
+**Early preview.** Watch and subscribe without an account. To comment or like, sign up with an email and password, or continue without email and keep the account in your browser. The same Bitsocial account works in Seedit and other Bitsocial apps. Email sign-up opens once [Forge RPC](https://bitsocialforge.com) is public. To start a channel, connect a Bitsocial node in the settings: then you can publish videos with their mirrors, change the mirrors later, and import what you already have from YouTube's export or PeerTube. Channels without a node, uploads, view counts and monetization are [planned](roadmap.md).
 
 ## Development
 

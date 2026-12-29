@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState, type ReactNode } from 'react';
 import { Route, Routes, useLocation, useMatch, useParams } from 'react-router-dom';
+import { AccountDialog } from './components/account-dialog';
 import { AppHeader } from './components/app-header';
 import { ChallengeDialog } from './components/challenge-dialog';
 import { ErrorBoundary } from './components/error-boundary';
@@ -117,6 +118,7 @@ const App = () => {
       </div>
       {/* As in YouTube's app, the watch page has no bar. */}
       {!onWatchPage && <BottomNav />}
+      <AccountDialog />
       <ChallengeDialog />
       <Toasts />
     </div>
