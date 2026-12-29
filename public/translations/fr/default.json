@@ -439,7 +439,7 @@
   "channel_backup_failed": "Impossible de préparer la sauvegarde : {{error}}",
   "channel_backup_last": "Dernière sauvegarde : {{time}}",
   "channel_backup_none": "Si vous perdez votre nœud sans sauvegarde, vous perdez cette chaîne.",
-  "channel_backup_note": "Le fichier contient les vidéos, les commentaires et la clé privée de la chaîne. Quiconque le possède peut prendre le contrôle de la chaîne, gardez-le donc en lieu sûr.",
+  "channel_backup_note": "Le fichier contient les liens des vidéos, les commentaires et la clé privée de la chaîne, mais pas les fichiers vidéo. Quiconque le possède peut prendre le contrôle de la chaîne, gardez-le donc en lieu sûr.",
   "channel_backup_preparing": "Préparation de la sauvegarde…",
   "channel_backup_refused": "Votre nœud ne fournit pas les clés de ses chaînes. La personne qui le gère doit faire la sauvegarde.",
   "channel_backup_restore": "Comment la restaurer",

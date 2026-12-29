@@ -439,7 +439,7 @@
   "channel_backup_failed": "Kan de back-up niet voorbereiden: {{error}}",
   "channel_backup_last": "Laatste back-up: {{time}}",
   "channel_backup_none": "Als je je node zonder back-up kwijtraakt, ben je dit kanaal kwijt.",
-  "channel_backup_note": "Het bestand bevat de video's, reacties en privésleutel van het kanaal. Wie het heeft, kan het kanaal overnemen, dus bewaar het op een veilige plek.",
+  "channel_backup_note": "Het bestand bevat de videolinks, reacties en privésleutel van het kanaal, maar niet de videobestanden zelf. Wie het heeft, kan het kanaal overnemen, dus bewaar het op een veilige plek.",
   "channel_backup_preparing": "Back-up voorbereiden…",
   "channel_backup_refused": "Je node geeft de sleutels van zijn kanalen niet vrij. Wie de node beheert, moet de back-up maken.",
   "channel_backup_restore": "Zo zet je hem terug",

@@ -439,7 +439,7 @@
   "channel_backup_failed": "Kunne ikke forberede backuppen: {{error}}",
   "channel_backup_last": "Seneste backup: {{time}}",
   "channel_backup_none": "Hvis du mister din node uden en backup, mister du denne kanal.",
-  "channel_backup_note": "Filen indeholder kanalens videoer, kommentarer og private nøgle. Den, der har den, kan overtage kanalen, så gem den et sikkert sted.",
+  "channel_backup_note": "Filen indeholder kanalens videolinks, kommentarer og private nøgle, men ikke selve videofilerne. Den, der har den, kan overtage kanalen, så gem den et sikkert sted.",
   "channel_backup_preparing": "Forbereder backup…",
   "channel_backup_refused": "Din node udleverer ikke sine kanalers nøgler. Den, der driver den, skal lave backuppen.",
   "channel_backup_restore": "Sådan gendanner du den",

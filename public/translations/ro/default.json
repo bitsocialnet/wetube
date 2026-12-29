@@ -439,7 +439,7 @@
   "channel_backup_failed": "Copia de rezervă nu a putut fi pregătită: {{error}}",
   "channel_backup_last": "Ultima copie de rezervă: {{time}}",
   "channel_backup_none": "Dacă îți pierzi nodul fără o copie de rezervă, pierzi acest canal.",
-  "channel_backup_note": "Fișierul conține videoclipurile, comentariile și cheia privată a canalului. Oricine îl are poate prelua canalul, așa că păstrează-l într-un loc sigur.",
+  "channel_backup_note": "Fișierul conține linkurile videoclipurilor, comentariile și cheia privată a canalului, dar nu și fișierele video. Oricine îl are poate prelua canalul, așa că păstrează-l într-un loc sigur.",
   "channel_backup_preparing": "Se pregătește copia de rezervă…",
   "channel_backup_refused": "Nodul tău nu oferă cheile canalelor sale. Copia de rezervă trebuie făcută de cel care îl administrează.",
   "channel_backup_restore": "Cum o restaurezi",

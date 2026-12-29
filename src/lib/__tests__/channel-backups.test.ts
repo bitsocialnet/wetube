@@ -24,7 +24,7 @@ describe('channel backups', () => {
     expect(getChannelBackups()).toEqual({ 'one.bso': 3000, 'two.bso': 2000 });
   });
 
-  it.each(['not json', 'null', '"text"', '{"one.bso":"yesterday"}'])('claims no backup when storage holds %s', async (value) => {
+  it.each(['not json', 'null', '"text"', '{"one.bso":"yesterday"}', '{"one.bso":-1e309}'])('claims no backup when storage holds %s', async (value) => {
     store.set(KEY, value);
     const { getChannelBackups } = await import('../channel-backups');
     expect(getChannelBackups()['one.bso']).toBeUndefined();

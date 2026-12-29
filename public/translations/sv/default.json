@@ -439,7 +439,7 @@
   "channel_backup_failed": "Det gick inte att förbereda säkerhetskopian: {{error}}",
   "channel_backup_last": "Senaste säkerhetskopia: {{time}}",
   "channel_backup_none": "Om du förlorar din nod utan en säkerhetskopia förlorar du den här kanalen.",
-  "channel_backup_note": "Filen innehåller kanalens videor, kommentarer och privata nyckel. Den som har den kan ta över kanalen, så förvara den på en säker plats.",
+  "channel_backup_note": "Filen innehåller kanalens videolänkar, kommentarer och privata nyckel, men inte själva videofilerna. Den som har den kan ta över kanalen, så förvara den på en säker plats.",
   "channel_backup_preparing": "Förbereder säkerhetskopian…",
   "channel_backup_refused": "Din nod lämnar inte ut sina kanalers nycklar. Den som driver den måste göra säkerhetskopian.",
   "channel_backup_restore": "Så återställer du den",

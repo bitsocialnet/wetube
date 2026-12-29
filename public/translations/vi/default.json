@@ -439,7 +439,7 @@
   "channel_backup_failed": "Không thể chuẩn bị bản sao lưu: {{error}}",
   "channel_backup_last": "Lần sao lưu gần nhất: {{time}}",
   "channel_backup_none": "Nếu bạn mất nút mà không có bản sao lưu, bạn sẽ mất kênh này.",
-  "channel_backup_note": "Tệp chứa video, bình luận và khóa riêng tư của kênh. Ai có tệp này đều có thể chiếm kênh, vì vậy hãy cất giữ ở nơi an toàn.",
+  "channel_backup_note": "Tệp chứa liên kết video, bình luận và khóa riêng tư của kênh, nhưng không chứa tệp video. Ai có tệp này đều có thể chiếm kênh, vì vậy hãy cất giữ ở nơi an toàn.",
   "channel_backup_preparing": "Đang chuẩn bị bản sao lưu…",
   "channel_backup_refused": "Nút của bạn không cung cấp khóa của các kênh. Người vận hành nút phải tạo bản sao lưu.",
   "channel_backup_restore": "Cách khôi phục",

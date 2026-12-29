@@ -439,7 +439,7 @@
   "channel_backup_failed": "Nem sikerült előkészíteni a mentést: {{error}}",
   "channel_backup_last": "Utolsó biztonsági mentés: {{time}}",
   "channel_backup_none": "Ha biztonsági mentés nélkül elveszíted a csomópontodat, elveszíted ezt a csatornát.",
-  "channel_backup_note": "A fájl a csatorna videóit, hozzászólásait és privát kulcsát tartalmazza. Akinél megvan, átveheti a csatornát, ezért tartsd biztonságos helyen.",
+  "channel_backup_note": "A fájl a csatorna videóinak linkjeit, hozzászólásait és privát kulcsát tartalmazza, de magukat a videofájlokat nem. Akinél megvan, átveheti a csatornát, ezért tartsd biztonságos helyen.",
   "channel_backup_preparing": "A mentés előkészítése…",
   "channel_backup_refused": "A csomópontod nem adja ki a csatornái kulcsait. A mentést annak kell elkészítenie, aki üzemelteti.",
   "channel_backup_restore": "Hogyan állítható vissza",

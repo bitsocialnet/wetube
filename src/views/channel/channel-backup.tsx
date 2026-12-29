@@ -17,12 +17,15 @@ export const ChannelBackup = ({ channelAddress }: { channelAddress: string }) =>
   const [open, setOpen] = useState(false);
   // The node deletes the file once it has been downloaded, so each link works one time.
   const [usedUrl, setUsedUrl] = useState<string>();
+  // The browser doesn't tell whether "Save link as" was chosen, so opening the link's menu may have used it.
+  const [menuUrl, setMenuUrl] = useState<string>();
   const { communityExports, exportCommunity, state, error } = useExportCommunity({
     communityAddress: channelAddress,
     includePrivateKey: true,
     onError: (failure) => console.warn('Could not back up a channel', failure),
   });
   const url = communityExports[0]?.url;
+  const maybeUsed = url !== undefined && (url === usedUrl || url === menuUrl);
 
   // Only the node that runs the channel has its key.
   if (!hasNode) return null;
@@ -30,7 +33,7 @@ export const ChannelBackup = ({ channelAddress }: { channelAddress: string }) =>
   const start = () => {
     setOpen(true);
     // Each file stays on the node, key included, until it is downloaded. So a link that wasn't used is offered again.
-    if (state !== 'exporting' && (!url || url === usedUrl)) void exportCommunity();
+    if (state !== 'exporting' && (!url || maybeUsed)) void exportCommunity();
   };
   const refused = (error as { code?: string } | undefined)?.code === 'ERR_PRIVATE_KEY_EXPORT_NOT_ALLOWED';
   return (
@@ -66,37 +69,45 @@ export const ChannelBackup = ({ channelAddress }: { channelAddress: string }) =>
           </p>
         )}
         <div className={ui.actions}>
-          {url && url === usedUrl ? (
+          {url ? (
             <>
-              <p role='status'>{t('channel_backup_check', { file: url.split('/').at(-1) })}</p>
-              <button type='button' className={ui.secondary} onClick={() => void exportCommunity()}>
-                {t('try_again')}
-              </button>
+              {maybeUsed && (
+                <>
+                  <p role='status'>{t('channel_backup_check', { file: url.split('/').at(-1) })}</p>
+                  <button type='button' className={ui.secondary} onClick={() => void exportCommunity()}>
+                    {t('try_again')}
+                  </button>
+                </>
+              )}
+              {/* Opened apart from the app: the file comes from another site, and a used link shows an empty page.
+                  A middle click opens it too, without a click event. */}
+              {url !== usedUrl && (
+                <a
+                  className={maybeUsed ? ui.secondary : ui.primary}
+                  href={url}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  onClick={() => setUsedUrl(url)}
+                  onAuxClick={({ button }) => button === 1 && setUsedUrl(url)}
+                  onContextMenu={() => setMenuUrl(url)}
+                >
+                  {t('download_backup')}
+                </a>
+              )}
               {/* Only the owner can tell whether the file arrived: the browser reports nothing about a download. */}
-              <button
-                type='button'
-                className={ui.primary}
-                onClick={() => {
-                  recordChannelBackup(channelAddress);
-                  setOpen(false);
-                }}
-              >
-                {t('channel_backup_saved')}
-              </button>
+              {maybeUsed && (
+                <button
+                  type='button'
+                  className={ui.primary}
+                  onClick={() => {
+                    recordChannelBackup(channelAddress);
+                    setOpen(false);
+                  }}
+                >
+                  {t('channel_backup_saved')}
+                </button>
+              )}
             </>
-          ) : url ? (
-            // Opened apart from the app: the file comes from another site, and a used link shows an empty page.
-            // A middle click opens it too, without a click event.
-            <a
-              className={ui.primary}
-              href={url}
-              target='_blank'
-              rel='noopener noreferrer'
-              onClick={() => setUsedUrl(url)}
-              onAuxClick={({ button }) => button === 1 && setUsedUrl(url)}
-            >
-              {t('download_backup')}
-            </a>
           ) : state === 'failed' ? (
             <button type='button' className={ui.primary} onClick={() => void exportCommunity()}>
               {t('try_again')}

@@ -439,7 +439,7 @@
   "channel_backup_failed": "无法准备备份：{{error}}",
   "channel_backup_last": "上次备份：{{time}}",
   "channel_backup_none": "如果没有备份就丢失了节点，你也会失去这个频道。",
-  "channel_backup_note": "该文件包含频道的视频、评论和私钥。持有它的人可以接管频道，请妥善保管。",
+  "channel_backup_note": "该文件包含频道的视频链接、评论和私钥，但不包含视频文件本身。持有它的人可以接管频道，请妥善保管。",
   "channel_backup_preparing": "正在准备备份…",
   "channel_backup_refused": "你的节点不提供其频道的密钥。必须由运行该节点的人来备份。",
   "channel_backup_restore": "如何恢复",

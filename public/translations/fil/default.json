@@ -439,7 +439,7 @@
   "channel_backup_failed": "Hindi naihanda ang backup: {{error}}",
   "channel_backup_last": "Huling backup: {{time}}",
   "channel_backup_none": "Kapag nawala ang node mo nang walang backup, mawawala rin ang channel na ito.",
-  "channel_backup_note": "Nasa file ang mga video, komento, at pribadong key ng channel. Maaaring makuha ng sinumang may hawak nito ang channel, kaya itago ito sa ligtas na lugar.",
+  "channel_backup_note": "Nasa file ang mga link ng video, komento, at pribadong key ng channel, pero wala rito ang mismong mga file ng video. Maaaring makuha ng sinumang may hawak nito ang channel, kaya itago ito sa ligtas na lugar.",
   "channel_backup_preparing": "Inihahanda ang backup…",
   "channel_backup_refused": "Hindi ibinibigay ng node mo ang mga key ng mga channel nito. Ang nagpapatakbo nito ang dapat gumawa ng backup.",
   "channel_backup_restore": "Paano ito i-restore",

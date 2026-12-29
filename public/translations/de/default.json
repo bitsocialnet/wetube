@@ -439,7 +439,7 @@
   "channel_backup_failed": "Backup konnte nicht vorbereitet werden: {{error}}",
   "channel_backup_last": "Letztes Backup: {{time}}",
   "channel_backup_none": "Wenn du deinen Node ohne Backup verlierst, verlierst du diesen Kanal.",
-  "channel_backup_note": "Die Datei enthält die Videos, Kommentare und den privaten Schlüssel des Kanals. Wer sie hat, kann den Kanal übernehmen, also bewahre sie sicher auf.",
+  "channel_backup_note": "Die Datei enthält die Videolinks, Kommentare und den privaten Schlüssel des Kanals, aber nicht die Videodateien selbst. Wer sie hat, kann den Kanal übernehmen, also bewahre sie sicher auf.",
   "channel_backup_preparing": "Backup wird vorbereitet…",
   "channel_backup_refused": "Dein Node gibt die Schlüssel seiner Kanäle nicht heraus. Wer ihn betreibt, muss das Backup erstellen.",
   "channel_backup_restore": "So stellst du es wieder her",

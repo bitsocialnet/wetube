@@ -439,7 +439,7 @@
   "channel_backup_failed": "Kunne ikke forberede sikkerhetskopien: {{error}}",
   "channel_backup_last": "Siste sikkerhetskopi: {{time}}",
   "channel_backup_none": "Hvis du mister noden din uten en sikkerhetskopi, mister du denne kanalen.",
-  "channel_backup_note": "Filen inneholder kanalens videoer, kommentarer og private nøkkel. Den som har den, kan ta over kanalen, så oppbevar den på et trygt sted.",
+  "channel_backup_note": "Filen inneholder kanalens videolenker, kommentarer og private nøkkel, men ikke selve videofilene. Den som har den, kan ta over kanalen, så oppbevar den på et trygt sted.",
   "channel_backup_preparing": "Forbereder sikkerhetskopien…",
   "channel_backup_refused": "Noden din gir ikke ut nøklene til kanalene sine. Den som driver den, må lage sikkerhetskopien.",
   "channel_backup_restore": "Slik gjenoppretter du den",

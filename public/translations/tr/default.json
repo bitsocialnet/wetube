@@ -439,7 +439,7 @@
   "channel_backup_failed": "Yedek hazırlanamadı: {{error}}",
   "channel_backup_last": "Son yedek: {{time}}",
   "channel_backup_none": "Düğümünüzü yedeği olmadan kaybederseniz bu kanalı da kaybedersiniz.",
-  "channel_backup_note": "Dosya kanalın videolarını, yorumlarını ve özel anahtarını içerir. Dosyaya sahip olan herkes kanalı ele geçirebilir, bu yüzden güvenli bir yerde saklayın.",
+  "channel_backup_note": "Dosya kanalın video bağlantılarını, yorumlarını ve özel anahtarını içerir, ama video dosyalarını içermez. Dosyaya sahip olan herkes kanalı ele geçirebilir, bu yüzden güvenli bir yerde saklayın.",
   "channel_backup_preparing": "Yedek hazırlanıyor…",
   "channel_backup_refused": "Düğümünüz kanallarının anahtarlarını vermiyor. Yedeği düğümü işleten kişi almalı.",
   "channel_backup_restore": "Nasıl geri yüklenir",

@@ -439,7 +439,7 @@
   "channel_backup_failed": "Kopja rezervë nuk u përgatit dot: {{error}}",
   "channel_backup_last": "Kopja e fundit rezervë: {{time}}",
   "channel_backup_none": "Nëse humbni nyjen tuaj pa një kopje rezervë, humbni këtë kanal.",
-  "channel_backup_note": "Skedari përmban videot, komentet dhe çelësin privat të kanalit. Kushdo që e ka mund ta marrë kanalin nën kontroll, prandaj ruajeni në një vend të sigurt.",
+  "channel_backup_note": "Skedari përmban lidhjet e videove, komentet dhe çelësin privat të kanalit, por jo vetë skedarët e videove. Kushdo që e ka mund ta marrë kanalin nën kontroll, prandaj ruajeni në një vend të sigurt.",
   "channel_backup_preparing": "Po përgatitet kopja rezervë…",
   "channel_backup_refused": "Nyja juaj nuk i jep çelësat e kanaleve të saj. Kopjen rezervë duhet ta bëjë ai që e administron.",
   "channel_backup_restore": "Si ta riktheni",

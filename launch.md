@@ -103,7 +103,7 @@ A Show HN post is worth one try. On top of everything above:
 | How is it different from PeerTube? | A PeerTube admin can delete your channel. Here no server owns it, and PeerTube works as a mirror |
 | Who pays for the video? | The creator, or whoever hosts it. 300 videos of 15 minutes in 1080p are about 280 GB, near $5 a month at Cloudflare R2 prices |
 | Why would a creator come without money or viewers? | As insurance. Do not claim more |
-| What if I lose my key? | Restore the backup: the app asks each owner to download one, and it runs on any node. Without a backup, or a host that has a copy, the channel is lost. **Recovery does not exist** |
+| What if I lose my key? | Restore the backup: the app asks owners who run their own node to download one, and it runs on any node. Without a backup, or a host that has a copy, the channel is lost. **Recovery does not exist** |
 | You run the default list, the default host and the domain. Is that decentralized? | Channels, comments and votes do not depend on us, and anyone can run the app or a node. **Until someone else does, it is a promise** |
 | If anyone can continue without email, what about spam? | Each channel chooses its check. Accounts are free, so likes can be farmed. They can only reorder videos of reviewed channels |
 | Where are the view counts? | Nobody can count peer-to-peer views honestly without a server. [The plan](views.md) is optional counters you choose |

@@ -439,7 +439,7 @@
   "channel_backup_failed": "Tidak dapat menyiapkan cadangan: {{error}}",
   "channel_backup_last": "Cadangan terakhir: {{time}}",
   "channel_backup_none": "Jika node Anda hilang tanpa cadangan, channel ini ikut hilang.",
-  "channel_backup_note": "File ini berisi video, komentar, dan kunci pribadi channel. Siapa pun yang memilikinya bisa mengambil alih channel, jadi simpan di tempat yang aman.",
+  "channel_backup_note": "File ini berisi tautan video, komentar, dan kunci pribadi channel, tetapi tidak berisi file videonya. Siapa pun yang memilikinya bisa mengambil alih channel, jadi simpan di tempat yang aman.",
   "channel_backup_preparing": "Menyiapkan cadangan…",
   "channel_backup_refused": "Node Anda tidak memberikan kunci channel-nya. Pengelola node harus membuat cadangannya.",
   "channel_backup_restore": "Cara memulihkannya",

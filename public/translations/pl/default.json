@@ -439,7 +439,7 @@
   "channel_backup_failed": "Nie udało się przygotować kopii zapasowej: {{error}}",
   "channel_backup_last": "Ostatnia kopia zapasowa: {{time}}",
   "channel_backup_none": "Jeśli stracisz swój węzeł bez kopii zapasowej, stracisz ten kanał.",
-  "channel_backup_note": "Plik zawiera filmy, komentarze i klucz prywatny kanału. Kto go ma, może przejąć kanał, więc przechowuj go w bezpiecznym miejscu.",
+  "channel_backup_note": "Plik zawiera linki do filmów, komentarze i klucz prywatny kanału, ale nie same pliki wideo. Kto go ma, może przejąć kanał, więc przechowuj go w bezpiecznym miejscu.",
   "channel_backup_preparing": "Przygotowywanie kopii zapasowej…",
   "channel_backup_refused": "Twój węzeł nie udostępnia kluczy swoich kanałów. Kopię zapasową musi utworzyć osoba, która go prowadzi.",
   "channel_backup_restore": "Jak ją przywrócić",

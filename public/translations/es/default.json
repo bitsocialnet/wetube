@@ -439,7 +439,7 @@
   "channel_backup_failed": "No se pudo preparar la copia de seguridad: {{error}}",
   "channel_backup_last": "Última copia de seguridad: {{time}}",
   "channel_backup_none": "Si pierdes tu nodo sin una copia de seguridad, pierdes este canal.",
-  "channel_backup_note": "El archivo contiene los videos, los comentarios y la clave privada del canal. Quien lo tenga puede tomar el control del canal, así que guárdalo en un lugar seguro.",
+  "channel_backup_note": "El archivo contiene los enlaces de los videos, los comentarios y la clave privada del canal, pero no los archivos de video. Quien lo tenga puede tomar el control del canal, así que guárdalo en un lugar seguro.",
   "channel_backup_preparing": "Preparando la copia de seguridad…",
   "channel_backup_refused": "Tu nodo no entrega las claves de sus canales. Quien lo administra tiene que hacer la copia de seguridad.",
   "channel_backup_restore": "Cómo restaurarla",

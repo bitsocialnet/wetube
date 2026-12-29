@@ -439,7 +439,7 @@
   "channel_backup_failed": "Varmuuskopion valmistelu epäonnistui: {{error}}",
   "channel_backup_last": "Viimeisin varmuuskopio: {{time}}",
   "channel_backup_none": "Jos menetät solmusi ilman varmuuskopiota, menetät tämän kanavan.",
-  "channel_backup_note": "Tiedosto sisältää kanavan videot, kommentit ja yksityisen avaimen. Se, jolla tiedosto on, voi ottaa kanavan haltuunsa, joten säilytä se turvallisessa paikassa.",
+  "channel_backup_note": "Tiedosto sisältää kanavan videolinkit, kommentit ja yksityisen avaimen, mutta ei itse videotiedostoja. Se, jolla tiedosto on, voi ottaa kanavan haltuunsa, joten säilytä se turvallisessa paikassa.",
   "channel_backup_preparing": "Valmistellaan varmuuskopiota…",
   "channel_backup_refused": "Solmusi ei luovuta kanaviensa avaimia. Sen ylläpitäjän on tehtävä varmuuskopio.",
   "channel_backup_restore": "Näin palautat sen",

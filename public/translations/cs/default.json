@@ -439,7 +439,7 @@
   "channel_backup_failed": "Zálohu se nepodařilo připravit: {{error}}",
   "channel_backup_last": "Poslední záloha: {{time}}",
   "channel_backup_none": "Pokud přijdete o svůj uzel bez zálohy, přijdete o tento kanál.",
-  "channel_backup_note": "Soubor obsahuje videa kanálu, komentáře a soukromý klíč. Kdo ho má, může kanál převzít, proto ho uložte na bezpečné místo.",
+  "channel_backup_note": "Soubor obsahuje odkazy na videa kanálu, komentáře a soukromý klíč, ale ne samotné videosoubory. Kdo ho má, může kanál převzít, proto ho uložte na bezpečné místo.",
   "channel_backup_preparing": "Připravuje se záloha…",
   "channel_backup_refused": "Váš uzel nevydává klíče svých kanálů. Zálohu musí vytvořit ten, kdo ho provozuje.",
   "channel_backup_restore": "Jak ji obnovit",

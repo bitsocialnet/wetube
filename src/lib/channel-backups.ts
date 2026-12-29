@@ -4,7 +4,7 @@ import { createLocalStore } from './local-store';
 type ChannelBackups = Readonly<Record<string, number>>;
 
 const store = createLocalStore<ChannelBackups>('wetube:channel-backups', (stored) =>
-  typeof stored === 'object' && stored !== null ? Object.fromEntries(Object.entries(stored).filter(([, time]) => typeof time === 'number')) : {},
+  typeof stored === 'object' && stored !== null ? Object.fromEntries(Object.entries(stored).filter(([, time]) => Number.isFinite(time))) : {},
 );
 
 export const getChannelBackups = store.get;
