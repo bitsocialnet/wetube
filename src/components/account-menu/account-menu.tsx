@@ -1,4 +1,4 @@
-import { useAccount } from '@bitsocial/bitsocial-react-hooks';
+import { useAccount, useAccounts } from '@bitsocial/bitsocial-react-hooks';
 import {
   Menu,
   MenuContent,
@@ -14,9 +14,11 @@ import {
 } from '@ui-sdk/react/menu';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Bug, Check, ChevronRight, Code, Languages, Moon, Settings, SquarePlay } from 'lucide-react';
+import { Bug, Check, ChevronRight, Code, Languages, LogIn, LogOut, Moon, Settings, SquarePlay, UserPlus } from 'lucide-react';
 import { REPOSITORY_URL } from '../../data/navigation';
+import { useAccountAccess } from '../../hooks/use-account-access';
 import { useTheme } from '../../hooks/use-theme';
+import { logOut } from '../../lib/account-session';
 import { channelHue, shortAddress } from '../../lib/channels';
 import { getLanguageName, saveLanguage, SUPPORTED_LANGUAGES } from '../../lib/languages';
 import { setThemePreference, type ThemePreference } from '../../lib/theme';
@@ -30,6 +32,8 @@ const commitRef = import.meta.env.VITE_COMMIT_REF;
 /** The account button in the header and its YouTube-style menu, limited to what works in WeTube. */
 export const AccountMenu = () => {
   const account = useAccount();
+  const { accounts } = useAccounts();
+  const { access, hasService, openDialog } = useAccountAccess();
   const { preference } = useTheme();
   const { t, i18n } = useTranslation();
   const themeLabels: Record<ThemePreference, string> = { system: t('device_theme'), dark: t('dark_theme'), light: t('light_theme') };
@@ -60,9 +64,22 @@ export const AccountMenu = () => {
             <span className={styles.address} title={address}>
               {shortAddress(address) || t('creating_account')}
             </span>
+            {access?.token && <span className={styles.email}>{access.email}</span>}
           </div>
         </div>
         <MenuSeparator className={styles.divider} />
+        {account && hasService && !access?.token && (
+          <>
+            <MenuItem className={styles.item} aria-haspopup='dialog' onSelect={() => openDialog('signup')}>
+              <UserPlus size={20} aria-hidden='true' />
+              <span className={styles.label}>{t('sign_up')}</span>
+            </MenuItem>
+            <MenuItem className={styles.item} aria-haspopup='dialog' onSelect={() => openDialog('login')}>
+              <LogIn size={20} aria-hidden='true' />
+              <span className={styles.label}>{t('log_in')}</span>
+            </MenuItem>
+          </>
+        )}
         <MenuItem className={styles.item} render={<Link to='/create' />}>
           <SquarePlay size={20} aria-hidden='true' />
           <span className={styles.label}>{t('your_channels')}</span>
@@ -71,6 +88,12 @@ export const AccountMenu = () => {
           <Settings size={20} aria-hidden='true' />
           <span className={styles.label}>{t('settings')}</span>
         </MenuItem>
+        {account && access?.token && (
+          <MenuItem className={styles.item} onSelect={() => void logOut(account, accounts)}>
+            <LogOut className={styles.directional} size={20} aria-hidden='true' />
+            <span className={styles.label}>{t('log_out')}</span>
+          </MenuItem>
+        )}
         <MenuSeparator className={styles.divider} />
         <MenuSub>
           <MenuSubTrigger className={styles.item}>

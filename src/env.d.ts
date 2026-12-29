@@ -18,6 +18,8 @@ declare global {
   interface ImportMetaEnv {
     readonly VITE_APP_VERSION: string;
     readonly VITE_COMMIT_REF: string;
+    /** The account service, Forge RPC by default. "off" builds WeTube without accounts. */
+    readonly VITE_FORGE_RPC_URL?: string;
   }
 
   interface Window {

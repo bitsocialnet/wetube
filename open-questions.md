@@ -4,7 +4,7 @@ Design decisions not yet made. These are the questions to answer before WeTube m
 
 ## Accounts and Channel Ownership
 
-- **Decided 2026-12-28:** watching, commenting and liking use an account the browser makes on the first visit; no sign-up. Email sign-up is an upgrade that keeps the account across devices, through Forge RPC with Seedit's flow.
+- **Decided 2026-12-29:** a Bitsocial account with email and password, through Forge RPC, is the default in every Bitsocial app, WeTube included, because most viewers want one account on all their devices. Watching and subscribing need no account. Commenting and liking ask for one, or for a display name to go on without email, and then the account stays in the browser. This replaces the decision of 2026-12-28, which asked nobody to sign up.
 - What happens when a creator loses the account's key but the channel's host still has the channel's key? Can the host hand ownership to a new account, and what proof should it ask for? Whatever the answer, it is also how someone could take a channel over.
 - Can a channel have a second owner or a recovery key from the start, so one lost file does not end it?
 - When the team hosts a channel by hand, how does the creator receive the channel's key safely, and does the team delete its copy when they leave?

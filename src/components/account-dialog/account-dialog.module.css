@@ -1,0 +1,68 @@
+.service {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.service summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.service .hint {
+  margin-top: 8px;
+}
+
+.notice {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  margin: 16px 0 0;
+  color: var(--offline);
+}
+
+/* Cloudflare's check, on the rare occasion that it asks for a click. */
+.check:not(:empty) {
+  margin-top: 16px;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.switch {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+.link {
+  padding: 4px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.link:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.skip {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.skip .notice {
+  margin-top: 4px;
+}

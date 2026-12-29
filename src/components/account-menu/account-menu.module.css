@@ -68,6 +68,12 @@
   font-size: 12px;
 }
 
+.email {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .divider {
   margin: 8px 0;
   border: 0;

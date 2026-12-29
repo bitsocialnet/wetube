@@ -5,6 +5,7 @@ import { Menu, Plus, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import logoOnDark from '../../../design/logo/wetube-logo-on-dark.svg';
 import logoOnLight from '../../../design/logo/wetube-logo-on-light.svg';
+import { useAccountAccess } from '../../hooks/use-account-access';
 import { useTheme } from '../../hooks/use-theme';
 import { channelPath, looksLikeChannelAddress } from '../../lib/channels';
 import { AccountMenu } from '../account-menu';
@@ -72,6 +73,18 @@ const PhoneSearch = () => {
   );
 };
 
+/** Asks a visitor for an account, as YouTube's header does. Narrow screens have it in the account menu. */
+const SignUpButton = () => {
+  const { t } = useTranslation();
+  const { needsAccount, startMode, openDialog } = useAccountAccess();
+  if (!needsAccount) return null;
+  return (
+    <button type='button' className={styles.signUp} onClick={() => openDialog(startMode)}>
+      {startMode === 'login' ? t('log_in') : t('sign_up')}
+    </button>
+  );
+};
+
 export const AppHeader = ({ onToggleSidebar, solid = false }: AppHeaderProps) => {
   const { resolved } = useTheme();
   const { t } = useTranslation();
@@ -100,6 +113,7 @@ export const AppHeader = ({ onToggleSidebar, solid = false }: AppHeaderProps) =>
           <span className={styles.createLabel}>{t('create')}</span>
         </Link>
         <NotificationsMenu />
+        <SignUpButton />
         <AccountMenu />
       </div>
     </header>

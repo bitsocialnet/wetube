@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useAccountVote, usePublishVote, type Comment } from '@bitsocial/bitsocial-react-hooks';
+import { useAccountAccess } from './use-account-access';
 import { usePublicationCallbacks } from './use-publication-callbacks';
 
 /**
@@ -7,6 +8,7 @@ import { usePublicationCallbacks } from './use-publication-callbacks';
  * same way again takes the vote back, as on YouTube.
  */
 export const useVote = (comment: Comment | undefined) => {
+  const { requireAccount } = useAccountAccess();
   const accountVote = useAccountVote({ commentCid: comment?.cid });
   const vote = (accountVote.vote ?? 0) as 1 | 0 | -1;
   const abandon = useRef<(() => Promise<void>) | undefined>(undefined);
@@ -19,6 +21,7 @@ export const useVote = (comment: Comment | undefined) => {
   const dislike = usePublishVote(useMemo(() => ({ ...target, vote: vote === -1 ? 0 : -1 }), [target, vote]));
 
   const publish = (publication: typeof like) => {
+    if (!requireAccount()) return;
     abandon.current = publication.abandonPublish;
     void publication.publishVote();
   };
