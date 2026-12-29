@@ -1,6 +1,6 @@
 // Unregistered hosts can attach a public Forge Images link instead.
 const hostname = typeof location === 'undefined' ? '' : location.hostname;
-const registered = hostname === 'localhost' || hostname === 'wetube.bitsocial.net' || hostname.endsWith('.wetube.bitsocial.net');
+const registered = hostname === 'localhost' || hostname === 'wetube.me';
 export const sitekey = import.meta.env.VITE_FORGE_IMAGES_TURNSTILE_SITEKEY?.trim() || (registered ? '0x4AAAAAAHEQ4EtYB5lbvlch' : '');
 export const screenshotTypes = ['image/png', 'image/jpeg', 'image/webp'];
 export const validScreenshots = (files: File[]) =>
