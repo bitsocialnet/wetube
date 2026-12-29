@@ -141,7 +141,10 @@ export const logIn = async (
 /** Lets an account comment and vote without an email. It stays in this browser. */
 export const continueWithoutEmail = async (account: Account, displayName: string) => {
   await setDisplayName(account, displayName);
-  keepInBrowser(getKeyAddress(account));
+  const address = getKeyAddress(account);
+  // This gives up a sign-up that still waits for its code. No account exists for it yet.
+  if (getAccessByAddress()[address]?.pending) setAccess(address, undefined);
+  keepInBrowser(address);
 };
 
 export const keepInBrowser = (address: string) => {

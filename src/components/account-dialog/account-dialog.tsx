@@ -318,7 +318,7 @@ const AccountForm = ({ mode, account, setMode }: { mode: AccountDialogMode; acco
           components={{ 1: <button type='button' className={styles.link} disabled={busy === 'sending'} onClick={() => switchTo(isSignUp ? 'login' : 'signup')} /> }}
         />
       </p>
-      {isSignUp && step === 'form' && (
+      {isSignUp && (
         <div className={styles.skip}>
           <button type='button' className={styles.link} disabled={isBusy} onClick={() => void skipEmail()}>
             {t('continue_without_email')}

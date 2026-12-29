@@ -175,6 +175,13 @@ it('lets an account stay in this browser under a name', async () => {
   expect(getAccessByAddress()).toEqual({ viewer: { local: true } });
 });
 
+it('gives up a sign-up that still waits for its code when its owner continues without email', async () => {
+  forge.signUpOnForge.mockRejectedValue(failure('email_unverified'));
+  await expect(signUp(viewer, start())).rejects.toThrow('email_unverified');
+  await continueWithoutEmail(viewer, 'Ada');
+  expect(getAccessByAddress()).toEqual({ viewer: { local: true } });
+});
+
 describe('restoreAccount', () => {
   it('takes the plain key another Bitsocial app exported', async () => {
     const key = 'A'.repeat(43);
