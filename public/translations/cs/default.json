@@ -431,5 +431,21 @@
   "account_disabled": "Služba tento účet deaktivovala.",
   "account_connection_restricted": "Přes VPN, proxy ani soukromý přenos nelze vytvářet nové účty. Vypněte je a zkuste to znovu. Potom se můžete přihlásit z jakéhokoli připojení.",
   "account_address_limit": "Toto připojení dosáhlo limitu nových účtů. Přihlaste se k účtu, který už máte, nebo to zkuste později.",
-  "account_unlock_failed": "Účet se nepodařilo otevřít. Obnovte místo toho zálohu jeho klíče."
+  "account_unlock_failed": "Účet se nepodařilo otevřít. Obnovte místo toho zálohu jeho klíče.",
+  "back_up_channel": "Zálohovat kanál",
+  "channel_backup": "Záloha kanálu",
+  "channel_backup_account": "Váš účet je samostatný. Stáhněte si i jeho zálohu, najdete ji zde:",
+  "channel_backup_check": "Zkontrolujte, že máte ve stažených souborech {{file}}. Odkaz funguje jen jednou.",
+  "channel_backup_failed": "Zálohu se nepodařilo připravit: {{error}}",
+  "channel_backup_last": "Poslední záloha: {{time}}",
+  "channel_backup_none": "Pokud přijdete o svůj uzel bez zálohy, přijdete o tento kanál.",
+  "channel_backup_note": "Soubor obsahuje videa kanálu, komentáře a soukromý klíč. Kdo ho má, může kanál převzít, proto ho uložte na bezpečné místo.",
+  "channel_backup_preparing": "Připravuje se záloha…",
+  "channel_backup_refused": "Váš uzel nevydává klíče svých kanálů. Zálohu musí vytvořit ten, kdo ho provozuje.",
+  "channel_backup_restore": "Jak ji obnovit",
+  "channel_restore_folder": "Přesuňte ho do složky „{{folder}}“ v datové složce uzlu.",
+  "channel_restore_name": "Přejmenujte soubor na adresu kanálu, bez přípony:",
+  "channel_restore_once": "Nikdy neprovozujte stejný kanál na dvou uzlech najednou.",
+  "channel_restore_start": "Spusťte uzel a pak zadejte:",
+  "channel_restore_stop": "Zastavte uzel, nebo si připravte nový."
 }

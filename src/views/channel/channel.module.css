@@ -257,6 +257,25 @@ summary.ownerSummary {
   border-top: 1px solid var(--line);
 }
 
+.backupAccount a {
+  text-decoration: underline;
+}
+
+.restore {
+  margin-block-end: 16px;
+}
+
+.steps {
+  padding-inline-start: 20px;
+}
+
+.steps code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
 .healthText {
   display: flex;
   flex-direction: column;

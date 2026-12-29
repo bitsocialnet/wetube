@@ -431,5 +431,21 @@
   "account_disabled": "此服务已停用该账号。",
   "account_connection_restricted": "使用 VPN、代理服务器或专用代理（Private Relay）时无法创建新账号。请将其关闭后重试。创建完成后，使用任何网络连接都可以登录。",
   "account_address_limit": "此网络连接可创建的新账号数量已达上限。请登录已有账号，或稍后再试。",
-  "account_unlock_failed": "无法打开账号。请改为恢复其密钥的备份。"
+  "account_unlock_failed": "无法打开账号。请改为恢复其密钥的备份。",
+  "back_up_channel": "备份频道",
+  "channel_backup": "频道备份",
+  "channel_backup_account": "你的账户是分开的。也请下载账户的备份，位于",
+  "channel_backup_check": "请确认你的下载中有文件 {{file}}。该链接只能使用一次。",
+  "channel_backup_failed": "无法准备备份：{{error}}",
+  "channel_backup_last": "上次备份：{{time}}",
+  "channel_backup_none": "如果没有备份就丢失了节点，你也会失去这个频道。",
+  "channel_backup_note": "该文件包含频道的视频、评论和私钥。持有它的人可以接管频道，请妥善保管。",
+  "channel_backup_preparing": "正在准备备份…",
+  "channel_backup_refused": "你的节点不提供其频道的密钥。必须由运行该节点的人来备份。",
+  "channel_backup_restore": "如何恢复",
+  "channel_restore_folder": "将它移到节点数据文件夹中的“{{folder}}”文件夹。",
+  "channel_restore_name": "将文件重命名为频道地址，不带扩展名：",
+  "channel_restore_once": "切勿在两个节点上同时运行同一个频道。",
+  "channel_restore_start": "启动节点，然后运行：",
+  "channel_restore_stop": "停止节点，或设置一个新节点。"
 }

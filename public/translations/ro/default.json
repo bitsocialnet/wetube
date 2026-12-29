@@ -431,5 +431,21 @@
   "account_disabled": "Serviciul a dezactivat acest cont.",
   "account_connection_restricted": "Nu se pot crea conturi noi prin VPN, proxy sau releu privat. Dezactivează-l și încearcă din nou. După aceea te poți conecta de la orice conexiune.",
   "account_address_limit": "Această conexiune a atins limita de conturi noi. Conectează-te la un cont pe care îl ai deja sau încearcă din nou mai târziu.",
-  "account_unlock_failed": "Contul nu a putut fi deschis. Restaurează în schimb o copie de rezervă a cheii lui."
+  "account_unlock_failed": "Contul nu a putut fi deschis. Restaurează în schimb o copie de rezervă a cheii lui.",
+  "back_up_channel": "Salvează o copie a canalului",
+  "channel_backup": "Copia de rezervă a canalului",
+  "channel_backup_account": "Contul tău este separat. Descarcă și copia lui de rezervă din",
+  "channel_backup_check": "Verifică dacă fișierul {{file}} este în descărcările tale. Linkul funcționează o singură dată.",
+  "channel_backup_failed": "Copia de rezervă nu a putut fi pregătită: {{error}}",
+  "channel_backup_last": "Ultima copie de rezervă: {{time}}",
+  "channel_backup_none": "Dacă îți pierzi nodul fără o copie de rezervă, pierzi acest canal.",
+  "channel_backup_note": "Fișierul conține videoclipurile, comentariile și cheia privată a canalului. Oricine îl are poate prelua canalul, așa că păstrează-l într-un loc sigur.",
+  "channel_backup_preparing": "Se pregătește copia de rezervă…",
+  "channel_backup_refused": "Nodul tău nu oferă cheile canalelor sale. Copia de rezervă trebuie făcută de cel care îl administrează.",
+  "channel_backup_restore": "Cum o restaurezi",
+  "channel_restore_folder": "Mută-l în dosarul „{{folder}}” din dosarul de date al nodului.",
+  "channel_restore_name": "Redenumește fișierul cu adresa canalului, fără extensie:",
+  "channel_restore_once": "Nu rula niciodată același canal pe două noduri simultan.",
+  "channel_restore_start": "Pornește nodul, apoi rulează:",
+  "channel_restore_stop": "Oprește nodul sau configurează unul nou."
 }

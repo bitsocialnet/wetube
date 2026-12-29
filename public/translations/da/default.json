@@ -431,5 +431,21 @@
   "account_disabled": "Tjenesten har deaktiveret denne konto.",
   "account_connection_restricted": "Der kan ikke oprettes nye konti via VPN, proxy eller privat relæ. Slå det fra, og prøv igen. Bagefter kan du logge ind fra enhver forbindelse.",
   "account_address_limit": "Denne forbindelse har nået grænsen for nye konti. Log ind på en konto, du allerede har, eller prøv igen senere.",
-  "account_unlock_failed": "Kontoen kunne ikke åbnes. Gendan en sikkerhedskopi af dens nøgle i stedet."
+  "account_unlock_failed": "Kontoen kunne ikke åbnes. Gendan en sikkerhedskopi af dens nøgle i stedet.",
+  "back_up_channel": "Sikkerhedskopiér kanalen",
+  "channel_backup": "Backup af kanalen",
+  "channel_backup_account": "Din konto er adskilt. Hent også dens backup under",
+  "channel_backup_check": "Tjek, at filen {{file}} ligger i dine downloads. Linket virker kun én gang.",
+  "channel_backup_failed": "Kunne ikke forberede backuppen: {{error}}",
+  "channel_backup_last": "Seneste backup: {{time}}",
+  "channel_backup_none": "Hvis du mister din node uden en backup, mister du denne kanal.",
+  "channel_backup_note": "Filen indeholder kanalens videoer, kommentarer og private nøgle. Den, der har den, kan overtage kanalen, så gem den et sikkert sted.",
+  "channel_backup_preparing": "Forbereder backup…",
+  "channel_backup_refused": "Din node udleverer ikke sine kanalers nøgler. Den, der driver den, skal lave backuppen.",
+  "channel_backup_restore": "Sådan gendanner du den",
+  "channel_restore_folder": "Flyt den til mappen \"{{folder}}\" i nodens datamappe.",
+  "channel_restore_name": "Omdøb filen til kanalens adresse, uden filendelse:",
+  "channel_restore_once": "Kør aldrig den samme kanal på to noder på samme tid.",
+  "channel_restore_start": "Start noden, og kør derefter:",
+  "channel_restore_stop": "Stop noden, eller sæt en ny op."
 }

@@ -431,5 +431,21 @@
   "account_disabled": "このアカウントはサービス側で無効にされています。",
   "account_connection_restricted": "VPN、プロキシ、プライベートリレーを使った接続では、新しいアカウントを作成できません。オフにしてもう一度試してください。作成後は、どの接続からでもログインできます。",
   "account_address_limit": "この接続から作成できる新規アカウント数の上限に達しました。お持ちのアカウントでログインするか、時間をおいてもう一度試してください。",
-  "account_unlock_failed": "アカウントを開けませんでした。代わりに鍵のバックアップを復元してください。"
+  "account_unlock_failed": "アカウントを開けませんでした。代わりに鍵のバックアップを復元してください。",
+  "back_up_channel": "チャンネルをバックアップ",
+  "channel_backup": "チャンネルのバックアップ",
+  "channel_backup_account": "アカウントは別に保存されています。そのバックアップもダウンロードしてください:",
+  "channel_backup_check": "ダウンロードにファイル {{file}} があることを確認してください。リンクは一度しか使えません。",
+  "channel_backup_failed": "バックアップを準備できませんでした: {{error}}",
+  "channel_backup_last": "前回のバックアップ: {{time}}",
+  "channel_backup_none": "バックアップがないままノードを失うと、このチャンネルも失われます。",
+  "channel_backup_note": "このファイルには、チャンネルの動画、コメント、秘密鍵が入っています。持っている人は誰でもチャンネルを乗っ取れるため、安全な場所に保管してください。",
+  "channel_backup_preparing": "バックアップを準備しています…",
+  "channel_backup_refused": "このノードはチャンネルの鍵を渡しません。バックアップはノードの運営者が作成する必要があります。",
+  "channel_backup_restore": "復元する方法",
+  "channel_restore_folder": "ノードのデータフォルダにある「{{folder}}」フォルダに移動します。",
+  "channel_restore_name": "ファイル名をチャンネルのアドレスに変更します（拡張子なし）:",
+  "channel_restore_once": "同じチャンネルを2つのノードで同時に動かさないでください。",
+  "channel_restore_start": "ノードを起動してから、次を実行します:",
+  "channel_restore_stop": "ノードを停止するか、新しいノードを用意します。"
 }

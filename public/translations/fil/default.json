@@ -431,5 +431,21 @@
   "account_disabled": "Na-disable ng serbisyo ang account na ito.",
   "account_connection_restricted": "Hindi makakagawa ng bagong account gamit ang VPN, proxy o private relay. I-off ito at subukan ulit. Pagkatapos nito, makakapag-log in ka mula sa anumang koneksyon.",
   "account_address_limit": "Naabot na ng koneksyong ito ang limitasyon sa mga bagong account. Mag-log in sa account na mayroon ka na, o subukan ulit mamaya.",
-  "account_unlock_failed": "Hindi mabuksan ang account. I-restore na lang ang backup ng susi nito."
+  "account_unlock_failed": "Hindi mabuksan ang account. I-restore na lang ang backup ng susi nito.",
+  "back_up_channel": "I-back up ang channel",
+  "channel_backup": "Backup ng channel",
+  "channel_backup_account": "Hiwalay ang account mo. I-download din ang backup nito sa",
+  "channel_backup_check": "Tingnan kung nasa mga download mo ang file na {{file}}. Isang beses lang gagana ang link.",
+  "channel_backup_failed": "Hindi naihanda ang backup: {{error}}",
+  "channel_backup_last": "Huling backup: {{time}}",
+  "channel_backup_none": "Kapag nawala ang node mo nang walang backup, mawawala rin ang channel na ito.",
+  "channel_backup_note": "Nasa file ang mga video, komento, at pribadong key ng channel. Maaaring makuha ng sinumang may hawak nito ang channel, kaya itago ito sa ligtas na lugar.",
+  "channel_backup_preparing": "Inihahanda ang backup…",
+  "channel_backup_refused": "Hindi ibinibigay ng node mo ang mga key ng mga channel nito. Ang nagpapatakbo nito ang dapat gumawa ng backup.",
+  "channel_backup_restore": "Paano ito i-restore",
+  "channel_restore_folder": "Ilipat ito sa folder na \"{{folder}}\" sa data folder ng node.",
+  "channel_restore_name": "Palitan ang pangalan ng file ng address ng channel, nang walang extension:",
+  "channel_restore_once": "Huwag kailanman patakbuhin ang iisang channel sa dalawang node nang sabay.",
+  "channel_restore_start": "Simulan ang node, saka patakbuhin ang:",
+  "channel_restore_stop": "Ihinto ang node, o mag-set up ng bago."
 }

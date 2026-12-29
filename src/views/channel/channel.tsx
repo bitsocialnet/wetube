@@ -6,6 +6,7 @@ import { canPublish, useChannelRole } from '../../hooks/use-channel-role';
 import { useDocumentTitle } from '../../hooks/use-document-title';
 import { getChannelAddressFromHandle, getChannelIdentifier, getChannelSection, getChannelName } from '../../lib/channels';
 import { getBlock } from '../../lib/moderation';
+import { ChannelBackup } from './channel-backup';
 import { ChannelHeader } from './channel-header';
 import { ChannelHealth } from './channel-health';
 import { ChannelHome } from './channel-home';
@@ -40,7 +41,12 @@ const Channel = () => {
         <ChannelTabs channelAddress={channelAddress} section={section} query={query} />
         {/* Keyed by channel so moving between channels starts each section afresh. */}
         <div key={channelAddress} className={styles.section}>
-          {canPublish(role) && (section === 'home' || section === 'videos') && <ChannelHealth channelAddress={channelAddress} communities={communities} />}
+          {canPublish(role) && (section === 'home' || section === 'videos') && (
+            <>
+              <ChannelBackup channelAddress={channelAddress} />
+              <ChannelHealth channelAddress={channelAddress} communities={communities} />
+            </>
+          )}
           {section === 'home' && <ChannelHome channelAddress={channelAddress} communities={communities} showsAdult={showsAdult} />}
           {section === 'videos' && <ChannelVideos channelAddress={channelAddress} communities={communities} showsAdult={showsAdult} />}
           {section === 'posts' && <ChannelPosts communities={communities} showsAdult={showsAdult} />}

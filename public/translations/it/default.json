@@ -431,5 +431,21 @@
   "account_disabled": "Il servizio ha disattivato questo account.",
   "account_connection_restricted": "Non è possibile creare nuovi account tramite VPN, proxy o relay privato. Disattivalo e riprova. In seguito potrai accedere da qualsiasi connessione.",
   "account_address_limit": "Questa connessione ha raggiunto il limite di nuovi account. Accedi a un account che hai già o riprova più tardi.",
-  "account_unlock_failed": "Impossibile aprire l’account. Ripristina invece un backup della sua chiave."
+  "account_unlock_failed": "Impossibile aprire l’account. Ripristina invece un backup della sua chiave.",
+  "back_up_channel": "Esegui backup del canale",
+  "channel_backup": "Backup del canale",
+  "channel_backup_account": "Il tuo account è separato. Scarica anche il suo backup in",
+  "channel_backup_check": "Controlla che il file {{file}} sia tra i tuoi download. Il link funziona una sola volta.",
+  "channel_backup_failed": "Impossibile preparare il backup: {{error}}",
+  "channel_backup_last": "Ultimo backup: {{time}}",
+  "channel_backup_none": "Se perdi il tuo nodo senza un backup, perdi questo canale.",
+  "channel_backup_note": "Il file contiene i video, i commenti e la chiave privata del canale. Chi lo possiede può prendere il controllo del canale, quindi conservalo in un posto sicuro.",
+  "channel_backup_preparing": "Preparazione del backup…",
+  "channel_backup_refused": "Il tuo nodo non fornisce le chiavi dei suoi canali. Il backup deve farlo chi lo gestisce.",
+  "channel_backup_restore": "Come ripristinarlo",
+  "channel_restore_folder": "Spostalo nella cartella \"{{folder}}\" nella cartella dati del nodo.",
+  "channel_restore_name": "Rinomina il file con l'indirizzo del canale, senza estensione:",
+  "channel_restore_once": "Non eseguire mai lo stesso canale su due nodi contemporaneamente.",
+  "channel_restore_start": "Avvia il nodo, poi esegui:",
+  "channel_restore_stop": "Ferma il nodo oppure configurane uno nuovo."
 }

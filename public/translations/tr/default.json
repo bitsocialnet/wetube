@@ -431,5 +431,21 @@
   "account_disabled": "Hizmet bu hesabı devre dışı bıraktı.",
   "account_connection_restricted": "VPN, proxy veya özel geçiş üzerinden yeni hesap oluşturulamaz. Kapatıp tekrar deneyin. Sonrasında herhangi bir bağlantıdan giriş yapabilirsiniz.",
   "account_address_limit": "Bu bağlantı yeni hesap sınırına ulaştı. Zaten sahip olduğunuz bir hesaba giriş yapın veya daha sonra tekrar deneyin.",
-  "account_unlock_failed": "Hesap açılamadı. Bunun yerine anahtarının yedeğini geri yükleyin."
+  "account_unlock_failed": "Hesap açılamadı. Bunun yerine anahtarının yedeğini geri yükleyin.",
+  "back_up_channel": "Kanalı yedekle",
+  "channel_backup": "Kanal yedeği",
+  "channel_backup_account": "Hesabınız ayrıdır. Onun yedeğini de buradan indirin:",
+  "channel_backup_check": "{{file}} dosyasının indirilenlerinizde olduğunu kontrol edin. Bağlantı yalnızca bir kez çalışır.",
+  "channel_backup_failed": "Yedek hazırlanamadı: {{error}}",
+  "channel_backup_last": "Son yedek: {{time}}",
+  "channel_backup_none": "Düğümünüzü yedeği olmadan kaybederseniz bu kanalı da kaybedersiniz.",
+  "channel_backup_note": "Dosya kanalın videolarını, yorumlarını ve özel anahtarını içerir. Dosyaya sahip olan herkes kanalı ele geçirebilir, bu yüzden güvenli bir yerde saklayın.",
+  "channel_backup_preparing": "Yedek hazırlanıyor…",
+  "channel_backup_refused": "Düğümünüz kanallarının anahtarlarını vermiyor. Yedeği düğümü işleten kişi almalı.",
+  "channel_backup_restore": "Nasıl geri yüklenir",
+  "channel_restore_folder": "Düğümün veri klasöründeki \"{{folder}}\" klasörüne taşıyın.",
+  "channel_restore_name": "Dosyanın adını uzantısız olarak kanalın adresiyle değiştirin:",
+  "channel_restore_once": "Aynı kanalı asla aynı anda iki düğümde çalıştırmayın.",
+  "channel_restore_start": "Düğümü başlatın, ardından çalıştırın:",
+  "channel_restore_stop": "Düğümü durdurun ya da yeni bir tane kurun."
 }

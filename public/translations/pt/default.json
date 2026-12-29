@@ -431,5 +431,21 @@
   "account_disabled": "O serviço desativou esta conta.",
   "account_connection_restricted": "Não é possível criar contas usando VPN, proxy ou retransmissão privada. Desative esse recurso e tente de novo. Depois, você poderá entrar de qualquer conexão.",
   "account_address_limit": "Esta conexão atingiu o limite de contas novas. Entre em uma conta que você já tem ou tente de novo mais tarde.",
-  "account_unlock_failed": "Não foi possível abrir a conta. Restaure um backup da chave dela."
+  "account_unlock_failed": "Não foi possível abrir a conta. Restaure um backup da chave dela.",
+  "back_up_channel": "Fazer cópia do canal",
+  "channel_backup": "Cópia de segurança do canal",
+  "channel_backup_account": "A sua conta é separada. Transfira também a cópia dela em",
+  "channel_backup_check": "Verifique se o ficheiro {{file}} está nas suas transferências. O link só funciona uma vez.",
+  "channel_backup_failed": "Não foi possível preparar a cópia de segurança: {{error}}",
+  "channel_backup_last": "Última cópia de segurança: {{time}}",
+  "channel_backup_none": "Se perder o seu nó sem uma cópia de segurança, perde este canal.",
+  "channel_backup_note": "O ficheiro contém os vídeos, os comentários e a chave privada do canal. Quem o tiver pode assumir o controlo do canal, por isso guarde-o num lugar seguro.",
+  "channel_backup_preparing": "A preparar a cópia de segurança…",
+  "channel_backup_refused": "O seu nó não fornece as chaves dos seus canais. Quem o gere tem de fazer a cópia de segurança.",
+  "channel_backup_restore": "Como restaurá-la",
+  "channel_restore_folder": "Mova-o para a pasta \"{{folder}}\" na pasta de dados do nó.",
+  "channel_restore_name": "Mude o nome do ficheiro para o endereço do canal, sem extensão:",
+  "channel_restore_once": "Nunca execute o mesmo canal em dois nós ao mesmo tempo.",
+  "channel_restore_start": "Inicie o nó e depois execute:",
+  "channel_restore_stop": "Pare o nó ou configure um novo."
 }

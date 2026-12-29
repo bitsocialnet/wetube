@@ -431,5 +431,21 @@
   "account_disabled": "Le service a désactivé ce compte.",
   "account_connection_restricted": "Impossible de créer un compte via un VPN, un proxy ou un relais privé. Désactivez-le et réessayez. Vous pourrez ensuite vous connecter depuis n’importe quel réseau.",
   "account_address_limit": "Cette connexion a atteint sa limite de nouveaux comptes. Connectez-vous à un compte existant ou réessayez plus tard.",
-  "account_unlock_failed": "Impossible d’ouvrir le compte. Restaurez plutôt une sauvegarde de sa clé."
+  "account_unlock_failed": "Impossible d’ouvrir le compte. Restaurez plutôt une sauvegarde de sa clé.",
+  "back_up_channel": "Sauvegarder la chaîne",
+  "channel_backup": "Sauvegarde de la chaîne",
+  "channel_backup_account": "Votre compte est séparé. Téléchargez aussi sa sauvegarde dans",
+  "channel_backup_check": "Vérifiez que le fichier {{file}} est dans vos téléchargements. Le lien ne fonctionne qu’une fois.",
+  "channel_backup_failed": "Impossible de préparer la sauvegarde : {{error}}",
+  "channel_backup_last": "Dernière sauvegarde : {{time}}",
+  "channel_backup_none": "Si vous perdez votre nœud sans sauvegarde, vous perdez cette chaîne.",
+  "channel_backup_note": "Le fichier contient les vidéos, les commentaires et la clé privée de la chaîne. Quiconque le possède peut prendre le contrôle de la chaîne, gardez-le donc en lieu sûr.",
+  "channel_backup_preparing": "Préparation de la sauvegarde…",
+  "channel_backup_refused": "Votre nœud ne fournit pas les clés de ses chaînes. La personne qui le gère doit faire la sauvegarde.",
+  "channel_backup_restore": "Comment la restaurer",
+  "channel_restore_folder": "Déplacez-le dans le dossier « {{folder}} » du dossier de données du nœud.",
+  "channel_restore_name": "Renommez le fichier avec l’adresse de la chaîne, sans extension :",
+  "channel_restore_once": "Ne faites jamais tourner la même chaîne sur deux nœuds à la fois.",
+  "channel_restore_start": "Démarrez le nœud, puis exécutez :",
+  "channel_restore_stop": "Arrêtez le nœud, ou installez-en un nouveau."
 }

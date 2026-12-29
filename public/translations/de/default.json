@@ -431,5 +431,21 @@
   "account_disabled": "Der Dienst hat dieses Konto deaktiviert.",
   "account_connection_restricted": "Über ein VPN, einen Proxy oder ein Privat-Relay können keine neuen Konten erstellt werden. Schalte es aus und versuche es erneut. Danach kannst du dich über jede Verbindung anmelden.",
   "account_address_limit": "Für diese Verbindung ist das Limit für neue Konten erreicht. Melde dich bei einem bestehenden Konto an oder versuche es später erneut.",
-  "account_unlock_failed": "Das Konto konnte nicht geöffnet werden. Stelle stattdessen eine Sicherung seines Schlüssels wieder her."
+  "account_unlock_failed": "Das Konto konnte nicht geöffnet werden. Stelle stattdessen eine Sicherung seines Schlüssels wieder her.",
+  "back_up_channel": "Kanal sichern",
+  "channel_backup": "Kanal-Backup",
+  "channel_backup_account": "Dein Konto ist davon getrennt. Lade auch dessen Backup herunter, unter",
+  "channel_backup_check": "Prüfe, ob die Datei {{file}} in deinen Downloads ist. Der Link funktioniert nur einmal.",
+  "channel_backup_failed": "Backup konnte nicht vorbereitet werden: {{error}}",
+  "channel_backup_last": "Letztes Backup: {{time}}",
+  "channel_backup_none": "Wenn du deinen Node ohne Backup verlierst, verlierst du diesen Kanal.",
+  "channel_backup_note": "Die Datei enthält die Videos, Kommentare und den privaten Schlüssel des Kanals. Wer sie hat, kann den Kanal übernehmen, also bewahre sie sicher auf.",
+  "channel_backup_preparing": "Backup wird vorbereitet…",
+  "channel_backup_refused": "Dein Node gibt die Schlüssel seiner Kanäle nicht heraus. Wer ihn betreibt, muss das Backup erstellen.",
+  "channel_backup_restore": "So stellst du es wieder her",
+  "channel_restore_folder": "Verschiebe sie in den Ordner „{{folder}}“ im Datenordner des Nodes.",
+  "channel_restore_name": "Benenne die Datei in die Adresse des Kanals um, ohne Endung:",
+  "channel_restore_once": "Betreibe denselben Kanal nie auf zwei Nodes gleichzeitig.",
+  "channel_restore_start": "Starte den Node und führe dann aus:",
+  "channel_restore_stop": "Stoppe den Node oder richte einen neuen ein."
 }

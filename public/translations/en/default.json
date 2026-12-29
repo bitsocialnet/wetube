@@ -431,5 +431,21 @@
   "account_disabled": "The service disabled this account.",
   "account_connection_restricted": "New accounts cannot be created over a VPN, proxy or private relay. Turn it off and try again. You can sign in from any connection afterwards.",
   "account_address_limit": "This connection has reached its limit of new accounts. Log in to an account you have, or try again later.",
-  "account_unlock_failed": "Could not open the account. Restore a backup of its key instead."
+  "account_unlock_failed": "Could not open the account. Restore a backup of its key instead.",
+  "channel_backup": "Channel backup",
+  "channel_backup_none": "If you lose your node without a backup, you lose this channel.",
+  "channel_backup_last": "Last backup: {{time}}",
+  "back_up_channel": "Back up channel",
+  "channel_backup_note": "The file holds the channel's videos, comments and private key. Whoever has it can take over the channel, so keep it somewhere safe.",
+  "channel_backup_account": "Your account is separate. Download its backup too, in",
+  "channel_backup_preparing": "Preparing the backup…",
+  "channel_backup_refused": "Your node doesn't give out its channels' keys. Whoever runs it has to make the backup.",
+  "channel_backup_failed": "Couldn't prepare the backup: {{error}}",
+  "channel_backup_restore": "How to restore it",
+  "channel_restore_stop": "Stop the node, or set up a new one.",
+  "channel_restore_name": "Rename the file to the channel's address, without an ending:",
+  "channel_restore_folder": "Move it to the \"{{folder}}\" folder in the node's data folder.",
+  "channel_restore_start": "Start the node, then run:",
+  "channel_restore_once": "Never run the same channel on two nodes at once.",
+  "channel_backup_check": "Check that your downloads have the file {{file}}. The link works only once."
 }

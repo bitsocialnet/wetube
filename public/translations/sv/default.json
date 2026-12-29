@@ -431,5 +431,21 @@
   "account_disabled": "Tjänsten har inaktiverat det här kontot.",
   "account_connection_restricted": "Nya konton kan inte skapas via VPN, proxy eller privat relä. Stäng av det och försök igen. Därefter kan du logga in från vilken anslutning som helst.",
   "account_address_limit": "Den här anslutningen har nått gränsen för nya konton. Logga in på ett konto du redan har, eller försök igen senare.",
-  "account_unlock_failed": "Kontot kunde inte öppnas. Återställ en säkerhetskopia av dess nyckel i stället."
+  "account_unlock_failed": "Kontot kunde inte öppnas. Återställ en säkerhetskopia av dess nyckel i stället.",
+  "back_up_channel": "Säkerhetskopiera kanalen",
+  "channel_backup": "Säkerhetskopia av kanalen",
+  "channel_backup_account": "Ditt konto är separat. Ladda ner dess säkerhetskopia också under",
+  "channel_backup_check": "Kontrollera att filen {{file}} finns bland dina nedladdningar. Länken fungerar bara en gång.",
+  "channel_backup_failed": "Det gick inte att förbereda säkerhetskopian: {{error}}",
+  "channel_backup_last": "Senaste säkerhetskopia: {{time}}",
+  "channel_backup_none": "Om du förlorar din nod utan en säkerhetskopia förlorar du den här kanalen.",
+  "channel_backup_note": "Filen innehåller kanalens videor, kommentarer och privata nyckel. Den som har den kan ta över kanalen, så förvara den på en säker plats.",
+  "channel_backup_preparing": "Förbereder säkerhetskopian…",
+  "channel_backup_refused": "Din nod lämnar inte ut sina kanalers nycklar. Den som driver den måste göra säkerhetskopian.",
+  "channel_backup_restore": "Så återställer du den",
+  "channel_restore_folder": "Flytta den till mappen ”{{folder}}” i nodens datamapp.",
+  "channel_restore_name": "Byt namn på filen till kanalens adress, utan filändelse:",
+  "channel_restore_once": "Kör aldrig samma kanal på två noder samtidigt.",
+  "channel_restore_start": "Starta noden och kör sedan:",
+  "channel_restore_stop": "Stoppa noden eller sätt upp en ny."
 }

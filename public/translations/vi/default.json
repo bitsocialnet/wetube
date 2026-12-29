@@ -431,5 +431,21 @@
   "account_disabled": "Dịch vụ đã vô hiệu hóa tài khoản này.",
   "account_connection_restricted": "Không thể tạo tài khoản mới qua VPN, proxy hoặc chuyển tiếp riêng tư. Hãy tắt đi rồi thử lại. Sau đó bạn có thể đăng nhập từ bất kỳ kết nối nào.",
   "account_address_limit": "Kết nối này đã đạt giới hạn tài khoản mới. Hãy đăng nhập vào tài khoản bạn đã có hoặc thử lại sau.",
-  "account_unlock_failed": "Không thể mở tài khoản. Thay vào đó, hãy khôi phục bản sao lưu khóa của tài khoản."
+  "account_unlock_failed": "Không thể mở tài khoản. Thay vào đó, hãy khôi phục bản sao lưu khóa của tài khoản.",
+  "back_up_channel": "Sao lưu kênh",
+  "channel_backup": "Bản sao lưu của kênh",
+  "channel_backup_account": "Tài khoản của bạn tách riêng. Hãy tải cả bản sao lưu của tài khoản trong",
+  "channel_backup_check": "Hãy kiểm tra xem tệp {{file}} có trong mục tải xuống của bạn không. Liên kết chỉ dùng được một lần.",
+  "channel_backup_failed": "Không thể chuẩn bị bản sao lưu: {{error}}",
+  "channel_backup_last": "Lần sao lưu gần nhất: {{time}}",
+  "channel_backup_none": "Nếu bạn mất nút mà không có bản sao lưu, bạn sẽ mất kênh này.",
+  "channel_backup_note": "Tệp chứa video, bình luận và khóa riêng tư của kênh. Ai có tệp này đều có thể chiếm kênh, vì vậy hãy cất giữ ở nơi an toàn.",
+  "channel_backup_preparing": "Đang chuẩn bị bản sao lưu…",
+  "channel_backup_refused": "Nút của bạn không cung cấp khóa của các kênh. Người vận hành nút phải tạo bản sao lưu.",
+  "channel_backup_restore": "Cách khôi phục",
+  "channel_restore_folder": "Chuyển tệp vào thư mục \"{{folder}}\" trong thư mục dữ liệu của nút.",
+  "channel_restore_name": "Đổi tên tệp thành địa chỉ của kênh, không có phần mở rộng:",
+  "channel_restore_once": "Không bao giờ chạy cùng một kênh trên hai nút cùng lúc.",
+  "channel_restore_start": "Khởi động nút, rồi chạy:",
+  "channel_restore_stop": "Dừng nút, hoặc thiết lập một nút mới."
 }
