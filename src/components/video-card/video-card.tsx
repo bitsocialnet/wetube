@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Button } from '@ui-sdk/react/button';
 import { Check, Clock, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -9,11 +9,9 @@ import { useFormat } from '../../hooks/use-format';
 import { useHoverPreview } from '../../hooks/use-hover-preview';
 import { useWatchedFraction } from '../../hooks/use-watch-history';
 import { useIsSaved } from '../../hooks/use-watch-later';
-import { useYouTubeUpdates } from '../../hooks/use-youtube-updates';
 import { channelPath, getChannelName, videoPath } from '../../lib/channels';
 import { preconnect } from '../../lib/preconnect';
 import { toggleWatchLater } from '../../lib/watch-later';
-import { withYouTubeJsApi, type YouTubeUpdate } from '../../lib/youtube-embed';
 import { getPreviewSource, getVideo, type PreviewSource } from '../../lib/video-sources';
 import { ChannelAvatar } from '../channel-avatar';
 import styles from './video-card.module.css';
@@ -78,11 +76,8 @@ const Thumbnail = ({ urls, frameUrl, label }: { urls: string[]; frameUrl?: strin
   );
 };
 
-// After an embed's page loads, how long to wait before showing it anyway: a YouTube embed reports when it
-// starts playing (useYouTubeUpdates), so its wait is only a fallback; Vimeo's covers its player start-up.
-const EMBED_FALLBACK_MS = { youtube: 3000, vimeo: 1200 } as const;
-// YouTube flashes a play/pause animation in the middle of the player as playback starts; wait it out.
-const YOUTUBE_START_ANIMATION_MS = 400;
+// After Vimeo's page loads, how long its player takes to start.
+const EMBED_START_MS = 1200;
 
 // Loads muted over the thumbnail while hidden, and shows once `visible` and playing, so the thumbnail
 // never flashes black.
@@ -90,25 +85,11 @@ const Preview = ({ source, title, visible }: { source: PreviewSource; title: str
   const { t } = useTranslation();
   const [ready, setReady] = useState(false);
   const [embedLoaded, setEmbedLoaded] = useState(false);
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const [youTubePlaying, setYouTubePlaying] = useState(false);
-  const markReady = useCallback(() => setReady(true), []);
-  const onYouTubeUpdate = useCallback((update: YouTubeUpdate) => {
-    if (update.state === 'playing' || (update.currentTime ?? 0) > 0) setYouTubePlaying(true);
-  }, []);
-  const player = source.kind === 'iframe' ? source.player : undefined;
-  const embedUrl = useMemo(() => (source.kind === 'iframe' && source.player === 'youtube' ? withYouTubeJsApi(source.url, window.location.origin) : source.url), [source]);
-  useYouTubeUpdates(frameRef, embedLoaded && player === 'youtube', onYouTubeUpdate);
   useEffect(() => {
-    if (!youTubePlaying) return;
-    const timer = window.setTimeout(markReady, YOUTUBE_START_ANIMATION_MS);
+    if (!embedLoaded) return;
+    const timer = window.setTimeout(() => setReady(true), EMBED_START_MS);
     return () => window.clearTimeout(timer);
-  }, [youTubePlaying, markReady]);
-  useEffect(() => {
-    if (!embedLoaded || !player) return;
-    const timer = window.setTimeout(markReady, EMBED_FALLBACK_MS[player]);
-    return () => window.clearTimeout(timer);
-  }, [embedLoaded, player, markReady]);
+  }, [embedLoaded]);
   const shown = (visible && ready) || undefined;
   return source.kind === 'video' ? (
     <video
@@ -122,19 +103,17 @@ const Preview = ({ source, title, visible }: { source: PreviewSource; title: str
       preload='auto'
       tabIndex={-1}
       aria-hidden='true'
-      onPlaying={markReady}
+      onPlaying={() => setReady(true)}
     />
   ) : (
     <iframe
-      ref={frameRef}
       className={styles.preview}
       data-shown={shown}
-      data-player={player}
-      src={embedUrl}
+      src={source.url}
       title={t('preview_of', { title })}
       allow='autoplay; encrypted-media'
       sandbox='allow-scripts allow-same-origin'
-      referrerPolicy={source.referrerPolicy}
+      referrerPolicy='no-referrer'
       tabIndex={-1}
       aria-hidden='true'
       onLoad={() => setEmbedLoaded(true)}
@@ -185,9 +164,7 @@ export const VideoCard = ({ post: listed, showChannel = true, layout = 'grid', n
   const preview = useHoverPreview(Boolean(previewSource));
   // Connect to the preview's host while the card is on screen, so a hover starts with the connection open.
   useEffect(() => {
-    if (!previewSource) return;
-    preconnect(previewSource.url);
-    if (previewSource.kind === 'iframe' && previewSource.url.includes('youtube-nocookie.com')) preconnect('https://www.youtube.com');
+    if (previewSource) preconnect(previewSource.url);
   }, [previewSource]);
   if (!video || !post.cid || !channelAddress || post.deleted || post.removed) return null;
 
