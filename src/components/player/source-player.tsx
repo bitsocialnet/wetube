@@ -61,7 +61,8 @@ export const SourcePlayer = ({ source, title, posterUrl, playbackRef, hasAlterna
       urls={urls}
       posterUrl={posterUrl ?? peerTube?.posterUrl}
       playbackRef={playbackRef}
-      hasAlternative={hasAlternative}
+      // A PeerTube video always has one more place to go: its server's embed.
+      hasAlternative={hasAlternative || isPeerTube}
       onAvailable={onAvailable}
       onFailed={(failed) => (isPeerTube && !hasAlternative ? setEmbeddedUrl(failed.playUrl) : onFailed(failed))}
       onProgress={(time, duration) => {
