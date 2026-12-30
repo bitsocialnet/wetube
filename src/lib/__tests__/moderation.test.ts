@@ -84,7 +84,7 @@ describe('getAdultMarkEdit', () => {
 
   it('sets and lifts the mark without losing the other features', () => {
     expect(getAdultMarkEdit({ features }, true)).toEqual({ features: { requirePostLink: true, safeForWork: false } });
-    expect(getAdultMarkEdit({ features: { ...features, safeForWork: false } }, false)).toEqual({ features: { requirePostLink: true, safeForWork: undefined } });
+    expect(getAdultMarkEdit({ features: { ...features, safeForWork: false } }, false)).toEqual({ features: { requirePostLink: true, safeForWork: true } });
     expect(getAdultMarkEdit({}, true)).toEqual({ features: { safeForWork: false } });
   });
 

@@ -33,9 +33,13 @@ type ModeratedPost = { cid?: string; communityAddress?: string; communityPublicK
 /** True for a channel whose record says it is not safe for work. Most say nothing about it, and count as safe. */
 export const isAdultChannel = (channel: Community | undefined) => channel?.features?.safeForWork === false;
 
-/** What a channel edit must carry to set or lift its adult mark. An edit replaces every feature, so the others come along. */
+/**
+ * What a channel edit must carry to set or lift its adult mark. An edit made on the channel's own node replaces every
+ * feature, so the others come along. One sent from elsewhere is merged into them, so the mark is lifted with true:
+ * leaving it out would keep it.
+ */
 export const getAdultMarkEdit = (channel: Community | undefined, adult: boolean) =>
-  adult === isAdultChannel(channel) ? {} : { features: { ...channel?.features, safeForWork: adult ? false : undefined } };
+  adult === isAdultChannel(channel) ? {} : { features: { ...channel?.features, safeForWork: !adult } };
 
 /** Every address of the channels that mark all they publish as adult; their posts can carry any of them. */
 export const getAdultChannelIds = (list: (Community | undefined)[]) =>
