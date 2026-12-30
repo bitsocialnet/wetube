@@ -9,7 +9,7 @@ interface SourceAvailabilityState {
   peerTubeVideos: Readonly<Record<string, PeerTubeVideo>>;
   /** Asks the host, unless it is being asked or has said whether it has the video. */
   ask: (availabilityUrl: string) => Promise<void>;
-  /** Drops an answer, so the host is asked again. */
+  /** Drops an answer and what came with it, so the host is asked again. */
   forget: (availabilityUrl: string) => void;
 }
 
@@ -34,7 +34,8 @@ export const createSourceAvailabilityStore = () =>
       },
       forget: (url) => {
         if (!(url in get().answers)) return;
-        set(({ answers }) => ({ answers: Object.fromEntries(Object.entries(answers).filter(([key]) => key !== url)) }));
+        const without = <T>(entries: Readonly<Record<string, T>>) => Object.fromEntries(Object.entries(entries).filter(([key]) => key !== url));
+        set(({ answers, peerTubeVideos }) => ({ answers: without(answers), peerTubeVideos: without(peerTubeVideos) }));
       },
     };
   });

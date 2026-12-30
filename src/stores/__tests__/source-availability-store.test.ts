@@ -29,13 +29,24 @@ describe('source availability', () => {
     expect(store.getState().answers[HOST]).toBe(answer);
   });
 
-  it('keeps what a PeerTube server lists to play', async () => {
+  it('keeps what a PeerTube server lists to play until the viewer tries the source again', async () => {
     const body = { uuid: 'abc', files: [{ fileUrl: 'https://host.example/720.mp4', resolution: { id: 720 } }] };
-    vi.stubGlobal('fetch', vi.fn<() => Promise<Response>>().mockResolvedValue(Response.json(body)));
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn<() => Promise<Response>>()
+        .mockResolvedValueOnce(Response.json(body))
+        .mockResolvedValueOnce(new Response(null, { status: 503 })),
+    );
     const { getState } = createSourceAvailabilityStore();
     await getState().ask(HOST);
     expect(getState().answers[HOST]).toBe('available');
     expect(getState().peerTubeVideos[HOST]?.playUrls).toEqual(['https://host.example/720.mp4']);
+    // The viewer tries the source again, and this time the server lists nothing.
+    getState().forget(HOST);
+    await getState().ask(HOST);
+    expect(getState().answers[HOST]).toBe('unclear');
+    expect(getState().peerTubeVideos[HOST]).toBeUndefined();
   });
 
   it('asks a host once, also while its answer is on the way', async () => {
