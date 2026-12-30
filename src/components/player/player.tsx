@@ -4,10 +4,9 @@ import { useStore } from 'zustand';
 import { useFormat } from '../../hooks/use-format';
 import type { VideoSource } from '../../lib/video-sources';
 import { createSourceAvailabilityStore } from '../../stores/source-availability-store';
-import { EmbedPlayer } from './embed-player';
 import { isAtEnd, type PlaybackPosition } from './file-playback';
-import { FilePlayer } from './file-player';
 import { getHostAnswer, getInitialPlayerState, getPlayingSource, getSourceStatus, playerReducer } from './player-state';
+import { SourcePlayer } from './source-player';
 import { SourcesDialog } from './sources-dialog';
 import styles from './player.module.css';
 
@@ -45,7 +44,7 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
       dispatch({ type: 'fail', playUrl: candidate.playUrl, sources });
   }
   const source = getPlayingSource(state, sources);
-  const markFailed = useCallback((failed: VideoSource) => dispatch({ type: 'fail', playUrl: failed.playUrl, sources }), [sources]);
+  const markFailed = useCallback((failed: VideoSource, hasEmbed = false) => dispatch({ type: 'fail', playUrl: failed.playUrl, sources, hasEmbed }), [sources]);
   const markAvailable = useCallback((available: VideoSource) => dispatch({ type: 'available', playUrl: available.playUrl }), []);
   const progress = useRef<{ time: number; duration: number; reportedAt: number }>({ time: 0, duration: 0, reportedAt: 0 });
   const selectSource = (chosen: VideoSource) => {
@@ -92,7 +91,7 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
   const allFailed = sources.every(hasFailed);
   // A source that failed may have taken its thumbnail with it: YouTube answers a gray placeholder for a removed video.
   const poster = sources.find((candidate) => candidate.thumbnailUrl && !hasFailed(candidate))?.thumbnailUrl ?? posterUrl;
-  const skipped = sources.filter((candidate) => hasFailed(candidate) && candidate !== source);
+  const skipped = sources.filter((candidate) => candidate !== source && (hasFailed(candidate) || state.embedUrls.includes(candidate.playUrl)));
   const player = {
     source,
     playbackRef,
@@ -108,10 +107,16 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
           <div className={styles.message} role='alert'>
             {sources.length === 1 ? t('source_failed') : t('all_sources_failed', { number: sources.length })}
           </div>
-        ) : source.kind === 'file' ? (
-          <FilePlayer key={state.choices} {...player} posterUrl={poster} onAvailable={markAvailable} />
         ) : (
-          <EmbedPlayer key={`${state.choices}:${source.playUrl}`} {...player} title={title} availability={availability} />
+          <SourcePlayer
+            key={state.choices}
+            {...player}
+            embedOnly={state.embedUrls.includes(source.playUrl)}
+            title={title}
+            posterUrl={poster}
+            availability={availability}
+            onAvailable={markAvailable}
+          />
         )}
       </div>
       {!allFailed && skipped.length > 0 && (

@@ -67,9 +67,17 @@ A channel posts videos and feed posts, as a YouTube channel has videos and posts
 
 ## Source Types and Availability
 
-The client plays YouTube and Invidious, Vimeo, PeerTube (any instance, recognized by its URL shapes), Odysee, Bitchute and Streamable embeds, direct video files, and `ipfs://` links. A file reports its own load error. Most embeds show their errors inside the iframe without telling the page, so while a YouTube, Vimeo or PeerTube source loads the client asks the host's oEmbed or API whether the video still exists; a 404 skips it. YouTube's player also reports its own errors, which catches videos that exist but may not be embedded. A check that cannot answer (network error, rate limit) lets the source play.
+The client plays YouTube and Invidious, Vimeo, Odysee, Bitchute and Streamable embeds, PeerTube videos (any instance, recognized by its URL shapes), direct video files, and `ipfs://` links. A file reports its own load error. Most embeds show their errors inside the iframe without telling the page, so while a YouTube, Vimeo or PeerTube source loads the client asks the host's oEmbed or API whether the video still exists; a 404 skips it. YouTube's player also reports its own errors, which catches videos that exist but may not be embedded. A check that cannot answer (network error, rate limit) lets the source play.
 
-Known gaps are tracked in [roadmap.md](roadmap.md): `ipfs://` sources go through public gateways (the client tries three, after the viewer's own if they set one), which refuse video at will and cannot find content provided only to Bitsocial's routers, and Blender's PeerTube embed fails at some player widths.
+**PeerTube videos play in WeTube's own player.** The API answer that says whether a video still exists also lists its stream and files, so one request does both. The player opens the stream first, which adapts its quality to the connection and brings the captions, then the best file up to 1080p, then the smallest one. A stream that stops sending data moves the video to the next source at the same second, which the embed never told WeTube. In a check of 96 public servers on 2026-12-30, three refused their streams to other sites; WeTube then takes the next source, or the embed when no other source plays.
+
+- **Library:** Safari plays the streams by itself. Other browsers need `hls.js` (Apache-2.0), loaded only when a PeerTube video opens.
+- **The embed stays for the rest:** live streams, and a video that WeTube's player cannot open, once its other sources have failed too.
+- **Before play:** only the first few seconds of a stream load, so a viewer who leaves costs the server little. Safari decides this itself.
+- **Views:** while a video plays, WeTube reports the playback position to its server every five seconds, as PeerTube's own player does, so the creator's view count there keeps working.
+- **Missing:** there is no quality menu, and captions that an older server keeps outside the stream do not show (5 of 114 captioned videos in the same check).
+
+Known gaps are tracked in [roadmap.md](roadmap.md): `ipfs://` sources go through public gateways (the client tries three, after the viewer's own if they set one), which refuse video at will and cannot find content provided only to Bitsocial's routers.
 
 ## Importing a Channel
 
