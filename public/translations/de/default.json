@@ -448,5 +448,7 @@
   "channel_restore_once": "Betreibe denselben Kanal nie auf zwei Nodes gleichzeitig.",
   "channel_restore_start": "Starte den Node und führe dann aus:",
   "channel_restore_stop": "Stoppe den Node oder richte einen neuen ein.",
-  "channel_backup_saved": "Ich habe die Datei"
+  "channel_backup_saved": "Ich habe die Datei",
+  "mark_channel_adult": "Dieser Kanal ist für Erwachsene",
+  "mark_channel_adult_note": "WeTube blendet alle seine Videos in Listen aus, bis jemand Videos für Erwachsene sehen möchte."
 }

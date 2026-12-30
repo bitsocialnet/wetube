@@ -448,5 +448,7 @@
   "channel_restore_once": "لا تشغّل القناة نفسها على عقدتين في وقت واحد أبدًا.",
   "channel_restore_start": "شغّل العقدة، ثم نفّذ:",
   "channel_restore_stop": "أوقف العقدة، أو جهّز عقدة جديدة.",
-  "channel_backup_saved": "الملف لديّ"
+  "channel_backup_saved": "الملف لديّ",
+  "mark_channel_adult": "هذه القناة للبالغين",
+  "mark_channel_adult_note": "يخفي WeTube جميع فيديوهاتها من القوائم إلى أن يطلب المُشاهد عرض فيديوهات البالغين."
 }

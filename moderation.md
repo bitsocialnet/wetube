@@ -18,7 +18,7 @@ An unreviewed channel is not a bad channel. Most channels are unreviewed because
 
 | Who | Can do | Cannot do |
 |---|---|---|
-| **Channel owner** | Decides what the channel publishes, marks adult videos, removes comments, bans people, sets the spam check | Remove anything from another channel |
+| **Channel owner** | Decides what the channel publishes, marks single videos or the whole channel as adult, removes comments, bans people, sets the spam check | Remove anything from another channel |
 | **Node operator** (whoever hosts the channel) | Stop hosting the channel | Post as the owner without the owner's key |
 | **Video host** (YouTube, PeerTube, the Internet Archive…) | Delete the video file. Only the host can | Delete the page, the comments or the subscribers |
 | **App operator** (whoever runs a copy of WeTube) | Decides the reviewed list, the blocklist and the defaults of that copy | Delete a channel, or decide for another copy |

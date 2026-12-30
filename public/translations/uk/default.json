@@ -448,5 +448,7 @@
   "channel_restore_once": "Ніколи не запускайте той самий канал на двох вузлах одночасно.",
   "channel_restore_start": "Запустіть вузол, потім виконайте:",
   "channel_restore_stop": "Зупиніть вузол або налаштуйте новий.",
-  "channel_backup_saved": "Файл у мене"
+  "channel_backup_saved": "Файл у мене",
+  "mark_channel_adult": "Це канал для дорослих",
+  "mark_channel_adult_note": "WeTube приховує всі його відео у списках, доки глядач не ввімкне показ відео для дорослих."
 }

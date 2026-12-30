@@ -448,5 +448,7 @@
   "channel_restore_start": "Start the node, then run:",
   "channel_restore_once": "Never run the same channel on two nodes at once.",
   "channel_backup_check": "Check that your downloads have the file {{file}}. The link works only once.",
-  "channel_backup_saved": "I have the file"
+  "channel_backup_saved": "I have the file",
+  "mark_channel_adult": "This channel is for adults",
+  "mark_channel_adult_note": "WeTube hides all its videos from lists until a viewer asks for adult videos."
 }

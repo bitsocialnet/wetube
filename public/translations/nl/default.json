@@ -448,5 +448,7 @@
   "channel_restore_once": "Laat hetzelfde kanaal nooit op twee nodes tegelijk draaien.",
   "channel_restore_start": "Start de node en voer dan uit:",
   "channel_restore_stop": "Stop de node of zet een nieuwe op.",
-  "channel_backup_saved": "Ik heb het bestand"
+  "channel_backup_saved": "Ik heb het bestand",
+  "mark_channel_adult": "Dit kanaal is voor volwassenen",
+  "mark_channel_adult_note": "WeTube houdt alle video's van dit kanaal uit lijsten tot een kijker om video's voor volwassenen vraagt."
 }

@@ -27,21 +27,3 @@
   width: 40px;
   padding: 0;
 }
-
-.adult {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 20px 0 12px;
-}
-
-.adult input {
-  width: 18px;
-  height: 18px;
-  margin: 2px 0 0;
-  accent-color: var(--accent);
-}
-
-.adult span span {
-  display: block;
-}

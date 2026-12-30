@@ -448,5 +448,7 @@
   "channel_restore_once": "Nikdy neprovozujte stejný kanál na dvou uzlech najednou.",
   "channel_restore_start": "Spusťte uzel a pak zadejte:",
   "channel_restore_stop": "Zastavte uzel, nebo si připravte nový.",
-  "channel_backup_saved": "Soubor mám"
+  "channel_backup_saved": "Soubor mám",
+  "mark_channel_adult": "Tento kanál je pro dospělé",
+  "mark_channel_adult_note": "WeTube všechna jeho videa v seznamech skryje, dokud si divák videa pro dospělé nevyžádá."
 }

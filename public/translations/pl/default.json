@@ -448,5 +448,7 @@
   "channel_restore_once": "Nigdy nie uruchamiaj tego samego kanału na dwóch węzłach jednocześnie.",
   "channel_restore_start": "Uruchom węzeł, a potem wykonaj:",
   "channel_restore_stop": "Zatrzymaj węzeł lub skonfiguruj nowy.",
-  "channel_backup_saved": "Mam plik"
+  "channel_backup_saved": "Mam plik",
+  "mark_channel_adult": "Ten kanał jest dla dorosłych",
+  "mark_channel_adult_note": "WeTube ukrywa na listach wszystkie jego filmy, dopóki widz nie włączy filmów dla dorosłych."
 }

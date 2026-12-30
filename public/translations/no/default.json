@@ -448,5 +448,7 @@
   "channel_restore_once": "Kjør aldri den samme kanalen på to noder samtidig.",
   "channel_restore_start": "Start noden, og kjør deretter:",
   "channel_restore_stop": "Stopp noden, eller sett opp en ny.",
-  "channel_backup_saved": "Jeg har filen"
+  "channel_backup_saved": "Jeg har filen",
+  "mark_channel_adult": "Denne kanalen er for voksne",
+  "mark_channel_adult_note": "WeTube skjuler alle videoene dens fra lister til en seer ber om videoer for voksne."
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { getNewChannelOptions } from '../new-channel';
-import { getAdultChannelIds, getBlock, isAllowedInLists, withModeration } from '../moderation';
+import { getAdultChannelIds, getAdultMarkEdit, getBlock, isAllowedInLists, withModeration } from '../moderation';
 
 vi.mock('../../data/blocklist', () => ({
   BLOCKED_CHANNELS: [
@@ -76,5 +76,21 @@ describe('getNewChannelOptions', () => {
     for (const { exclude } of options.settings.challenges) expect(exclude[0]).toEqual({ roles: ['owner'] });
     const withBlocker = getNewChannelOptions({ title: 'Mine', description: '' }, 'owner-address', ['@bitsocial/spam-blocker-challenge']);
     expect(withBlocker.settings.challenges[1].name).toBe('@bitsocial/spam-blocker-challenge');
+  });
+});
+
+describe('getAdultMarkEdit', () => {
+  const features = { requirePostLink: true };
+
+  it('sets and lifts the mark without losing the other features', () => {
+    expect(getAdultMarkEdit({ features }, true)).toEqual({ features: { requirePostLink: true, safeForWork: false } });
+    expect(getAdultMarkEdit({ features: { ...features, safeForWork: false } }, false)).toEqual({ features: { requirePostLink: true, safeForWork: undefined } });
+    expect(getAdultMarkEdit({}, true)).toEqual({ features: { safeForWork: false } });
+  });
+
+  it('sends nothing when the mark stays the same', () => {
+    expect(getAdultMarkEdit({ features }, false)).toEqual({});
+    expect(getAdultMarkEdit({ features: { ...features, safeForWork: true } }, false)).toEqual({});
+    expect(getAdultMarkEdit({ features: { ...features, safeForWork: false } }, true)).toEqual({});
   });
 });

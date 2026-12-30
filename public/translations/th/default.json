@@ -448,5 +448,7 @@
   "channel_restore_once": "ห้ามรันช่องเดียวกันบนสองโหนดพร้อมกัน",
   "channel_restore_start": "เริ่มโหนด แล้วรัน:",
   "channel_restore_stop": "หยุดโหนด หรือตั้งค่าโหนดใหม่",
-  "channel_backup_saved": "ฉันมีไฟล์แล้ว"
+  "channel_backup_saved": "ฉันมีไฟล์แล้ว",
+  "mark_channel_adult": "ช่องนี้สำหรับผู้ใหญ่",
+  "mark_channel_adult_note": "WeTube จะซ่อนวิดีโอทั้งหมดของช่องนี้จากรายการจนกว่าผู้ชมจะเลือกดูวิดีโอสำหรับผู้ใหญ่"
 }

@@ -448,5 +448,7 @@
   "channel_restore_once": "切勿在两个节点上同时运行同一个频道。",
   "channel_restore_start": "启动节点，然后运行：",
   "channel_restore_stop": "停止节点，或设置一个新节点。",
-  "channel_backup_saved": "我已保存文件"
+  "channel_backup_saved": "我已保存文件",
+  "mark_channel_adult": "此频道仅面向成人",
+  "mark_channel_adult_note": "WeTube 会在列表中隐藏此频道的所有视频，直到观看者选择显示成人视频。"
 }

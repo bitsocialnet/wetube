@@ -448,5 +448,7 @@
   "channel_restore_once": "Huwag kailanman patakbuhin ang iisang channel sa dalawang node nang sabay.",
   "channel_restore_start": "Simulan ang node, saka patakbuhin ang:",
   "channel_restore_stop": "Ihinto ang node, o mag-set up ng bago.",
-  "channel_backup_saved": "Nasa akin ang file"
+  "channel_backup_saved": "Nasa akin ang file",
+  "mark_channel_adult": "Para sa mga nasa hustong gulang ang channel na ito",
+  "mark_channel_adult_note": "Itatago ng WeTube ang lahat ng video nito sa mga listahan hangga’t hindi hinihiling ng manonood ang mga video na pang-adult."
 }

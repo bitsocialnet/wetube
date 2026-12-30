@@ -448,5 +448,7 @@
   "channel_restore_once": "אין להפעיל את אותו ערוץ בשני צמתים בו-זמנית.",
   "channel_restore_start": "יש להפעיל את הצומת ואז להריץ:",
   "channel_restore_stop": "יש לעצור את הצומת או להקים צומת חדש.",
-  "channel_backup_saved": "הקובץ אצלי"
+  "channel_backup_saved": "הקובץ אצלי",
+  "mark_channel_adult": "הערוץ הזה מיועד למבוגרים",
+  "mark_channel_adult_note": "WeTube מסתיר את כל הסרטונים שלו מרשימות עד שהצופה מבקש לראות סרטונים למבוגרים."
 }
