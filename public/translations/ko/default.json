@@ -448,5 +448,7 @@
   "channel_restore_once": "같은 채널을 두 노드에서 동시에 실행하지 마세요.",
   "channel_restore_start": "노드를 시작한 다음 실행하세요:",
   "channel_restore_stop": "노드를 중지하거나 새 노드를 설정하세요.",
-  "channel_backup_saved": "파일을 저장했습니다"
+  "channel_backup_saved": "파일을 저장했습니다",
+  "mark_channel_adult": "성인용 채널입니다",
+  "mark_channel_adult_note": "시청자가 성인용 동영상을 표시하도록 설정할 때까지 WeTube는 이 채널의 모든 동영상을 목록에서 숨깁니다."
 }

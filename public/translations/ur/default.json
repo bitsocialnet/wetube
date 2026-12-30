@@ -448,5 +448,7 @@
   "channel_restore_once": "ایک ہی چینل کو کبھی بیک وقت دو نوڈز پر نہ چلائیں۔",
   "channel_restore_start": "نوڈ شروع کریں، پھر یہ چلائیں:",
   "channel_restore_stop": "نوڈ بند کریں، یا نیا نوڈ ترتیب دیں۔",
-  "channel_backup_saved": "فائل میرے پاس ہے"
+  "channel_backup_saved": "فائل میرے پاس ہے",
+  "mark_channel_adult": "یہ چینل بالغوں کے لیے ہے",
+  "mark_channel_adult_note": "WeTube اس کی تمام ویڈیوز کو فہرستوں میں تب تک چھپاتا ہے جب تک ناظر بالغوں کی ویڈیوز دکھانے کا انتخاب نہ کرے۔"
 }

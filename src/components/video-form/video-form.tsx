@@ -165,7 +165,7 @@ export const VideoForm = ({ initial, published = false, submitLabel, children, o
           onChange={(event) => change({ description: event.target.value })}
         />
       </div>
-      <label className={styles.adult}>
+      <label className={ui.check}>
         <input type='checkbox' checked={draft.nsfw} onChange={(event) => change({ nsfw: event.target.checked })} />
         <span>
           {t('mark_adult')}

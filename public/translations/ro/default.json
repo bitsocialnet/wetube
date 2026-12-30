@@ -448,5 +448,7 @@
   "channel_restore_once": "Nu rula niciodată același canal pe două noduri simultan.",
   "channel_restore_start": "Pornește nodul, apoi rulează:",
   "channel_restore_stop": "Oprește nodul sau configurează unul nou.",
-  "channel_backup_saved": "Am fișierul"
+  "channel_backup_saved": "Am fișierul",
+  "mark_channel_adult": "Acest canal este pentru adulți",
+  "mark_channel_adult_note": "WeTube îi ascunde toate videoclipurile din liste până când cineva cere să vadă videoclipuri pentru adulți."
 }

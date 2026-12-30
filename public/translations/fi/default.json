@@ -448,5 +448,7 @@
   "channel_restore_once": "Älä koskaan aja samaa kanavaa kahdella solmulla yhtä aikaa.",
   "channel_restore_start": "Käynnistä solmu ja suorita sitten:",
   "channel_restore_stop": "Pysäytä solmu tai ota käyttöön uusi.",
-  "channel_backup_saved": "Minulla on tiedosto"
+  "channel_backup_saved": "Minulla on tiedosto",
+  "mark_channel_adult": "Tämä kanava on aikuisille",
+  "mark_channel_adult_note": "WeTube piilottaa kaikki sen videot luetteloista, kunnes katsoja haluaa nähdä aikuisille tarkoitettuja videoita."
 }

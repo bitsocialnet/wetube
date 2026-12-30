@@ -448,5 +448,7 @@
   "channel_restore_once": "Никогда не запускайте один и тот же канал на двух узлах одновременно.",
   "channel_restore_start": "Запустите узел, затем выполните:",
   "channel_restore_stop": "Остановите узел или настройте новый.",
-  "channel_backup_saved": "Файл у меня"
+  "channel_backup_saved": "Файл у меня",
+  "mark_channel_adult": "Это канал для взрослых",
+  "mark_channel_adult_note": "WeTube скрывает все его видео из списков, пока зритель не включит показ видео для взрослых."
 }

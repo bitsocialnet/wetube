@@ -448,5 +448,7 @@
   "channel_restore_once": "Mos e përdorni kurrë të njëjtin kanal në dy nyje njëkohësisht.",
   "channel_restore_start": "Niseni nyjen, pastaj ekzekutoni:",
   "channel_restore_stop": "Ndaloni nyjen ose konfiguroni një të re.",
-  "channel_backup_saved": "E kam skedarin"
+  "channel_backup_saved": "E kam skedarin",
+  "mark_channel_adult": "Ky kanal është për të rritur",
+  "mark_channel_adult_note": "WeTube i fsheh të gjitha videot e tij nga listat derisa shikuesi të kërkojë video për të rritur."
 }

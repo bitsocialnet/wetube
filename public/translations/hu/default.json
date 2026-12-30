@@ -448,5 +448,7 @@
   "channel_restore_once": "Soha ne futtasd ugyanazt a csatornát egyszerre két csomóponton.",
   "channel_restore_start": "Indítsd el a csomópontot, majd futtasd:",
   "channel_restore_stop": "Állítsd le a csomópontot, vagy állíts be egy újat.",
-  "channel_backup_saved": "Megvan a fájl"
+  "channel_backup_saved": "Megvan a fájl",
+  "mark_channel_adult": "Ez a csatorna felnőtteknek szól",
+  "mark_channel_adult_note": "A WeTube az összes videóját elrejti a listákból, amíg a néző nem kéri a felnőtteknek szóló videókat."
 }

@@ -448,5 +448,7 @@
   "channel_restore_once": "Ne faites jamais tourner la même chaîne sur deux nœuds à la fois.",
   "channel_restore_start": "Démarrez le nœud, puis exécutez :",
   "channel_restore_stop": "Arrêtez le nœud, ou installez-en un nouveau.",
-  "channel_backup_saved": "J’ai le fichier"
+  "channel_backup_saved": "J’ai le fichier",
+  "mark_channel_adult": "Cette chaîne est réservée aux adultes",
+  "mark_channel_adult_note": "WeTube masque toutes ses vidéos dans les listes tant que le spectateur n’a pas demandé à voir les vidéos pour adultes."
 }

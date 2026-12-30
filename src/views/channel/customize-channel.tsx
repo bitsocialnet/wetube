@@ -6,6 +6,7 @@ import { AppDialog, ui } from '../../components/ui';
 import { PublicationAbandoned, useAwaitedPublication } from '../../hooks/use-awaited-publication';
 import type { useChannel } from '../../hooks/use-channel';
 import { useRenderedAction } from '../../hooks/use-rendered-action';
+import { getAdultMarkEdit, isAdultChannel } from '../../lib/moderation';
 
 interface CustomizeChannelProps {
   channelAddress: string;
@@ -15,13 +16,15 @@ interface CustomizeChannelProps {
 
 const isImageUrl = (value: string) => !value || (/^https:\/\//i.test(value) && URL.canParse(value));
 
-/** The channel's name, description, picture and banner. The channel's node signs the change into its record. */
+/** The channel's name, description, picture, banner and adult mark. The channel's node signs the change into its record. */
 export const CustomizeChannel = ({ channelAddress, channel, onClose }: CustomizeChannelProps) => {
   const { t } = useTranslation();
   const { callbacks, wait } = useAwaitedPublication();
   const [edit, setEdit] = useState<Record<string, unknown>>();
   const [error, setError] = useState<string>();
   const [saving, setSaving] = useState(false);
+  // The mark can change elsewhere while the form is open. Saving something else must not undo that.
+  const [adultWhenOpened] = useState(() => isAdultChannel(channel));
   const options = useMemo(
     () => ({
       communityAddress: channelAddress,
@@ -41,7 +44,13 @@ export const CustomizeChannel = ({ channelAddress, channel, onClose }: Customize
     if (!isImageUrl(avatarUrl) || !isImageUrl(bannerUrl)) return setError(t('image_needs_https'));
     setError(undefined);
     setSaving(true);
-    const change = { title, description, suggested: { ...channel.suggested, avatarUrl: avatarUrl || undefined, bannerUrl: bannerUrl || undefined } };
+    const adult = form.has('adult');
+    const change = {
+      title,
+      description,
+      suggested: { ...channel.suggested, avatarUrl: avatarUrl || undefined, bannerUrl: bannerUrl || undefined },
+      ...(adult !== adultWhenOpened && getAdultMarkEdit(channel, adult)),
+    };
     try {
       await wait(() => send(() => setEdit(change)));
       toast(t('changes_saved'));
@@ -71,6 +80,13 @@ export const CustomizeChannel = ({ channelAddress, channel, onClose }: Customize
           <span className={ui.label}>{t('banner_link')}</span>
           <input name='bannerUrl' type='url' className={ui.input} defaultValue={channel.suggested?.bannerUrl ?? ''} placeholder='https://' autoComplete='off' />
           <span className={ui.hint}>{t('banner_hint')}</span>
+        </label>
+        <label className={ui.check}>
+          <input name='adult' type='checkbox' defaultChecked={adultWhenOpened} />
+          <span>
+            {t('mark_channel_adult')}
+            <span className={ui.hint}>{t('mark_channel_adult_note')}</span>
+          </span>
         </label>
         {error && (
           <p className={ui.error} role='alert'>

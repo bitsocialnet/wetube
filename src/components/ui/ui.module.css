@@ -178,6 +178,26 @@ textarea.input {
   font-size: 13px;
 }
 
+/* A checkbox with its text and an explanation below. */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+
+.check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.check span span {
+  display: block;
+}
+
 .error {
   margin: 0;
   color: var(--offline);

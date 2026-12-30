@@ -448,5 +448,7 @@
   "channel_restore_once": "هرگز یک کانال را هم‌زمان روی دو گره اجرا نکنید.",
   "channel_restore_start": "گره را راه بیندازید و سپس اجرا کنید:",
   "channel_restore_stop": "گره را متوقف کنید یا گره تازه‌ای راه بیندازید.",
-  "channel_backup_saved": "فایل را دارم"
+  "channel_backup_saved": "فایل را دارم",
+  "mark_channel_adult": "این کانال برای بزرگسالان است",
+  "mark_channel_adult_note": "WeTube هیچ‌یک از ویدیوهای آن را در فهرست‌ها نشان نمی‌دهد مگر اینکه بیننده ویدیوهای بزرگسالان را بخواهد."
 }

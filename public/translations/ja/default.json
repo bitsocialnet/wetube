@@ -448,5 +448,7 @@
   "channel_restore_once": "同じチャンネルを2つのノードで同時に動かさないでください。",
   "channel_restore_start": "ノードを起動してから、次を実行します:",
   "channel_restore_stop": "ノードを停止するか、新しいノードを用意します。",
-  "channel_backup_saved": "ファイルを保存しました"
+  "channel_backup_saved": "ファイルを保存しました",
+  "mark_channel_adult": "このチャンネルは成人向けです",
+  "mark_channel_adult_note": "視聴者が成人向け動画の表示を選ぶまで、WeTube はこのチャンネルのすべての動画を一覧に表示しません。"
 }

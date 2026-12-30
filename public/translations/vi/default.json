@@ -448,5 +448,7 @@
   "channel_restore_once": "Không bao giờ chạy cùng một kênh trên hai nút cùng lúc.",
   "channel_restore_start": "Khởi động nút, rồi chạy:",
   "channel_restore_stop": "Dừng nút, hoặc thiết lập một nút mới.",
-  "channel_backup_saved": "Tôi đã có tệp"
+  "channel_backup_saved": "Tôi đã có tệp",
+  "mark_channel_adult": "Kênh này dành cho người lớn",
+  "mark_channel_adult_note": "WeTube ẩn tất cả video của kênh khỏi các danh sách cho đến khi người xem chọn hiển thị video dành cho người lớn."
 }

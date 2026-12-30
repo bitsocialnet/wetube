@@ -9,7 +9,7 @@ No one can delete a WeTube channel for everyone. That does not mean every copy o
 | Home, search, related videos | Videos from [reviewed channels](src/data/channels.ts) only |
 | Subscriptions | Whatever the viewer subscribed to |
 | A channel or video opened by its address | Shown, with the note "Nobody has reviewed this channel for WeTube" when it is not on the list |
-| Videos marked as adult, and all videos of a channel marked as adult | Left out of every list, except on the pages of an adult channel the viewer chose to open. History and Watch later show a line with a remove button in their place. Opening one asks first, unless the channel's own mark takes more than five seconds to arrive. A setting shows them everywhere. A channel's mark is the protocol's `features.safeForWork: false`, the one Seedit reads too |
+| Videos marked as adult, and all videos of a channel marked as adult | Left out of every list, except on the pages of an adult channel the viewer chose to open. History and Watch later show a line with a remove button in their place. Opening one asks first. WeTube waits up to five seconds for the mark of a channel nobody has reviewed. After that, or when the channel cannot be loaded, its videos count as unmarked until the mark arrives. A reviewed channel's videos never wait. A setting shows them everywhere. A channel's mark is the protocol's `features.safeForWork: false`, the one Seedit reads too |
 | Channels and videos on the [blocklist](src/data/blocklist.ts) | Not shown, not even by address. The page gives the reason |
 
 An unreviewed channel is not a bad channel. Most channels are unreviewed because nobody has asked.
@@ -18,7 +18,7 @@ An unreviewed channel is not a bad channel. Most channels are unreviewed because
 
 | Who | Can do | Cannot do |
 |---|---|---|
-| **Channel owner** | Decides what the channel publishes, marks adult videos, removes comments, bans people, sets the spam check | Remove anything from another channel |
+| **Channel owner** | Decides what the channel publishes, marks single videos or the whole channel as adult, removes comments, bans people, sets the spam check | Remove anything from another channel |
 | **Node operator** (whoever hosts the channel) | Stop hosting the channel | Post as the owner without the owner's key |
 | **Video host** (YouTube, PeerTube, the Internet Archive…) | Delete the video file. Only the host can | Delete the page, the comments or the subscribers |
 | **App operator** (whoever runs a copy of WeTube) | Decides the reviewed list, the blocklist and the defaults of that copy | Delete a channel, or decide for another copy |

@@ -448,5 +448,7 @@
   "channel_restore_once": "Aynı kanalı asla aynı anda iki düğümde çalıştırmayın.",
   "channel_restore_start": "Düğümü başlatın, ardından çalıştırın:",
   "channel_restore_stop": "Düğümü durdurun ya da yeni bir tane kurun.",
-  "channel_backup_saved": "Dosya bende"
+  "channel_backup_saved": "Dosya bende",
+  "mark_channel_adult": "Bu kanal yetişkinler için",
+  "mark_channel_adult_note": "WeTube, izleyici yetişkinlere yönelik videoları görmek isteyene kadar bu kanalın tüm videolarını listelerde gizler."
 }

@@ -448,5 +448,7 @@
   "channel_restore_once": "एकच चॅनेल कधीही एकाच वेळी दोन नोडवर चालवू नका.",
   "channel_restore_start": "नोड सुरू करा, मग हे चालवा:",
   "channel_restore_stop": "नोड थांबवा किंवा नवीन नोड सेट करा.",
-  "channel_backup_saved": "फाइल माझ्याकडे आहे"
+  "channel_backup_saved": "फाइल माझ्याकडे आहे",
+  "mark_channel_adult": "हे चॅनल प्रौढांसाठी आहे",
+  "mark_channel_adult_note": "दर्शक प्रौढांसाठीचे व्हिडिओ मागत नाही तोपर्यंत WeTube याचे कोणतेही व्हिडिओ सूचींमध्ये दाखवत नाही."
 }

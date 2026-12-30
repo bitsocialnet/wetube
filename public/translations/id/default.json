@@ -448,5 +448,7 @@
   "channel_restore_once": "Jangan pernah menjalankan channel yang sama di dua node sekaligus.",
   "channel_restore_start": "Jalankan node, lalu jalankan perintah:",
   "channel_restore_stop": "Hentikan node, atau siapkan yang baru.",
-  "channel_backup_saved": "File sudah ada pada saya"
+  "channel_backup_saved": "File sudah ada pada saya",
+  "mark_channel_adult": "Channel ini untuk orang dewasa",
+  "mark_channel_adult_note": "WeTube menyembunyikan semua videonya dari daftar sampai penonton meminta video dewasa."
 }
