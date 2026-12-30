@@ -1,10 +1,11 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAccountComments, useNotifications, type Notification } from '@bitsocial/bitsocial-react-hooks';
 import { Bell } from 'lucide-react';
 import { useDismiss } from '../../hooks/use-dismiss';
 import { useFormat } from '../../hooks/use-format';
 import { videoPath } from '../../lib/channels';
+import { getBlock } from '../../lib/moderation';
 import { getReplyAuthor } from '../../lib/reply-author';
 import { ReplySummary } from './reply-summary';
 import styles from './notifications-menu.module.css';
@@ -45,7 +46,11 @@ export const NotificationsMenu = () => {
 };
 
 const NotificationsBell = () => {
-  const { notifications, markAsRead } = useNotifications();
+  const { notifications: received, markAsRead } = useNotifications();
+  const notifications = useMemo(
+    () => received.filter((reply) => !getBlock([reply.communityAddress, reply.communityPublicKey, reply.communityName], reply.postCid)),
+    [received],
+  );
   const { t, count } = useFormat();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);

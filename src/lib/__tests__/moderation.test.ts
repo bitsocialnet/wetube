@@ -7,7 +7,10 @@ vi.mock('../../data/blocklist', () => ({
     { id: '12D3KooWBad', reason: 'illegal', added: '2026-12-28' },
     { id: 'named.bso', reason: 'spam', added: '2026-12-28' },
   ],
-  BLOCKED_POSTS: [{ id: 'QmBad', reason: 'copyright', added: '2026-12-28' }],
+  BLOCKED_POSTS: [
+    { id: 'QmBad', reason: 'copyright', added: '2026-12-28' },
+    { id: 'QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG', reason: 'privacy', added: '2026-12-30' },
+  ],
 }));
 
 describe('getBlock', () => {
@@ -18,6 +21,23 @@ describe('getBlock', () => {
     expect(isAllowedInLists({ cid: 'QmGood', communityAddress: 'bad.bso', communityPublicKey: '12D3KooWBad' }, true)).toBe(false);
     // Blocked by name, while the post is addressed by the channel's key.
     expect(isAllowedInLists({ cid: 'QmGood', communityAddress: '12D3KooWKey', communityPublicKey: '12D3KooWKey', communityName: 'named.bso' }, true)).toBe(false);
+  });
+});
+
+describe('getBlock with a rewritten post CID', () => {
+  // The same post: CIDv0, then CIDv1 in base32, base36 and base58. pkc-js opens all of them.
+  it.each([
+    'QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG',
+    'bafybeie5nqv6kd3qnfjupgvz34woh3oksc3iau6abmyajn7qvtf6d2ho34',
+    'k2jmtxvacy5p64u708sn9oawhfsizpcwgk1g59ckse0h1r7a2j7d0tlr',
+    'zdj7Wg2Qkk4mYgAkVU1kppfQ2sMGz5zPwERVpeWmxCQLDxVoC',
+  ])('still blocks %s', (cid) => {
+    expect(getBlock(['good.bso'], cid)?.reason).toBe('privacy');
+    expect(isAllowedInLists({ cid, communityAddress: 'good.bso' }, true)).toBe(false);
+  });
+
+  it('leaves another post alone', () => {
+    expect(getBlock(['good.bso'], 'QmWwyfPHWANPDk6g9MEYrXu6MhZ69tWEnSHhx2bbx8wERd')).toBeUndefined();
   });
 });
 

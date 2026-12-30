@@ -2,7 +2,7 @@
 export type BlockReason = 'illegal' | 'copyright' | 'privacy' | 'malware' | 'spam';
 
 export interface BlocklistEntry {
-  /** A channel's .bso name or public key, or a post's CID. */
+  /** A channel's .bso name or public key, or a post's CID in any form. A channel with a name needs an entry for each. */
   id: string;
   reason: BlockReason;
   /** The day it was added, as YYYY-MM-DD. */

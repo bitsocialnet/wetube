@@ -10,6 +10,7 @@ vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useAccount, useCommunities,
 // The page holds a mixed feed for a moment; what it shows afterwards is what these tests read.
 vi.mock('../../../hooks/use-settled-feed', () => ({ useSettledFeed: (feed: unknown) => feed }));
 vi.mock('../../../hooks/use-channel', () => ({ useChannel: () => ({}) }));
+vi.mock('../../../data/blocklist', () => ({ BLOCKED_CHANNELS: [{ id: 'blocked.bso', reason: 'illegal', added: '2026-12-30' }], BLOCKED_POSTS: [] }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string, values?: { number?: string }) => (values?.number ? key + ' ' + values.number : key), i18n: { language: 'en' } }),
 }));
@@ -46,6 +47,13 @@ describe('Subscriptions', () => {
     expect(options.filter.filter({ title: 'text only' })).toBe(false);
     expect(html).toContain('href="/@other.bso"');
     expect(html).toContain('no_videos_yet');
+  });
+
+  it('neither loads nor names a blocked channel', () => {
+    useAccount.mockReturnValue({ subscriptions: ['Blocked.bso', 'other.bso'] });
+    const html = render();
+    expect(useFeed.mock.calls[0][0].communities).toEqual([{ name: 'other.bso' }]);
+    expect(html).not.toMatch(/blocked\.bso/i);
   });
 
   it('leaves out every video of a channel marked as adult', () => {

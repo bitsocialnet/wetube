@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { usePreferences } from '../../hooks/use-preferences';
 import { useReportError } from '../../hooks/use-report-error';
 import { getChannelIdentifier } from '../../lib/channels';
-import { isAllowedInLists } from '../../lib/moderation';
+import { getBlock, isAllowedInLists } from '../../lib/moderation';
 import { isPlayableVideoPost } from '../../lib/video-sources';
 import { ui } from '../ui';
 import { VideoCard } from '../video-card';
@@ -26,7 +26,9 @@ const StoredVideoCard = ({ video, removeLabel, onRemove }: { video: StoredVideo 
   const { t } = useTranslation();
   const { showAdult } = usePreferences();
   const { channelAddress, cid } = video;
-  const community = useMemo(() => (/\.eth$/i.test(channelAddress) ? undefined : getChannelIdentifier(channelAddress)), [channelAddress]);
+  // Nothing is loaded for a video this app does not show.
+  const loads = !/\.eth$/i.test(channelAddress) && !getBlock([channelAddress], cid);
+  const community = useMemo(() => (loads ? getChannelIdentifier(channelAddress) : undefined), [loads, channelAddress]);
   const comment = useComment(community ? { commentCid: cid, community, autoUpdate: false } : undefined);
   useReportError(comment.error);
   // Nothing else on these pages loads the channel, which names the video's channel and says whether it is adult.

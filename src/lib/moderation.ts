@@ -1,17 +1,29 @@
 import type { CommentsFilter } from '@bitsocial/bitsocial-react-hooks';
+import { CID } from 'multiformats/cid';
 import { BLOCKED_CHANNELS, BLOCKED_POSTS, type BlocklistEntry } from '../data/blocklist';
 import { getListing } from './channels';
 
-const byId = (entries: BlocklistEntry[]) => new Map(entries.map((entry) => [entry.id.toLowerCase(), entry]));
-const channels = byId(BLOCKED_CHANNELS);
-const posts = byId(BLOCKED_POSTS);
+/**
+ * One post's CID can be written in several ways (Qm…, bafy…, k2…) and pkc-js opens them all, so posts are
+ * compared by the hash inside. What this parser refuses, pkc-js, which uses the same one, does not open either.
+ */
+const getPostKey = (cid: string) => {
+  try {
+    return String(CID.parse(cid).multihash.bytes);
+  } catch {
+    return cid;
+  }
+};
+
+const channels = new Map(BLOCKED_CHANNELS.map((entry) => [entry.id.toLowerCase(), entry]));
+const posts = new Map(BLOCKED_POSTS.map((entry) => [getPostKey(entry.id), entry]));
 
 /**
  * The blocklist entry for a channel or one of its posts, if this app does not show it. The list can hold a
  * channel's name or its public key, and a link can use either, so pass every address known for the channel.
  */
 export const getBlock = (channelIds: (string | undefined)[], cid?: string): BlocklistEntry | undefined =>
-  (cid && posts.get(cid.toLowerCase())) || channelIds.map((id) => id && channels.get(id.toLowerCase())).find((entry) => entry) || undefined;
+  (cid && posts.size > 0 && posts.get(getPostKey(cid))) || channelIds.map((id) => id && channels.get(id.toLowerCase())).find((entry) => entry) || undefined;
 
 /** True for a channel someone has reviewed for the home page. */
 export const isListedChannel = (address: string) => getListing(address) !== undefined;
