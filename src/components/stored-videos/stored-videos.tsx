@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useComment, useCommunity, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { useTranslation } from 'react-i18next';
+import { useChannelKnown } from '../../hooks/use-channel-known';
 import { usePreferences } from '../../hooks/use-preferences';
 import { useReportError } from '../../hooks/use-report-error';
 import { getChannelIdentifier } from '../../lib/channels';
@@ -34,15 +35,18 @@ const StoredVideoCard = ({ video, removeLabel, onRemove }: { video: StoredVideo 
   // Nothing else on these pages loads the channel, which names the video's channel and says whether it is adult.
   const channel = useCommunity(community && { community, autoUpdate: false });
   const post = { ...comment, cid, communityAddress: comment.communityAddress ?? channelAddress, nsfw: comment.nsfw || isAdultChannel(channel) } as Comment;
+  const channelKnown = useChannelKnown(channelAddress, channel);
   const listed = isAllowedInLists(post, showAdult);
-  if (listed && post.timestamp && isPlayableVideoPost(post)) return <VideoCard post={post} />;
+  const playable = isPlayableVideoPost(post);
+  if (listed && post.timestamp && playable && (showAdult || channelKnown)) return <VideoCard post={post} />;
 
-  if (!onRemove && (!listed || post.timestamp || !community)) return null;
+  const unplayable = Boolean(post.timestamp) && !playable;
+  if (!onRemove && (!listed || unplayable || !community)) return null;
   const getMessage = () => {
     if (!listed) return isAllowedInLists(post, true) ? t('adult_note') : t('blocked_title');
     const error = community ? comment.error?.message : channelAddress;
     if (error) return t('could_not_load_video', { error });
-    return post.timestamp ? t('no_playable_source') : t('loading_video');
+    return unplayable ? t('no_playable_source') : t('loading_video');
   };
   return (
     <article className={styles.unavailable}>

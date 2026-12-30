@@ -1,13 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useComment, useEditedComment, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { getChannelAddressFromHandle, getChannelIdentifier, getListing, isFromAnotherChannel } from '../lib/channels';
 import { getBlock, isAdultChannel } from '../lib/moderation';
 import { useChannel } from './use-channel';
+import { useChannelKnown } from './use-channel-known';
 import { useChannelRole } from './use-channel-role';
 import { useReportError } from './use-report-error';
-
-// An offline channel sends no record, and its posts must open all the same.
-const CHANNEL_WAIT_MS = 5_000;
 
 /** What a page about one post of a channel needs, a video's or a feed post's: the post, its channel and what this app may show. */
 export const useChannelPost = (channelHandle: string | undefined, cid: string) => {
@@ -24,13 +22,7 @@ export const useChannelPost = (channelHandle: string | undefined, cid: string) =
   const channel = useChannel(linkBlock ? undefined : channelAddress);
   const role = useChannelRole(channel);
   const listing = getListing(channelAddress);
-  // Only the channel's record says whether all of it is adult, and a post often arrives first. Reviewed channels need no wait.
-  const [waitedFor, setWaitedFor] = useState<string>();
-  useEffect(() => {
-    const timer = window.setTimeout(() => setWaitedFor(channelAddress), CHANNEL_WAIT_MS);
-    return () => window.clearTimeout(timer);
-  }, [channelAddress]);
-  const channelKnown = Boolean(listing || channel.updatedAt || channel.error || waitedFor === channelAddress);
+  const channelKnown = useChannelKnown(channelAddress, channel);
   const channelIds = [channelAddress, listing?.address, listing?.publicKey, channel.publicKey, channel.name];
   return {
     post,
