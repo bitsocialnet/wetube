@@ -73,7 +73,8 @@ The client plays YouTube and Invidious, Vimeo, Odysee, Bitchute and Streamable e
 
 - **Library:** Safari plays the streams by itself. Other browsers need `hls.js` (Apache-2.0), loaded only when a PeerTube video opens.
 - **The embed stays for the rest:** live streams, and a video that has no other source and that WeTube's player cannot open.
-- **Views:** WeTube reports the playback position to the video's server every five seconds, as PeerTube's own player does, so the creator's view count there keeps working.
+- **Before play:** only the first few seconds of a stream load, so a viewer who leaves costs the server little. Safari decides this itself.
+- **Views:** while a video plays, WeTube reports the playback position to its server every five seconds, as PeerTube's own player does, so the creator's view count there keeps working.
 - **Missing:** there is no quality menu, and captions that an older server keeps outside the stream do not show (5 of 114 captioned videos in the same check).
 
 Known gaps are tracked in [roadmap.md](roadmap.md): `ipfs://` sources go through public gateways (the client tries three, after the viewer's own if they set one), which refuse video at will and cannot find content provided only to Bitsocial's routers.

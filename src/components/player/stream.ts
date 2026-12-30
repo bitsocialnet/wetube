@@ -18,6 +18,8 @@ export const preloadStreamPlayer = () => {
 const RECOVERY_INTERVAL_MS = 10_000;
 // The library would load 60 MB ahead, however little of it is watched. Many of these servers are run by volunteers.
 const BUFFER_SECONDS = 60;
+// Before the viewer plays: the first part only, for the picture, the length and a quick start.
+const IDLE_BUFFER_SECONDS = 1;
 
 interface StreamOptions {
   /** The second to load first. */
@@ -30,10 +32,19 @@ export const playStream = (media: HTMLVideoElement, url: string, { start, onFail
   let hls: Hls | undefined;
   let stopped = false;
   let recoveredAt = -Infinity;
+  const onPlay = () => {
+    if (hls) hls.config.maxBufferLength = BUFFER_SECONDS;
+  };
   loadHls().then(
     ({ default: Player }) => {
       if (stopped) return;
-      hls = new Player({ startPosition: start > 0 ? start : -1, capLevelToPlayerSize: true, maxBufferLength: BUFFER_SECONDS, maxBufferSize: 0 });
+      hls = new Player({
+        startPosition: start > 0 ? start : -1,
+        capLevelToPlayerSize: true,
+        maxBufferLength: media.paused ? IDLE_BUFFER_SECONDS : BUFFER_SECONDS,
+        maxBufferSize: 0,
+      });
+      media.addEventListener('play', onPlay);
       hls.on(Player.Events.ERROR, (_event, { fatal, type }) => {
         if (!fatal) return;
         // The library's advice for a decoding error: open the stream again, unless that has just been tried.
@@ -50,6 +61,7 @@ export const playStream = (media: HTMLVideoElement, url: string, { start, onFail
   );
   return () => {
     stopped = true;
+    media.removeEventListener('play', onPlay);
     hls?.destroy();
   };
 };
