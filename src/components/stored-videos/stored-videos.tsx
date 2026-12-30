@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { usePreferences } from '../../hooks/use-preferences';
 import { useReportError } from '../../hooks/use-report-error';
 import { getChannelIdentifier } from '../../lib/channels';
-import { getBlock, isAllowedInLists } from '../../lib/moderation';
+import { getBlock, isAdultChannel, isAllowedInLists } from '../../lib/moderation';
 import { isPlayableVideoPost } from '../../lib/video-sources';
 import { ui } from '../ui';
 import { VideoCard } from '../video-card';
@@ -33,7 +33,7 @@ const StoredVideoCard = ({ video, removeLabel, onRemove }: { video: StoredVideo 
   useReportError(comment.error);
   // Nothing else on these pages loads the channel, which names the video's channel and says whether it is adult.
   const channel = useCommunity(community && { community, autoUpdate: false });
-  const post = { ...comment, cid, communityAddress: comment.communityAddress ?? channelAddress, nsfw: comment.nsfw || channel.features?.nsfw } as Comment;
+  const post = { ...comment, cid, communityAddress: comment.communityAddress ?? channelAddress, nsfw: comment.nsfw || isAdultChannel(channel) } as Comment;
   const listed = isAllowedInLists(post, showAdult);
   if (listed && post.timestamp && isPlayableVideoPost(post)) return <VideoCard post={post} />;
 

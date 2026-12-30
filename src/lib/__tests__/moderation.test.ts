@@ -50,14 +50,16 @@ describe('isAllowedInLists', () => {
 
   it('treats every post of an adult channel as adult, whichever address the post carries', () => {
     const adult = getAdultChannelIds([
-      { address: 'Night.bso', name: 'Night.bso', publicKey: '12D3KooWNight', features: { nsfw: true } },
-      { address: 'day.bso' },
+      { address: 'Night.bso', name: 'Night.bso', publicKey: '12D3KooWNight', features: { safeForWork: false } },
+      { address: 'day.bso', features: { safeForWork: true } },
+      { address: 'quiet.bso', features: {} },
       undefined,
     ]);
     expect(isAllowedInLists({ cid: 'a', communityAddress: 'night.bso' }, false, adult)).toBe(false);
     expect(isAllowedInLists({ cid: 'a', communityPublicKey: '12D3KooWNight' }, false, adult)).toBe(false);
     expect(isAllowedInLists({ cid: 'a', communityAddress: 'night.bso' }, true, adult)).toBe(true);
     expect(isAllowedInLists({ cid: 'a', communityAddress: 'day.bso' }, false, adult)).toBe(true);
+    expect(isAllowedInLists({ cid: 'a', communityAddress: 'quiet.bso' }, false, adult)).toBe(true);
     // Feeds are cached by key, so a channel found to be adult must change it.
     const filter = { key: 'videos', filter: () => true };
     expect(withModeration(filter, false, adult).key).not.toBe(withModeration(filter, false).key);

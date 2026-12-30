@@ -5,7 +5,7 @@ import { useChannel } from '../../hooks/use-channel';
 import { canPublish, useChannelRole } from '../../hooks/use-channel-role';
 import { useDocumentTitle } from '../../hooks/use-document-title';
 import { getChannelAddressFromHandle, getChannelIdentifier, getChannelSection, getChannelName } from '../../lib/channels';
-import { getBlock } from '../../lib/moderation';
+import { getBlock, isAdultChannel } from '../../lib/moderation';
 import { ChannelBackup } from './channel-backup';
 import { ChannelHeader } from './channel-header';
 import { ChannelHealth } from './channel-health';
@@ -28,14 +28,15 @@ const Channel = () => {
   const role = useChannelRole(channel);
   const runsChannel = Boolean(role);
   // Whoever sees the pages of an adult channel runs it or chose to open it, so its own lists hold nothing back.
-  const showsAdult = runsChannel || Boolean(channel.features?.nsfw);
+  const adult = isAdultChannel(channel);
+  const showsAdult = runsChannel || adult;
   useDocumentTitle(getChannelName(channelAddress, channel.title));
   const communities = useMemo(() => [getChannelIdentifier(channelAddress)], [channelAddress]);
 
   if (block) return <BlockedNotice entry={block} />;
 
   return (
-    <AdultGate key={channelAddress} adult={Boolean(channel.features?.nsfw) && !runsChannel}>
+    <AdultGate key={channelAddress} adult={adult && !runsChannel}>
       <div className={styles.page}>
         <ChannelHeader channelAddress={channelAddress} channel={channel} />
         <ChannelTabs channelAddress={channelAddress} section={section} query={query} />

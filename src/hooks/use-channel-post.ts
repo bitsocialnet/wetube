@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useComment, useEditedComment, type Comment } from '@bitsocial/bitsocial-react-hooks';
 import { getChannelAddressFromHandle, getChannelIdentifier, getListing, isFromAnotherChannel } from '../lib/channels';
-import { getBlock } from '../lib/moderation';
+import { getBlock, isAdultChannel } from '../lib/moderation';
 import { useChannel } from './use-channel';
 import { useChannelRole } from './use-channel-role';
 import { useReportError } from './use-report-error';
@@ -42,6 +42,6 @@ export const useChannelPost = (channelHandle: string | undefined, cid: string) =
     /** The post's real channel, when the link named another one. */
     movedTo: isFromAnotherChannel(latest, channelIds) ? (latest.communityAddress as string | undefined) : undefined,
     /** The post or its whole channel is marked as adult; the people who run the channel see their own posts. */
-    adult: Boolean(post.nsfw || channel.features?.nsfw) && !role,
+    adult: Boolean(post.nsfw || isAdultChannel(channel)) && !role,
   };
 };

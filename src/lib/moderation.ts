@@ -1,4 +1,4 @@
-import type { CommentsFilter } from '@bitsocial/bitsocial-react-hooks';
+import type { CommentsFilter, Community } from '@bitsocial/bitsocial-react-hooks';
 import { CID } from 'multiformats/cid';
 import { BLOCKED_CHANNELS, BLOCKED_POSTS, type BlocklistEntry } from '../data/blocklist';
 import { getListing } from './channels';
@@ -30,11 +30,14 @@ export const isListedChannel = (address: string) => getListing(address) !== unde
 
 type ModeratedPost = { cid?: string; communityAddress?: string; communityPublicKey?: string; communityName?: string; nsfw?: boolean };
 
-type MarkedChannel = { address?: string; name?: string; publicKey?: string; features?: { nsfw?: boolean } };
+/** True for a channel whose record says it is not safe for work. Most say nothing about it, and count as safe. */
+export const isAdultChannel = (channel: Community | undefined) => channel?.features?.safeForWork === false;
 
 /** Every address of the channels that mark all they publish as adult; their posts can carry any of them. */
-export const getAdultChannelIds = (list: (MarkedChannel | undefined)[]) =>
-  list.flatMap((channel) => (channel?.features?.nsfw ? [channel.address, channel.name, channel.publicKey] : [])).flatMap((id) => (id ? [id.toLowerCase()] : []));
+export const getAdultChannelIds = (list: (Community | undefined)[]) =>
+  list
+    .flatMap((channel) => (channel && isAdultChannel(channel) ? [channel.address, channel.name, channel.publicKey] : []))
+    .flatMap((id) => (id ? [id.toLowerCase()] : []));
 
 /** True when a list of videos or posts may show this one. */
 export const isAllowedInLists = (post: ModeratedPost, showAdult: boolean, adultChannelIds: string[] = []) => {
