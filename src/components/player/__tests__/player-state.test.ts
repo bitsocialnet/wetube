@@ -36,6 +36,22 @@ describe('playerReducer', () => {
     expect(retried.choices).toBe(1);
   });
 
+  it("keeps a source's embed for when every other source has failed", () => {
+    const failInOwnPlayer = (state: typeof initial, source: VideoSource) => playerReducer(state, { type: 'fail', playUrl: source.playUrl, sources, hasEmbed: true });
+    const skipped = failInOwnPlayer(fail(initial, youtube), peertube);
+    expect(getPlayingSource(skipped, sources)).toBe(file);
+    expect(getSourceStatus(skipped, sources, peertube, 'available')).toBe('offline');
+    const lastResort = fail(skipped, file);
+    expect(getPlayingSource(lastResort, sources)).toBe(peertube);
+    expect(lastResort.embedUrls).toEqual([peertube.playUrl]);
+    expect(lastResort.failedUrls).toEqual([youtube.playUrl, file.playUrl]);
+    expect(getSourceStatus(lastResort, sources, peertube)).toBe('playing');
+    // Its server then says the video is gone.
+    expect(fail(lastResort, peertube).failedUrls).toHaveLength(3);
+    // Choosing it by hand tries WeTube's own player again.
+    expect(playerReducer(lastResort, { type: 'select', playUrl: peertube.playUrl }).embedUrls).toEqual([]);
+  });
+
   it('ignores a repeated failure report', () => {
     const state = fail(initial, youtube);
     expect(fail(state, youtube)).toBe(state);

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type RefObject } from 'react';
+import { useEffect, useMemo, type RefObject } from 'react';
 import { useStore } from 'zustand';
 import { useSourceAvailability } from '../../hooks/use-source-availability';
 import { createViewReporter } from '../../lib/peertube';
@@ -18,29 +18,42 @@ interface SourcePlayerProps {
   playbackRef: RefObject<PlaybackPosition>;
   /** Another source can take over from this one. */
   hasAlternative: boolean;
+  /** WeTube's own player could not play this source, so its host's embed is what is left. */
+  embedOnly: boolean;
   /** Where the host's own word on the video goes; the player acts on it. */
   availability: SourceAvailabilityStore;
   onAvailable: (source: VideoSource) => void;
-  onFailed: (source: VideoSource) => void;
+  /** `hasEmbed` says that only WeTube's own player failed, so the host's embed may still play the video. */
+  onFailed: (source: VideoSource, hasEmbed?: boolean) => void;
   onProgress: (time: number, duration: number) => void;
 }
 
 /**
  * Asks the source's host about the video and picks the player for it: WeTube's own for files and for what PeerTube
  * servers list, the host's embed for the rest. PeerTube's embed also stays as the last resort, for a video that
- * WeTube's player cannot show and that has no other source.
+ * WeTube's player cannot show once every other source has failed.
  */
-export const SourcePlayer = ({ source, title, posterUrl, playbackRef, hasAlternative, availability, onAvailable, onFailed, onProgress }: SourcePlayerProps) => {
+export const SourcePlayer = ({
+  source,
+  title,
+  posterUrl,
+  playbackRef,
+  hasAlternative,
+  embedOnly,
+  availability,
+  onAvailable,
+  onFailed,
+  onProgress,
+}: SourcePlayerProps) => {
   const answer = useSourceAvailability(availability, source);
   const peerTube = useStore(availability, ({ peerTubeVideos }) => (source.availabilityUrl ? peerTubeVideos[source.availabilityUrl] : undefined));
-  const [embeddedUrl, setEmbeddedUrl] = useState<string>();
   const reportView = useMemo(() => peerTube && createViewReporter(peerTube.viewsUrl), [peerTube]);
   const isPeerTube = source.kind === 'peertube';
   useEffect(() => {
     if (isPeerTube) preloadStreamPlayer();
   }, [isPeerTube]);
 
-  const urls = embeddedUrl === source.playUrl ? undefined : getPlayUrls(source, answer, peerTube);
+  const urls = embedOnly ? undefined : getPlayUrls(source, answer, peerTube);
   if (!urls) {
     return (
       <EmbedPlayer
@@ -64,7 +77,7 @@ export const SourcePlayer = ({ source, title, posterUrl, playbackRef, hasAlterna
       // A PeerTube video always has one more place to go: its server's embed.
       hasAlternative={hasAlternative || isPeerTube}
       onAvailable={onAvailable}
-      onFailed={(failed) => (isPeerTube && !hasAlternative ? setEmbeddedUrl(failed.playUrl) : onFailed(failed))}
+      onFailed={(failed) => onFailed(failed, isPeerTube)}
       onProgress={(time, duration) => {
         if (playbackRef.current.playing) reportView?.(time);
         onProgress(time, duration);

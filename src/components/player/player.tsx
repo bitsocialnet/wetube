@@ -44,7 +44,7 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
       dispatch({ type: 'fail', playUrl: candidate.playUrl, sources });
   }
   const source = getPlayingSource(state, sources);
-  const markFailed = useCallback((failed: VideoSource) => dispatch({ type: 'fail', playUrl: failed.playUrl, sources }), [sources]);
+  const markFailed = useCallback((failed: VideoSource, hasEmbed = false) => dispatch({ type: 'fail', playUrl: failed.playUrl, sources, hasEmbed }), [sources]);
   const markAvailable = useCallback((available: VideoSource) => dispatch({ type: 'available', playUrl: available.playUrl }), []);
   const progress = useRef<{ time: number; duration: number; reportedAt: number }>({ time: 0, duration: 0, reportedAt: 0 });
   const selectSource = (chosen: VideoSource) => {
@@ -91,7 +91,7 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
   const allFailed = sources.every(hasFailed);
   // A source that failed may have taken its thumbnail with it: YouTube answers a gray placeholder for a removed video.
   const poster = sources.find((candidate) => candidate.thumbnailUrl && !hasFailed(candidate))?.thumbnailUrl ?? posterUrl;
-  const skipped = sources.filter((candidate) => hasFailed(candidate) && candidate !== source);
+  const skipped = sources.filter((candidate) => candidate !== source && (hasFailed(candidate) || state.embedUrls.includes(candidate.playUrl)));
   const player = {
     source,
     playbackRef,
@@ -108,7 +108,15 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
             {sources.length === 1 ? t('source_failed') : t('all_sources_failed', { number: sources.length })}
           </div>
         ) : (
-          <SourcePlayer key={state.choices} {...player} title={title} posterUrl={poster} availability={availability} onAvailable={markAvailable} />
+          <SourcePlayer
+            key={state.choices}
+            {...player}
+            embedOnly={state.embedUrls.includes(source.playUrl)}
+            title={title}
+            posterUrl={poster}
+            availability={availability}
+            onAvailable={markAvailable}
+          />
         )}
       </div>
       {!allFailed && skipped.length > 0 && (
