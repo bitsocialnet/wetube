@@ -19,14 +19,23 @@ describe('source availability', () => {
     [200, 'available'],
     [404, 'unavailable'],
     [401, 'unavailable'],
-    [429, undefined],
-    [503, undefined],
+    [429, 'unclear'],
+    [503, 'unclear'],
     [new TypeError('Failed to fetch'), 'unreachable'],
   ])('reads %s as %s', async (reply, answer) => {
     stubHost(reply);
     const store = createSourceAvailabilityStore();
     await store.getState().ask(HOST);
     expect(store.getState().answers[HOST]).toBe(answer);
+  });
+
+  it('keeps what a PeerTube server lists to play', async () => {
+    const body = { uuid: 'abc', files: [{ fileUrl: 'https://host.example/720.mp4', resolution: { id: 720 } }] };
+    vi.stubGlobal('fetch', vi.fn<() => Promise<Response>>().mockResolvedValue(Response.json(body)));
+    const { getState } = createSourceAvailabilityStore();
+    await getState().ask(HOST);
+    expect(getState().answers[HOST]).toBe('available');
+    expect(getState().peerTubeVideos[HOST]?.playUrls).toEqual(['https://host.example/720.mp4']);
   });
 
   it('asks a host once, also while its answer is on the way', async () => {

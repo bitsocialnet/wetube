@@ -289,8 +289,8 @@ export type PreviewSource = { kind: 'video'; url: string } | { kind: 'iframe'; p
 /**
  * What a card plays, muted, while the pointer rests on its thumbnail. A direct file is preferred: it
  * needs no third-party player. Then a YouTube or Vimeo embed in its muted, controls-free mode. IPFS
- * files are skipped (a public gateway may not find them) and so are PeerTube embeds (some instances
- * fail at small widths).
+ * files are skipped (a public gateway may not find them) and so are PeerTube videos (their server has to
+ * be asked for the address first).
  */
 export const getPreviewSource = (video: Pick<Video, 'sources'>): PreviewSource | undefined => {
   const file = video.sources.find((source) => source.kind === 'file' && !source.label.startsWith('IPFS'));

@@ -4,10 +4,9 @@ import { useStore } from 'zustand';
 import { useFormat } from '../../hooks/use-format';
 import type { VideoSource } from '../../lib/video-sources';
 import { createSourceAvailabilityStore } from '../../stores/source-availability-store';
-import { EmbedPlayer } from './embed-player';
 import { isAtEnd, type PlaybackPosition } from './file-playback';
-import { FilePlayer } from './file-player';
 import { getHostAnswer, getInitialPlayerState, getPlayingSource, getSourceStatus, playerReducer } from './player-state';
+import { SourcePlayer } from './source-player';
 import { SourcesDialog } from './sources-dialog';
 import styles from './player.module.css';
 
@@ -108,10 +107,8 @@ export const Player = ({ sources, title, posterUrl, autoplay = false, startAt = 
           <div className={styles.message} role='alert'>
             {sources.length === 1 ? t('source_failed') : t('all_sources_failed', { number: sources.length })}
           </div>
-        ) : source.kind === 'file' ? (
-          <FilePlayer key={state.choices} {...player} posterUrl={poster} onAvailable={markAvailable} />
         ) : (
-          <EmbedPlayer key={`${state.choices}:${source.playUrl}`} {...player} title={title} availability={availability} />
+          <SourcePlayer key={state.choices} {...player} title={title} posterUrl={poster} availability={availability} onAvailable={markAvailable} />
         )}
       </div>
       {!allFailed && skipped.length > 0 && (

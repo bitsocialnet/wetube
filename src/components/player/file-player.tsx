@@ -2,12 +2,15 @@ import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'rea
 import type { VideoSource } from '../../lib/video-sources';
 import { isAtEnd, restorePlayback, watchPlaybackProgress, type PlaybackPosition } from './file-playback';
 import styles from './player.module.css';
+import { needsStreamPlayer, playStream } from './stream';
 
 // A host that accepts the connection and then sends nothing reports no error of its own.
 const LOAD_TIMEOUT_MS = 10_000;
 
 interface FilePlayerProps {
   source: VideoSource;
+  /** Where the video is, tried in order before the source counts as failed. Empty while its host is being asked. */
+  urls: string[];
   posterUrl: string | undefined;
   /** Where the video is and whether it should be playing; outlives this player, so the next source continues from it. */
   playbackRef: RefObject<PlaybackPosition>;
@@ -19,20 +22,20 @@ interface FilePlayerProps {
 }
 
 /**
- * Plays a video file. The element stays when one file takes over from another, which keeps the viewer's
+ * Plays a video file or stream. The element stays when one file takes over from another, which keeps the viewer's
  * volume and the browser's permission to play. The poster fills the frame, since YouTube's thumbnails are
  * 4:3 with black bars; the video itself is never cropped.
  */
-export const FilePlayer = ({ source, posterUrl, playbackRef, hasAlternative, onAvailable, onFailed, onProgress }: FilePlayerProps) => {
+export const FilePlayer = ({ source, urls, posterUrl, playbackRef, hasAlternative, onAvailable, onFailed, onProgress }: FilePlayerProps) => {
   const element = useRef<HTMLVideoElement>(null);
   // True once the element is at the wanted position, so its clock describes the viewer's playback.
   const settled = useRef(false);
   const announcedDuration = useRef(0);
   const [started, setStarted] = useState(false);
   const [attempt, setAttempt] = useState({ playUrl: source.playUrl, index: 0 });
-  const urls = [source.playUrl, ...(source.alternativeUrls ?? [])];
   const index = attempt.playUrl === source.playUrl ? attempt.index : 0;
-  const url = urls[index];
+  const url: string | undefined = urls[index];
+  const streamUrl = url && needsStreamPlayer(url) ? url : undefined;
   const canMoveOn = hasAlternative || index + 1 < urls.length;
 
   const fail = () => {
@@ -42,19 +45,24 @@ export const FilePlayer = ({ source, posterUrl, playbackRef, hasAlternative, onA
   };
   const onStuck = useEffectEvent(fail);
 
+  const openStream = useEffectEvent((media: HTMLVideoElement, address: string) => playStream(media, address, { start: playbackRef.current.time, onFailed: onStuck }));
+  useEffect(() => {
+    if (element.current && streamUrl) return openStream(element.current, streamUrl);
+  }, [streamUrl]);
+
   useEffect(() => {
     const media = element.current;
-    if (!media || !canMoveOn) return;
+    if (!media || !url || !canMoveOn) return;
     const loadTimer = window.setTimeout(() => {
-      // A browser saving data may not have started loading; that is not the host's failure.
-      if (media.readyState === HTMLMediaElement.HAVE_NOTHING && media.networkState === HTMLMediaElement.NETWORK_LOADING) onStuck();
+      // A browser saving data may not have started loading a file; that is not the host's failure.
+      if (media.readyState === HTMLMediaElement.HAVE_NOTHING && (streamUrl || media.networkState === HTMLMediaElement.NETWORK_LOADING)) onStuck();
     }, LOAD_TIMEOUT_MS);
     const stopWatching = watchPlaybackProgress(media, onStuck);
     return () => {
       window.clearTimeout(loadTimer);
       stopWatching();
     };
-  }, [url, canMoveOn]);
+  }, [url, streamUrl, canMoveOn]);
 
   const isCurrent = (media: HTMLVideoElement) => !media.error && media.currentSrc === media.src;
   const report = (media: HTMLVideoElement) => {
@@ -68,7 +76,7 @@ export const FilePlayer = ({ source, posterUrl, playbackRef, hasAlternative, onA
       ref={element}
       className={styles.media}
       data-poster={(posterUrl && !started) || undefined}
-      src={url}
+      src={streamUrl ? undefined : url}
       poster={posterUrl}
       controls
       playsInline
@@ -101,13 +109,13 @@ export const FilePlayer = ({ source, posterUrl, playbackRef, hasAlternative, onA
       }}
       onTimeUpdate={({ currentTarget: media }) => report(media)}
       onError={({ currentTarget: media }) => {
-        // A late error from the file this one replaced.
-        if (media.currentSrc && media.currentSrc !== media.src) return;
+        // The stream player handles its own errors. For a file, this may be a late one from the file it replaced.
+        if (streamUrl || (media.currentSrc && media.currentSrc !== media.src)) return;
         fail();
       }}
       onEnded={({ currentTarget: media }) => {
-        // A download cut short ends early without an error.
-        if (canMoveOn && Number.isFinite(announcedDuration.current) && !isAtEnd(media.currentTime, announcedDuration.current)) return fail();
+        // A download cut short ends early without an error; the stream player reports a missing part.
+        if (canMoveOn && !streamUrl && Number.isFinite(announcedDuration.current) && !isAtEnd(media.currentTime, announcedDuration.current)) return fail();
         playbackRef.current.playing = false;
         report(media);
       }}

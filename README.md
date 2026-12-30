@@ -66,7 +66,7 @@ https://vimeo.com/76979871
 ipfs://bafy…/video.mp4
 ```
 
-Authors can edit the mirror list in `content`. The original `link` stays fixed. WeTube supports YouTube, Invidious, Vimeo, PeerTube, Odysee, Bitchute and Streamable embeds, direct video files and `ipfs://` links through [public gateways](video-sources.md#source-types-and-availability).
+Authors can edit the mirror list in `content`. The original `link` stays fixed. WeTube supports YouTube, Invidious, Vimeo, Odysee, Bitchute and Streamable embeds, PeerTube videos, direct video files and `ipfs://` links through [public gateways](video-sources.md#source-types-and-availability).
 
 ## The Thesis
 

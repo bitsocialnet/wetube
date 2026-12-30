@@ -12,6 +12,7 @@ type SourceType = 'embed' | 'file' | 'ipfs';
 // How far a source sits from a host that can take it down (video-sources.md): an embed lives on one
 // host's site, a file on one server, and IPFS content on whichever peers hold it.
 const getSourceType = (source: VideoSource): SourceType => {
+  if (source.kind === 'peertube') return 'file';
   if (source.kind !== 'file') return 'embed';
   return source.label.startsWith('IPFS') ? 'ipfs' : 'file';
 };

@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type RefObject } from 'react';
-import { useSourceAvailability } from '../../hooks/use-source-availability';
 import { useYouTubeUpdates } from '../../hooks/use-youtube-updates';
 import { getEmbedUrl, reportsToPage } from '../../lib/embed-url';
 import type { VideoSource } from '../../lib/video-sources';
 import type { YouTubeUpdate } from '../../lib/youtube-embed';
-import type { SourceAvailabilityStore } from '../../stores/source-availability-store';
 import type { PlaybackPosition } from './file-playback';
 import styles from './player.module.css';
 
@@ -18,8 +16,8 @@ interface EmbedPlayerProps {
   title: string;
   playbackRef: RefObject<PlaybackPosition>;
   hasAlternative: boolean;
-  /** Where the host's own word on the video goes; the player acts on it. */
-  availability: SourceAvailabilityStore;
+  /** The host did not answer whether it still has the video. */
+  unreachable: boolean;
   onFailed: (source: VideoSource) => void;
   onProgress: (time: number, duration: number) => void;
 }
@@ -29,13 +27,12 @@ interface EmbedPlayerProps {
  * API, and for YouTube the error its player reports, which also covers videos that oEmbed still lists. Mount
  * a new one per source: its address, with the start time, is fixed when it mounts.
  */
-export const EmbedPlayer = ({ source, title, playbackRef, hasAlternative, availability, onFailed, onProgress }: EmbedPlayerProps) => {
+export const EmbedPlayer = ({ source, title, playbackRef, hasAlternative, unreachable, onFailed, onProgress }: EmbedPlayerProps) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const heard = useRef(false);
   const duration = useRef(0);
   const hasMoved = useRef(false);
   const [loaded, setLoaded] = useState(false);
-  const unreachable = useSourceAvailability(availability, source) === 'unreachable';
   const reports = reportsToPage(source);
 
   const open = useEffectEvent(() => {

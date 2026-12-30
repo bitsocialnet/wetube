@@ -43,7 +43,7 @@ export const checkSource = async (source: VideoSource): Promise<SourceHealth> =>
     // Another browser may play a file that this one can't, so its failure says nothing about the host.
     return mayPlayHere(source.playUrl) ? 'no-answer' : 'unknown';
   }
-  const answer = source.availabilityUrl && (await askHost(source.availabilityUrl));
+  const answer = source.availabilityUrl && (await askHost(source.availabilityUrl)).answer;
   if (answer === 'available') return 'works';
   if (answer === 'unavailable') return 'gone';
   return answer === 'unreachable' ? 'no-answer' : 'unknown';

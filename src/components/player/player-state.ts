@@ -1,3 +1,4 @@
+import type { PeerTubeVideo } from '../../lib/peertube';
 import type { HostAnswer } from '../../lib/source-availability';
 import type { VideoSource } from '../../lib/video-sources';
 
@@ -44,6 +45,16 @@ export const getPlayingSource = (state: PlayerState, sources: VideoSource[]): Vi
 /** What the host says about a video, if its source can be asked. */
 export const getHostAnswer = (answers: Readonly<Record<string, HostAnswer>>, { availabilityUrl }: VideoSource): HostAnswer | undefined =>
   availabilityUrl ? answers[availabilityUrl] : undefined;
+
+/**
+ * The addresses WeTube's own player tries for a source, in order: none yet while a PeerTube server is being asked,
+ * and undefined for a source that only its host's embed can play.
+ */
+export const getPlayUrls = ({ kind, playUrl, alternativeUrls = [] }: VideoSource, answer?: HostAnswer, peerTube?: PeerTubeVideo): string[] | undefined => {
+  if (kind === 'file') return [playUrl, ...alternativeUrls];
+  if (kind !== 'peertube') return undefined;
+  return answer ? peerTube?.playUrls : [];
+};
 
 export const getSourceStatus = (state: PlayerState, sources: VideoSource[], source: VideoSource, answer?: HostAnswer): SourceStatus => {
   // A host can confirm a video that then fails to play; the failure wins.

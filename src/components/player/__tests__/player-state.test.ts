@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseVideoSource, type VideoSource } from '../../../lib/video-sources';
-import { getInitialPlayerState, getPlayingSource, getSourceStatus, playerReducer } from '../player-state';
+import { getInitialPlayerState, getPlayingSource, getPlayUrls, getSourceStatus, playerReducer } from '../player-state';
 
 const sources = [
   'https://www.youtube.com/watch?v=SintelBlock',
@@ -62,5 +62,26 @@ describe('playerReducer', () => {
     expect(sources.map((source) => getSourceStatus(fail(state, youtube), sources, source))).toEqual(['offline', 'playing', 'unchecked']);
     expect(getSourceStatus(initial, sources, peertube, 'available')).toBe('online');
     expect(getSourceStatus(fail(initial, peertube), sources, peertube, 'available')).toBe('offline');
+  });
+});
+
+describe('getPlayUrls', () => {
+  const video = { playUrls: ['https://video.blender.org/master.m3u8'], viewsUrl: 'https://video.blender.org/views' };
+
+  it('plays files at once, with their other addresses', () => {
+    expect(getPlayUrls(file)).toEqual([file.playUrl]);
+    expect(getPlayUrls({ ...file, alternativeUrls: ['https://gateway.example/sintel.mp4'] })).toEqual([file.playUrl, 'https://gateway.example/sintel.mp4']);
+  });
+
+  it('waits for a PeerTube server, plays what it lists, and leaves the rest to its embed', () => {
+    expect(getPlayUrls(peertube)).toEqual([]);
+    expect(getPlayUrls(peertube, 'available', video)).toEqual(video.playUrls);
+    expect(getPlayUrls(peertube, 'available')).toBeUndefined();
+    expect(getPlayUrls(peertube, 'unclear')).toBeUndefined();
+    expect(getPlayUrls(peertube, 'unreachable')).toBeUndefined();
+  });
+
+  it('leaves other hosts to their embeds', () => {
+    expect(getPlayUrls(youtube, 'available')).toBeUndefined();
   });
 });
