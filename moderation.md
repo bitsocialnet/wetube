@@ -52,7 +52,7 @@ Five reasons, and no others:
 | `malware` | Links that attack the viewer |
 | `spam` | Channels made to flood the network or to pose as someone else |
 
-An entry holds the channel's address or the video's CID, the reason and the date. The file is public, so anyone can see what this copy hides and object. Entries for abuse material hold only the identifier and `illegal`, never a description or a link.
+An entry holds the channel's address or the video's CID, the reason and the date. A channel with a name needs two entries, one for the name and one for the public key. A video's CID can be written in several ways, and one entry blocks them all. An owner can still post the same video again, which makes a new CID, so block the channel when that happens. The file is public, so anyone can see what this copy hides and object. Entries for abuse material hold only the identifier and `illegal`, never a description or a link.
 
 **Appeals:** write to the address in the Report window. Someone other than the person who added the entry should answer.
 

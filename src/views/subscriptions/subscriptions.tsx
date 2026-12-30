@@ -8,12 +8,15 @@ import { VideoGrid } from '../../components/video-grid';
 import { useChannel } from '../../hooks/use-channel';
 import { useListFilter } from '../../hooks/use-list-filter';
 import { channelPath, getChannelIdentifier, getChannelName } from '../../lib/channels';
+import { getBlock } from '../../lib/moderation';
 import { videoPostsFilter } from '../../lib/video-sources';
 import styles from './subscriptions.module.css';
 
 const ChannelLink = ({ address }: { address: string }) => {
   const channel = useChannel(address, { onlyIfCached: true });
   const title = getChannelName(address, channel.title);
+  // Followed by one of its addresses and blocked by the other.
+  if (getBlock([channel.publicKey, channel.name])) return null;
   return (
     <Link className={styles.channel} to={channelPath(address)} title={address}>
       <ChannelAvatar address={address} title={title} avatarUrl={channel.suggested?.avatarUrl} size={56} />
@@ -45,7 +48,9 @@ const SubscribedVideos = ({ addresses }: { addresses: string[] }) => {
 const Subscriptions = () => {
   const { t } = useTranslation();
   const account = useAccount();
-  const addresses: string[] | undefined = account?.subscriptions;
+  const subscriptions: string[] | undefined = account?.subscriptions;
+  // A channel this app does not show is not loaded here either.
+  const addresses = useMemo(() => subscriptions?.filter((address) => !getBlock([address])), [subscriptions]);
 
   return (
     <section>

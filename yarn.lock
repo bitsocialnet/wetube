@@ -10779,6 +10779,7 @@ __metadata:
     knip: "npm:6.42.1"
     lucide-react: "npm:0.563.0"
     modern-web-guidance: "npm:1.0.0"
+    multiformats: "npm:14.0.7"
     oxc-parser: "npm:0.152.0"
     oxfmt: "npm:0.74.0"
     oxlint: "npm:1.89.0"

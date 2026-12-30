@@ -5,6 +5,7 @@ import { StoredVideos } from '../stored-videos';
 
 const { useComment } = vi.hoisted(() => ({ useComment: vi.fn() }));
 vi.mock('@bitsocial/bitsocial-react-hooks', () => ({ useComment, useCommunity: () => ({}) }));
+vi.mock('../../../data/blocklist', () => ({ BLOCKED_CHANNELS: [], BLOCKED_POSTS: [{ id: 'QmBlocked', reason: 'privacy', added: '2026-12-30' }] }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('../../video-card', () => ({ VideoCard: () => 'video card' }));
 
@@ -20,6 +21,16 @@ describe('StoredVideos', () => {
     expect(html).toContain('>remove<');
     expect(html).not.toContain('video card');
     expect(render(false)).not.toContain('adult_note');
+  });
+
+  it('does not load a blocked video, but lets the viewer remove it', () => {
+    useComment.mockReset().mockReturnValue({});
+    const html = renderToStaticMarkup(
+      createElement(StoredVideos, { videos: [{ cid: 'QmBlocked', channelAddress: 'channel.bso' }], removeLabel: 'remove', onRemove: () => {} }),
+    );
+    expect(useComment).toHaveBeenCalledWith(undefined);
+    expect(html).toContain('blocked_title');
+    expect(html).toContain('>remove<');
   });
 
   it('shows the other videos', () => {
