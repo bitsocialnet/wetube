@@ -9,7 +9,7 @@ No one can delete a WeTube channel for everyone. That does not mean every copy o
 | Home, search, related videos | Videos from [reviewed channels](src/data/channels.ts) only |
 | Subscriptions | Whatever the viewer subscribed to |
 | A channel or video opened by its address | Shown, with the note "Nobody has reviewed this channel for WeTube" when it is not on the list |
-| Videos marked as adult, and all videos of a channel marked as adult | Left out of every list, except on the pages of an adult channel the viewer chose to open. History and Watch later show a line with a remove button in their place. Opening one asks first. If the channel's own mark takes more than five seconds to arrive, its videos count as unmarked until it does. A setting shows them everywhere. A channel's mark is the protocol's `features.safeForWork: false`, the one Seedit reads too |
+| Videos marked as adult, and all videos of a channel marked as adult | Left out of every list, except on the pages of an adult channel the viewer chose to open. History and Watch later show a line with a remove button in their place. Opening one asks first. WeTube waits up to five seconds for the mark of a channel nobody has reviewed. After that, or when the channel cannot be loaded, its videos count as unmarked until the mark arrives. A reviewed channel's videos never wait. A setting shows them everywhere. A channel's mark is the protocol's `features.safeForWork: false`, the one Seedit reads too |
 | Channels and videos on the [blocklist](src/data/blocklist.ts) | Not shown, not even by address. The page gives the reason |
 
 An unreviewed channel is not a bad channel. Most channels are unreviewed because nobody has asked.
