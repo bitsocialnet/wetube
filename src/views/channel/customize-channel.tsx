@@ -23,6 +23,8 @@ export const CustomizeChannel = ({ channelAddress, channel, onClose }: Customize
   const [edit, setEdit] = useState<Record<string, unknown>>();
   const [error, setError] = useState<string>();
   const [saving, setSaving] = useState(false);
+  // The mark can change elsewhere while the form is open. Saving something else must not undo that.
+  const [adultWhenOpened] = useState(() => isAdultChannel(channel));
   const options = useMemo(
     () => ({
       communityAddress: channelAddress,
@@ -42,11 +44,12 @@ export const CustomizeChannel = ({ channelAddress, channel, onClose }: Customize
     if (!isImageUrl(avatarUrl) || !isImageUrl(bannerUrl)) return setError(t('image_needs_https'));
     setError(undefined);
     setSaving(true);
+    const adult = form.has('adult');
     const change = {
       title,
       description,
       suggested: { ...channel.suggested, avatarUrl: avatarUrl || undefined, bannerUrl: bannerUrl || undefined },
-      ...getAdultMarkEdit(channel, form.has('adult')),
+      ...(adult !== adultWhenOpened && getAdultMarkEdit(channel, adult)),
     };
     try {
       await wait(() => send(() => setEdit(change)));
@@ -79,7 +82,7 @@ export const CustomizeChannel = ({ channelAddress, channel, onClose }: Customize
           <span className={ui.hint}>{t('banner_hint')}</span>
         </label>
         <label className={ui.check}>
-          <input name='adult' type='checkbox' defaultChecked={isAdultChannel(channel)} />
+          <input name='adult' type='checkbox' defaultChecked={adultWhenOpened} />
           <span>
             {t('mark_channel_adult')}
             <span className={ui.hint}>{t('mark_channel_adult_note')}</span>
