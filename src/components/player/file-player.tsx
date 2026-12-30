@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { VideoSource } from '../../lib/video-sources';
 import { isAtEnd, restorePlayback, watchPlaybackProgress, type PlaybackPosition } from './file-playback';
 import styles from './player.module.css';
@@ -36,6 +36,7 @@ export const FilePlayer = ({ source, urls, posterUrl, playbackRef, hasAlternativ
   const index = attempt.playUrl === source.playUrl ? attempt.index : 0;
   const url: string | undefined = urls[index];
   const streamUrl = url && needsStreamPlayer(url) ? url : undefined;
+  const fileUrl = streamUrl ? undefined : url;
   const canMoveOn = hasAlternative || index + 1 < urls.length;
 
   const fail = () => {
@@ -44,6 +45,12 @@ export const FilePlayer = ({ source, urls, posterUrl, playbackRef, hasAlternativ
     else onFailed(source);
   };
   const onStuck = useEffectEvent(fail);
+
+  // Losing its address does not stop a file: it would stay loaded, and could play on while the next source gets ready.
+  useLayoutEffect(() => {
+    const media = element.current;
+    if (media && !fileUrl && media.networkState !== HTMLMediaElement.NETWORK_EMPTY) media.load();
+  }, [fileUrl]);
 
   const openStream = useEffectEvent((media: HTMLVideoElement, address: string) => playStream(media, address, { start: playbackRef.current.time, onFailed: onStuck }));
   useEffect(() => {
@@ -76,7 +83,7 @@ export const FilePlayer = ({ source, urls, posterUrl, playbackRef, hasAlternativ
       ref={element}
       className={styles.media}
       data-poster={(posterUrl && !started) || undefined}
-      src={streamUrl ? undefined : url}
+      src={fileUrl}
       poster={posterUrl}
       controls
       playsInline
