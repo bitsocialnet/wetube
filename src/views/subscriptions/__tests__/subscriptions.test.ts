@@ -57,7 +57,7 @@ describe('Subscriptions', () => {
   });
 
   it('leaves out every video of a channel marked as adult', () => {
-    useCommunities.mockReturnValue({ communities: [undefined, { address: 'other.bso', features: { nsfw: true } }] });
+    useCommunities.mockReturnValue({ communities: [undefined, { address: 'other.bso', features: { safeForWork: false } }] });
     render();
     const { filter } = useFeed.mock.calls[0][0].filter;
     expect(filter(post)).toBe(false);
