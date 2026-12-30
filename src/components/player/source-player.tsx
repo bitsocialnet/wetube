@@ -66,7 +66,7 @@ export const SourcePlayer = ({ source, title, posterUrl, playbackRef, hasAlterna
       onAvailable={onAvailable}
       onFailed={(failed) => (isPeerTube && !hasAlternative ? setEmbeddedUrl(failed.playUrl) : onFailed(failed))}
       onProgress={(time, duration) => {
-        reportView?.(time);
+        if (playbackRef.current.playing) reportView?.(time);
         onProgress(time, duration);
       }}
     />
