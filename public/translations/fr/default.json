@@ -429,7 +429,7 @@
   "health_only_source": "Seule source : {{source}}",
   "account_service_invalid": "Saisissez le nom d’hôte d’un service de comptes Bitsocial.",
   "account_disabled": "Le service a désactivé ce compte.",
-  "account_connection_restricted": "Impossible de créer un compte via un VPN, un proxy ou un relais privé. Désactivez-le et réessayez. Vous pourrez ensuite vous connecter depuis n’importe quel réseau.",
+  "account_connection_restricted": "Impossible de créer un compte via un VPN, un proxy, le Relais privé iCloud ou une connexion de centre de données. Désactivez-le et réessayez ; vous pourrez ensuite vous connecter depuis n’importe quel réseau.",
   "account_address_limit": "Cette connexion a atteint sa limite de nouveaux comptes. Connectez-vous à un compte existant ou réessayez plus tard.",
   "account_unlock_failed": "Impossible d’ouvrir le compte. Restaurez plutôt une sauvegarde de sa clé.",
   "back_up_channel": "Sauvegarder la chaîne",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Arrêtez le nœud, ou installez-en un nouveau.",
   "channel_backup_saved": "J’ai le fichier",
   "mark_channel_adult": "Cette chaîne est réservée aux adultes",
-  "mark_channel_adult_note": "WeTube masque toutes ses vidéos dans les listes tant que le spectateur n’a pas demandé à voir les vidéos pour adultes."
+  "mark_channel_adult_note": "WeTube masque toutes ses vidéos dans les listes tant que le spectateur n’a pas demandé à voir les vidéos pour adultes.",
+  "account_connection_check_unavailable": "La vérification de la connexion n’est pas disponible pour le moment. Réessayez dans quelques minutes.",
+  "account_address_limit_until": "Cette connexion a atteint sa limite de nouveaux comptes. Connectez-vous à un compte existant ou réessayez après le {{date}}.",
+  "channel_daily_limit": "Ce nœud a atteint sa limite quotidienne de nouvelles chaînes gratuites. Réessayez après le {{date}}."
 }

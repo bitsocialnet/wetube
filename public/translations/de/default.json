@@ -429,7 +429,7 @@
   "health_only_source": "Einzige Quelle: {{source}}",
   "account_service_invalid": "Gib den Hostnamen eines Bitsocial-Kontodienstes ein.",
   "account_disabled": "Der Dienst hat dieses Konto deaktiviert.",
-  "account_connection_restricted": "Über ein VPN, einen Proxy oder ein Privat-Relay können keine neuen Konten erstellt werden. Schalte es aus und versuche es erneut. Danach kannst du dich über jede Verbindung anmelden.",
+  "account_connection_restricted": "Über ein VPN, einen Proxy, iCloud Privat-Relay oder eine Rechenzentrumsverbindung können keine neuen Konten erstellt werden. Schalte es aus und versuche es erneut; danach kannst du dich über jede Verbindung anmelden.",
   "account_address_limit": "Für diese Verbindung ist das Limit für neue Konten erreicht. Melde dich bei einem bestehenden Konto an oder versuche es später erneut.",
   "account_unlock_failed": "Das Konto konnte nicht geöffnet werden. Stelle stattdessen eine Sicherung seines Schlüssels wieder her.",
   "back_up_channel": "Kanal sichern",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Stoppe den Node oder richte einen neuen ein.",
   "channel_backup_saved": "Ich habe die Datei",
   "mark_channel_adult": "Dieser Kanal ist für Erwachsene",
-  "mark_channel_adult_note": "WeTube blendet alle seine Videos in Listen aus, bis jemand Videos für Erwachsene sehen möchte."
+  "mark_channel_adult_note": "WeTube blendet alle seine Videos in Listen aus, bis jemand Videos für Erwachsene sehen möchte.",
+  "account_connection_check_unavailable": "Die Verbindungsprüfung ist gerade nicht verfügbar. Versuche es in ein paar Minuten erneut.",
+  "account_address_limit_until": "Für diese Verbindung ist das Limit für neue Konten erreicht. Melde dich bei einem bestehenden Konto an oder versuche es nach dem {{date}} erneut.",
+  "channel_daily_limit": "Dieser Node hat sein Tageslimit für neue kostenlose Kanäle erreicht. Versuche es nach dem {{date}} erneut."
 }

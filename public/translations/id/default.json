@@ -429,7 +429,7 @@
   "health_only_source": "Satu-satunya sumber: {{source}}",
   "account_service_invalid": "Masukkan nama host layanan akun Bitsocial.",
   "account_disabled": "Layanan telah menonaktifkan akun ini.",
-  "account_connection_restricted": "Akun baru tidak dapat dibuat melalui VPN, proxy, atau relay pribadi. Matikan lalu coba lagi. Setelah itu, Anda dapat masuk dari koneksi mana pun.",
+  "account_connection_restricted": "Akun baru tidak dapat dibuat melalui VPN, proxy, iCloud Private Relay, atau koneksi pusat data. Matikan lalu coba lagi; setelah itu, Anda dapat masuk dari koneksi mana pun.",
   "account_address_limit": "Koneksi ini telah mencapai batas akun baru. Masuk ke akun yang sudah Anda miliki, atau coba lagi nanti.",
   "account_unlock_failed": "Akun tidak dapat dibuka. Pulihkan cadangan kuncinya sebagai gantinya.",
   "back_up_channel": "Cadangkan channel",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Hentikan node, atau siapkan yang baru.",
   "channel_backup_saved": "File sudah ada pada saya",
   "mark_channel_adult": "Channel ini untuk orang dewasa",
-  "mark_channel_adult_note": "WeTube menyembunyikan semua videonya dari daftar sampai penonton meminta video dewasa."
+  "mark_channel_adult_note": "WeTube menyembunyikan semua videonya dari daftar sampai penonton meminta video dewasa.",
+  "account_connection_check_unavailable": "Pemeriksaan koneksi sedang tidak tersedia. Coba lagi dalam beberapa menit.",
+  "account_address_limit_until": "Koneksi ini telah mencapai batas akun baru. Masuk ke akun yang sudah Anda miliki, atau coba lagi setelah {{date}}.",
+  "channel_daily_limit": "Node ini telah mencapai batas harian saluran gratis baru. Coba lagi setelah {{date}}."
 }

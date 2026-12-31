@@ -429,7 +429,7 @@
   "health_only_source": "唯一来源：{{source}}",
   "account_service_invalid": "请输入 Bitsocial 账号服务的主机名。",
   "account_disabled": "此服务已停用该账号。",
-  "account_connection_restricted": "使用 VPN、代理服务器或专用代理（Private Relay）时无法创建新账号。请将其关闭后重试。创建完成后，使用任何网络连接都可以登录。",
+  "account_connection_restricted": "使用 VPN、代理服务器、iCloud 专用代理或数据中心连接时无法创建新账号。请将其关闭后重试；创建完成后，使用任何网络连接都可以登录。",
   "account_address_limit": "此网络连接可创建的新账号数量已达上限。请登录已有账号，或稍后再试。",
   "account_unlock_failed": "无法打开账号。请改为恢复其密钥的备份。",
   "back_up_channel": "备份频道",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "停止节点，或设置一个新节点。",
   "channel_backup_saved": "我已保存文件",
   "mark_channel_adult": "此频道仅面向成人",
-  "mark_channel_adult_note": "WeTube 会在列表中隐藏此频道的所有视频，直到观看者选择显示成人视频。"
+  "mark_channel_adult_note": "WeTube 会在列表中隐藏此频道的所有视频，直到观看者选择显示成人视频。",
+  "account_connection_check_unavailable": "目前无法检查网络连接。请几分钟后重试。",
+  "account_address_limit_until": "此网络连接可创建的新账号数量已达上限。请登录已有账号，或在 {{date}} 之后重试。",
+  "channel_daily_limit": "此节点今日可新建的免费频道数量已达上限。请在 {{date}} 之后重试。"
 }

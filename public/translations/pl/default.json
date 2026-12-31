@@ -429,7 +429,7 @@
   "health_only_source": "Jedyne źródło: {{source}}",
   "account_service_invalid": "Wpisz nazwę hosta usługi kont Bitsocial.",
   "account_disabled": "Usługa wyłączyła to konto.",
-  "account_connection_restricted": "Nie można tworzyć nowych kont przez VPN, proxy ani przekaźnik prywatny. Wyłącz je i spróbuj ponownie. Potem możesz logować się z dowolnego połączenia.",
+  "account_connection_restricted": "Nie można tworzyć nowych kont przez VPN, proxy, iCloud Private Relay ani połączenie z centrum danych. Wyłącz je i spróbuj ponownie; potem możesz logować się z dowolnego połączenia.",
   "account_address_limit": "To połączenie osiągnęło limit nowych kont. Zaloguj się na konto, które już masz, lub spróbuj ponownie później.",
   "account_unlock_failed": "Nie udało się otworzyć konta. Zamiast tego przywróć kopię zapasową jego klucza.",
   "back_up_channel": "Utwórz kopię kanału",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Zatrzymaj węzeł lub skonfiguruj nowy.",
   "channel_backup_saved": "Mam plik",
   "mark_channel_adult": "Ten kanał jest dla dorosłych",
-  "mark_channel_adult_note": "WeTube ukrywa na listach wszystkie jego filmy, dopóki widz nie włączy filmów dla dorosłych."
+  "mark_channel_adult_note": "WeTube ukrywa na listach wszystkie jego filmy, dopóki widz nie włączy filmów dla dorosłych.",
+  "account_connection_check_unavailable": "Sprawdzanie połączenia jest teraz niedostępne. Spróbuj ponownie za kilka minut.",
+  "account_address_limit_until": "To połączenie osiągnęło limit nowych kont. Zaloguj się na konto, które już masz, lub spróbuj ponownie po {{date}}.",
+  "channel_daily_limit": "Ten węzeł osiągnął dzienny limit nowych bezpłatnych kanałów. Spróbuj ponownie po {{date}}."
 }

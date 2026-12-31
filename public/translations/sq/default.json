@@ -429,7 +429,7 @@
   "health_only_source": "Burimi i vetëm: {{source}}",
   "account_service_invalid": "Shkruani emrin e hostit të një shërbimi llogarish Bitsocial.",
   "account_disabled": "Shërbimi e ka çaktivizuar këtë llogari.",
-  "account_connection_restricted": "Llogaritë e reja nuk mund të krijohen përmes VPN-së, proxy-t ose një releje private. Çaktivizojeni dhe provoni përsëri. Më pas mund të hyni nga çdo lidhje.",
+  "account_connection_restricted": "Llogaritë e reja nuk mund të krijohen përmes VPN-së, proxy-t, iCloud Private Relay ose një lidhjeje nga një qendër të dhënash. Çaktivizojeni dhe provoni përsëri; më pas mund të hyni nga çdo lidhje.",
   "account_address_limit": "Kjo lidhje ka arritur kufirin e llogarive të reja. Hyni në një llogari që keni tashmë ose provoni përsëri më vonë.",
   "account_unlock_failed": "Llogaria nuk mund të hapej. Riktheni në vend të kësaj një kopje rezervë të çelësit të saj.",
   "back_up_channel": "Ruaj një kopje të kanalit",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Ndaloni nyjen ose konfiguroni një të re.",
   "channel_backup_saved": "E kam skedarin",
   "mark_channel_adult": "Ky kanal është për të rritur",
-  "mark_channel_adult_note": "WeTube i fsheh të gjitha videot e tij nga listat derisa shikuesi të kërkojë video për të rritur."
+  "mark_channel_adult_note": "WeTube i fsheh të gjitha videot e tij nga listat derisa shikuesi të kërkojë video për të rritur.",
+  "account_connection_check_unavailable": "Kontrolli i lidhjes nuk është i disponueshëm tani. Provoni përsëri pas disa minutash.",
+  "account_address_limit_until": "Kjo lidhje ka arritur kufirin e llogarive të reja. Hyni në një llogari që keni tashmë ose provoni përsëri pas {{date}}.",
+  "channel_daily_limit": "Kjo nyjë ka arritur kufirin ditor të kanaleve të reja falas. Provoni përsëri pas {{date}}."
 }
