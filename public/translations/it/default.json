@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube nasconde tutti i suoi video dagli elenchi finché chi guarda non chiede di vedere i video per adulti.",
   "account_connection_check_unavailable": "Il controllo della connessione non è disponibile in questo momento. Riprova tra qualche minuto.",
   "account_address_limit_until": "Questa connessione ha raggiunto il limite di nuovi account. Accedi a un account che hai già o riprova dopo il {{date}}.",
-  "channel_daily_limit": "Questo nodo ha raggiunto il limite giornaliero di nuovi canali gratuiti. Riprova dopo il {{date}}."
+  "channel_daily_limit": "Questo nodo ha raggiunto il limite giornaliero di nuovi canali gratuiti. Riprova dopo il {{date}}.",
+  "channel_node_full": "Al momento questo nodo non ha posto per un altro canale. Riprova più tardi.",
+  "channel_owner_limit": "Non puoi ospitare altri canali su questo nodo.",
+  "channel_storage_limit": "Hai usato tutto il tuo spazio di archiviazione su questo nodo. Libera spazio lì, poi riprova."
 }

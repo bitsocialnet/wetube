@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube 会在列表中隐藏此频道的所有视频，直到观看者选择显示成人视频。",
   "account_connection_check_unavailable": "目前无法检查网络连接。请几分钟后重试。",
   "account_address_limit_until": "此网络连接可创建的新账号数量已达上限。请登录已有账号，或在 {{date}} 之后重试。",
-  "channel_daily_limit": "此节点今日可新建的免费频道数量已达上限。请在 {{date}} 之后重试。"
+  "channel_daily_limit": "此节点今日可新建的免费频道数量已达上限。请在 {{date}} 之后重试。",
+  "channel_node_full": "此节点目前没有空间容纳更多频道。请稍后重试。",
+  "channel_owner_limit": "你无法在此节点上托管更多频道。",
+  "channel_storage_limit": "你在此节点上的存储空间已用完。请在该节点上腾出一些空间，然后重试。"
 }

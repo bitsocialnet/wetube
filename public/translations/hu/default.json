@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "A WeTube az összes videóját elrejti a listákból, amíg a néző nem kéri a felnőtteknek szóló videókat.",
   "account_connection_check_unavailable": "A kapcsolat ellenőrzése most nem érhető el. Próbáld újra néhány perc múlva.",
   "account_address_limit_until": "Erről a kapcsolatról már nem hozható létre több új fiók. Jelentkezz be egy meglévő fiókodba, vagy próbáld újra {{date}} után.",
-  "channel_daily_limit": "Ez a csomópont elérte az új ingyenes csatornák napi korlátját. Próbáld újra {{date}} után."
+  "channel_daily_limit": "Ez a csomópont elérte az új ingyenes csatornák napi korlátját. Próbáld újra {{date}} után.",
+  "channel_node_full": "Ezen a csomóponton jelenleg nincs hely több csatornának. Próbáld újra később.",
+  "channel_owner_limit": "Ezen a csomóponton nem üzemeltethetsz több csatornát.",
+  "channel_storage_limit": "Elhasználtad az összes tárhelyedet ezen a csomóponton. Szabadíts fel ott helyet, majd próbáld újra."
 }

@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube menyembunyikan semua videonya dari daftar sampai penonton meminta video dewasa.",
   "account_connection_check_unavailable": "Pemeriksaan koneksi sedang tidak tersedia. Coba lagi dalam beberapa menit.",
   "account_address_limit_until": "Koneksi ini telah mencapai batas akun baru. Masuk ke akun yang sudah Anda miliki, atau coba lagi setelah {{date}}.",
-  "channel_daily_limit": "Node ini telah mencapai batas harian saluran gratis baru. Coba lagi setelah {{date}}."
+  "channel_daily_limit": "Node ini telah mencapai batas harian saluran gratis baru. Coba lagi setelah {{date}}.",
+  "channel_node_full": "Node ini sedang tidak punya tempat untuk saluran lain. Coba lagi nanti.",
+  "channel_owner_limit": "Anda tidak dapat menghosting saluran lagi di node ini.",
+  "channel_storage_limit": "Anda telah memakai seluruh penyimpanan Anda di node ini. Kosongkan sebagian ruang di sana, lalu coba lagi."
 }

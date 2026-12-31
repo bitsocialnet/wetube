@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube všechna jeho videa v seznamech skryje, dokud si divák videa pro dospělé nevyžádá.",
   "account_connection_check_unavailable": "Kontrola připojení teď není dostupná. Zkuste to znovu za pár minut.",
   "account_address_limit_until": "Toto připojení dosáhlo limitu nových účtů. Přihlaste se k účtu, který už máte, nebo to zkuste znovu po {{date}}.",
-  "channel_daily_limit": "Tento uzel dosáhl denního limitu nových bezplatných kanálů. Zkuste to znovu po {{date}}."
+  "channel_daily_limit": "Tento uzel dosáhl denního limitu nových bezplatných kanálů. Zkuste to znovu po {{date}}.",
+  "channel_node_full": "Na tomto uzlu teď není místo pro další kanál. Zkuste to znovu později.",
+  "channel_owner_limit": "Na tomto uzlu už nemůžete hostovat další kanály.",
+  "channel_storage_limit": "Využili jste celé své úložiště na tomto uzlu. Uvolněte tam místo a zkuste to znovu."
 }

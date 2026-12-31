@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube îi ascunde toate videoclipurile din liste până când cineva cere să vadă videoclipuri pentru adulți.",
   "account_connection_check_unavailable": "Verificarea conexiunii nu este disponibilă acum. Încearcă din nou peste câteva minute.",
   "account_address_limit_until": "Această conexiune a atins limita de conturi noi. Conectează-te la un cont pe care îl ai deja sau încearcă din nou după {{date}}.",
-  "channel_daily_limit": "Acest nod a atins limita zilnică de canale gratuite noi. Încearcă din nou după {{date}}."
+  "channel_daily_limit": "Acest nod a atins limita zilnică de canale gratuite noi. Încearcă din nou după {{date}}.",
+  "channel_node_full": "Acest nod nu mai are loc pentru alt canal în acest moment. Încearcă din nou mai târziu.",
+  "channel_owner_limit": "Nu poți găzdui mai multe canale pe acest nod.",
+  "channel_storage_limit": "Ai folosit tot spațiul tău de stocare de pe acest nod. Eliberează spațiu acolo, apoi încearcă din nou."
 }

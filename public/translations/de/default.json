@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube blendet alle seine Videos in Listen aus, bis jemand Videos für Erwachsene sehen möchte.",
   "account_connection_check_unavailable": "Die Verbindungsprüfung ist gerade nicht verfügbar. Versuche es in ein paar Minuten erneut.",
   "account_address_limit_until": "Für diese Verbindung ist das Limit für neue Konten erreicht. Melde dich bei einem bestehenden Konto an oder versuche es nach dem {{date}} erneut.",
-  "channel_daily_limit": "Dieser Node hat sein Tageslimit für neue kostenlose Kanäle erreicht. Versuche es nach dem {{date}} erneut."
+  "channel_daily_limit": "Dieser Node hat sein Tageslimit für neue kostenlose Kanäle erreicht. Versuche es nach dem {{date}} erneut.",
+  "channel_node_full": "Dieser Node hat gerade keinen Platz für einen weiteren Kanal. Versuche es später erneut.",
+  "channel_owner_limit": "Du kannst auf diesem Node keine weiteren Kanäle hosten.",
+  "channel_storage_limit": "Du hast deinen gesamten Speicherplatz auf diesem Node verbraucht. Gib dort Platz frei und versuche es dann erneut."
 }

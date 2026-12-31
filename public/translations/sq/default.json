@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube i fsheh të gjitha videot e tij nga listat derisa shikuesi të kërkojë video për të rritur.",
   "account_connection_check_unavailable": "Kontrolli i lidhjes nuk është i disponueshëm tani. Provoni përsëri pas disa minutash.",
   "account_address_limit_until": "Kjo lidhje ka arritur kufirin e llogarive të reja. Hyni në një llogari që keni tashmë ose provoni përsëri pas {{date}}.",
-  "channel_daily_limit": "Kjo nyjë ka arritur kufirin ditor të kanaleve të reja falas. Provoni përsëri pas {{date}}."
+  "channel_daily_limit": "Kjo nyjë ka arritur kufirin ditor të kanaleve të reja falas. Provoni përsëri pas {{date}}.",
+  "channel_node_full": "Kjo nyjë nuk ka vend për një kanal tjetër tani. Provoni përsëri më vonë.",
+  "channel_owner_limit": "Nuk mund të strehoni më kanale në këtë nyjë.",
+  "channel_storage_limit": "Keni përdorur të gjithë hapësirën tuaj të ruajtjes në këtë nyjë. Lironi pak vend atje, pastaj provoni përsëri."
 }

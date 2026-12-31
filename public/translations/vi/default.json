@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube ẩn tất cả video của kênh khỏi các danh sách cho đến khi người xem chọn hiển thị video dành cho người lớn.",
   "account_connection_check_unavailable": "Hiện chưa thể kiểm tra kết nối. Hãy thử lại sau vài phút.",
   "account_address_limit_until": "Kết nối này đã đạt giới hạn tài khoản mới. Hãy đăng nhập vào tài khoản bạn đã có hoặc thử lại sau ngày {{date}}.",
-  "channel_daily_limit": "Nút này đã đạt giới hạn kênh miễn phí mới trong ngày. Hãy thử lại sau {{date}}."
+  "channel_daily_limit": "Nút này đã đạt giới hạn kênh miễn phí mới trong ngày. Hãy thử lại sau {{date}}.",
+  "channel_node_full": "Hiện nút này không còn chỗ cho kênh khác. Hãy thử lại sau.",
+  "channel_owner_limit": "Bạn không thể lưu trữ thêm kênh nào trên nút này.",
+  "channel_storage_limit": "Bạn đã dùng hết dung lượng lưu trữ của mình trên nút này. Hãy giải phóng bớt dung lượng ở đó rồi thử lại."
 }
