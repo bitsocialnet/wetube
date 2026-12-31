@@ -3,6 +3,7 @@ import { useSubscribe } from '@bitsocial/bitsocial-react-hooks';
 import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogTitle, createConfirm } from '@ui-sdk/react/alert-dialog';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
+import { getChannelIdentifier } from '../../lib/channels';
 import styles from './subscribe-button.module.css';
 
 interface SubscribeButtonProps {
@@ -20,7 +21,11 @@ interface SubscribeButtonProps {
  */
 export const SubscribeButton = ({ channelAddress, channelTitle, size = 'medium' }: SubscribeButtonProps) => {
   const { t } = useTranslation();
-  const { subscribed, subscribe, unsubscribe, state } = useSubscribe({ communityAddress: channelAddress });
+  // Subscriptions store exact addresses. A viewer may already follow the other address, or both.
+  const { name, publicKey } = getChannelIdentifier(channelAddress);
+  const current = useSubscribe({ communityAddress: channelAddress });
+  const alternate = useSubscribe({ communityAddress: channelAddress === name ? publicKey : name });
+  const followed = [current, alternate].filter((subscription) => subscription.subscribed);
   const [confirm] = useState(() => createConfirm());
   // Unsubscribing replaces the button with Subscribe; focus follows it there once.
   const focusSubscribe = useRef(false);
@@ -28,12 +33,12 @@ export const SubscribeButton = ({ channelAddress, channelTitle, size = 'medium' 
   const askToUnsubscribe = async () => {
     if (!(await confirm())) return;
     focusSubscribe.current = true;
-    await unsubscribe();
+    await Promise.all(followed.map((subscription) => subscription.unsubscribe()));
   };
 
   return (
     <span className={styles.root} data-size={size}>
-      {subscribed ? (
+      {followed.length > 0 ? (
         <button type='button' className={styles.subscribed} aria-haspopup='dialog' title={t('unsubscribe')} onClick={() => void askToUnsubscribe()}>
           <Check size={18} aria-hidden='true' />
           {t('subscribed')}
@@ -47,8 +52,8 @@ export const SubscribeButton = ({ channelAddress, channelTitle, size = 'medium' 
           }}
           type='button'
           className={styles.subscribe}
-          disabled={state !== 'ready'}
-          onClick={() => void subscribe()}
+          disabled={current.state !== 'ready'}
+          onClick={() => void current.subscribe()}
         >
           {t('subscribe')}
         </button>

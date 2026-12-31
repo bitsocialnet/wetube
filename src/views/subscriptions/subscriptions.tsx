@@ -28,8 +28,6 @@ const ChannelLink = ({ address }: { address: string }) => {
 const SubscribedVideos = ({ addresses }: { addresses: string[] }) => {
   const { t } = useTranslation();
   const communities = useMemo(() => addresses.map(getChannelIdentifier), [addresses]);
-  // Subscriptions use exact addresses, but useFeed groups known names and keys into a single channel.
-  const channelCount = useMemo(() => new Set(communities.map(({ publicKey, name }) => publicKey ?? name)).size, [communities]);
   const filter = useListFilter(videoPostsFilter, { communities });
   const result = useFeed({ communities, sortType: 'new', postsPerPage: 24, filter });
   return (
@@ -40,7 +38,7 @@ const SubscribedVideos = ({ addresses }: { addresses: string[] }) => {
         ))}
       </nav>
       <h2 className={styles.latest}>{t('latest')}</h2>
-      <VideoGrid key={filter.key} result={result} channelCount={channelCount} sort='new' showNewVideos emptyMessage={t('no_videos_yet')} />
+      <VideoGrid key={filter.key} result={result} channelCount={addresses.length} sort='new' showNewVideos emptyMessage={t('no_videos_yet')} />
     </>
   );
 };
@@ -49,8 +47,15 @@ const Subscriptions = () => {
   const { t } = useTranslation();
   const account = useAccount();
   const subscriptions: string[] | undefined = account?.subscriptions;
-  // A channel this app does not show is not loaded here either.
-  const addresses = useMemo(() => subscriptions?.filter((address) => !getBlock([address])), [subscriptions]);
+  // Count and load a reviewed name and its key once, unless either address is blocked.
+  const addresses = useMemo(() => {
+    const visible = new Set<string>();
+    for (const address of subscriptions ?? []) {
+      const { name, publicKey } = getChannelIdentifier(address);
+      if (!getBlock([name, publicKey])) visible.add(name ?? address);
+    }
+    return [...visible];
+  }, [subscriptions]);
 
   return (
     <section>
@@ -59,7 +64,7 @@ const Subscriptions = () => {
         <p className={styles.message} role='status'>
           {t('loading_videos')}
         </p>
-      ) : addresses?.length ? (
+      ) : addresses.length ? (
         <SubscribedVideos key={account.id} addresses={addresses} />
       ) : (
         <div className={styles.empty}>
