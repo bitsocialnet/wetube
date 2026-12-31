@@ -37,5 +37,8 @@ export const timeAgo = (timestampSeconds: number | undefined, { language, justNo
 /** "12.4K" */
 export const formatCount = (count: number | undefined, language: string) => compactNumberFormat(language).format(count ?? 0);
 
+/** Whether these seconds make a date. A service can send any number, and formatting one that is too high throws. */
+export const isTimestamp = (seconds: unknown): seconds is number => typeof seconds === 'number' && seconds > 0 && !Number.isNaN(new Date(seconds * 1000).getTime());
+
 /** "Nov 11, 2026" from a Bitsocial timestamp in seconds. */
 export const formatDate = (timestampSeconds: number | undefined, language: string) => (timestampSeconds ? dateFormat(language).format(timestampSeconds * 1000) : '');

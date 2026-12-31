@@ -1,6 +1,6 @@
 import { getForgeAccountErrorCode } from '@bitsocial/account-client';
 import type { TFunction } from 'i18next';
-import { formatDate } from './format';
+import { formatDate, isTimestamp } from './format';
 
 export const PASSWORD_MIN_LENGTH = 8;
 
@@ -8,7 +8,7 @@ export const PASSWORD_MIN_LENGTH = 8;
 // after the word "after" is never too early.
 const getRetryAt = (failure: unknown) => {
   const retryAt = failure instanceof Error && 'retryAt' in failure ? failure.retryAt : undefined;
-  return typeof retryAt === 'number' ? retryAt : undefined;
+  return isTimestamp(retryAt) ? retryAt : undefined;
 };
 
 /** What to tell someone whose sign-up or log-in failed. Never the service's own words. */

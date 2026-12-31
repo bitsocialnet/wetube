@@ -12,6 +12,10 @@ beforeAll(async () => {
 afterEach(() => vi.unstubAllGlobals());
 
 const noon = Date.UTC(2027, 0, 15, 12) / 1000;
+// Noon in UTC is the next day already in some places.
+const day = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric' }).format(noon * 1000);
+// One second more than a date can hold.
+const never = 8_640_000_000_001;
 const api = 'https://accounts.example/v1';
 
 /** What signing up fails with when the service answers like this, through the real client. */
@@ -42,7 +46,12 @@ describe('a sign-up the service refuses', () => {
     [
       429,
       { error: 'address_limit', message: 'private', retryAt: noon },
-      'This connection has reached its limit of new accounts. Log in to an account you have, or try again after Jan 15, 2027.',
+      `This connection has reached its limit of new accounts. Log in to an account you have, or try again after ${day}.`,
+    ],
+    [
+      429,
+      { error: 'address_limit', message: 'private', retryAt: never },
+      'This connection has reached its limit of new accounts. Log in to an account you have, or try again later.',
     ],
     [429, { error: 'address_limit', message: 'private' }, 'This connection has reached its limit of new accounts. Log in to an account you have, or try again later.'],
     [500, { error: 'something_new', message: 'private' }, "The account service can't be reached right now. Try again later."],
@@ -64,6 +73,7 @@ describe('a channel the node refuses', () => {
 
   it('leaves every other failure as it was', () => {
     expect(getNodeErrorText(t, refusal({ reason: 'private', limit: 'maxHostedCommunities' }), 'en')).toBe('Conflict');
+    expect(getNodeErrorText(t, refusal({ reason: 'private', limit: 'newFreeCommunitiesPerDay', retryAt: never }), 'en')).toBe('Conflict');
     expect(getNodeErrorText(t, new Error(''), 'en')).toBe("Couldn't publish. Try again.");
   });
 });
