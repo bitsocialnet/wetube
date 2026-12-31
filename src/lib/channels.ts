@@ -14,8 +14,8 @@ export const getChannelIdentifier = (address: string): CommunityIdentifier => {
 /** The home channels as hook identifiers, for feeds across all of them. */
 export const HOME_COMMUNITIES: CommunityIdentifier[] = HOME_CHANNELS.map((channel) => getChannelIdentifier(channel.address));
 
-// Channels live at /@<address>, like YouTube's /@handle. The address is a .bso name or a public key.
-export const channelPath = (address: string) => `/@${encodeURIComponent(address)}`;
+// Older posts can carry just the key. Use the reviewed name for that key when building links.
+export const channelPath = (address: string) => `/@${encodeURIComponent(getListing(address)?.address ?? address)}`;
 
 /** The channel address in a /@<address> route segment, or undefined when the segment is not a channel. */
 export const getChannelAddressFromHandle = (handle: string | undefined) => (handle?.startsWith('@') && handle.length > 1 ? handle.slice(1) : undefined);

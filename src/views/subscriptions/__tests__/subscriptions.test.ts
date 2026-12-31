@@ -82,11 +82,13 @@ describe('Subscriptions', () => {
     expect(html).not.toContain('loading_videos');
   });
 
-  it('counts a listed channel and its key once when checking unavailable sorts', () => {
+  it('shows and loads a listed channel once even when both its name and key are followed', () => {
     const { address, publicKey } = HOME_CHANNELS.find((channel) => channel.publicKey)!;
     useAccount.mockReturnValue({ subscriptions: [address, publicKey] });
     useFeed.mockReturnValue({ ...ready, communityKeysWithUnavailableSort: [publicKey] });
     const html = render();
+    expect(html.split(`href="/@${address}"`)).toHaveLength(2);
+    expect(useFeed.mock.calls[0][0].communities).toEqual([{ name: address, publicKey }]);
     expect(html).toContain('sort_unavailable');
     expect(html).not.toContain('no_videos_yet');
 
