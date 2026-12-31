@@ -1,5 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { channelSearchPath, channelSectionPath, getChannelSection, getScrollPage, isFromAnotherChannel, postPath } from '../channels';
+import {
+  channelPath,
+  channelSearchPath,
+  channelSectionPath,
+  getChannelIdentifier,
+  getChannelSection,
+  getScrollPage,
+  isFromAnotherChannel,
+  postPath,
+  videoPath,
+} from '../channels';
+
+describe('channel links', () => {
+  it('uses the reviewed name for videos published before the channel had a name', () => {
+    const key = '12D3KooWRAy3M1VGzzKUBZhP4YWzZfRQrBwbJ4dUNE9oDNvahne6';
+    const name = 'videos.bitsocial.bso';
+    expect(channelPath(key)).toBe('/@videos.bitsocial.bso');
+    expect(videoPath(key, 'QmVideo')).toBe('/@videos.bitsocial.bso/v/QmVideo');
+    expect(getChannelIdentifier(key)).toEqual({ name, publicKey: key });
+    expect(getChannelIdentifier(name)).toEqual(getChannelIdentifier(key));
+  });
+
+  it('keeps the original address when there is no reviewed name for it', () => {
+    expect(videoPath('12D3KooWOther', 'QmVideo')).toBe('/@12D3KooWOther/v/QmVideo');
+    expect(videoPath('other.bso', 'QmVideo')).toBe('/@other.bso/v/QmVideo');
+  });
+});
 
 describe('channel sections', () => {
   it('maps route segments to sections and rejects others', () => {
