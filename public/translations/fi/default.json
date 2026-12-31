@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube piilottaa kaikki sen videot luetteloista, kunnes katsoja haluaa nähdä aikuisille tarkoitettuja videoita.",
   "account_connection_check_unavailable": "Yhteyden tarkistus ei ole juuri nyt käytettävissä. Yritä uudelleen muutaman minuutin kuluttua.",
   "account_address_limit_until": "Tämän yhteyden uusien tilien raja on täynnä. Kirjaudu tilille, joka sinulla jo on, tai yritä uudelleen {{date}} jälkeen.",
-  "channel_daily_limit": "Tämä solmu on saavuttanut uusien ilmaisten kanavien päivärajan. Yritä uudelleen {{date}} jälkeen."
+  "channel_daily_limit": "Tämä solmu on saavuttanut uusien ilmaisten kanavien päivärajan. Yritä uudelleen {{date}} jälkeen.",
+  "channel_node_full": "Tässä solmussa ei ole juuri nyt tilaa uudelle kanavalle. Yritä myöhemmin uudelleen.",
+  "channel_owner_limit": "Et voi ylläpitää enempää kanavia tässä solmussa.",
+  "channel_storage_limit": "Olet käyttänyt kaiken tallennustilasi tässä solmussa. Vapauta sieltä tilaa ja yritä sitten uudelleen."
 }

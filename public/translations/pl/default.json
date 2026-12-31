@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube ukrywa na listach wszystkie jego filmy, dopóki widz nie włączy filmów dla dorosłych.",
   "account_connection_check_unavailable": "Sprawdzanie połączenia jest teraz niedostępne. Spróbuj ponownie za kilka minut.",
   "account_address_limit_until": "To połączenie osiągnęło limit nowych kont. Zaloguj się na konto, które już masz, lub spróbuj ponownie po {{date}}.",
-  "channel_daily_limit": "Ten węzeł osiągnął dzienny limit nowych bezpłatnych kanałów. Spróbuj ponownie po {{date}}."
+  "channel_daily_limit": "Ten węzeł osiągnął dzienny limit nowych bezpłatnych kanałów. Spróbuj ponownie po {{date}}.",
+  "channel_node_full": "Na tym węźle nie ma teraz miejsca na kolejny kanał. Spróbuj ponownie później.",
+  "channel_owner_limit": "Nie możesz hostować więcej kanałów na tym węźle.",
+  "channel_storage_limit": "Wykorzystano całe Twoje miejsce na dane na tym węźle. Zwolnij tam trochę miejsca i spróbuj ponownie."
 }

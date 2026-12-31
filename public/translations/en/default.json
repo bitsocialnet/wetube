@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube hides all its videos from lists until a viewer asks for adult videos.",
   "account_connection_check_unavailable": "The connection check is not available right now. Try again in a few minutes.",
   "account_address_limit_until": "This connection has reached its limit of new accounts. Log in to an account you have, or try again after {{date}}.",
-  "channel_daily_limit": "This node has reached its daily limit of new free channels. Try again after {{date}}."
+  "channel_daily_limit": "This node has reached its daily limit of new free channels. Try again after {{date}}.",
+  "channel_node_full": "This node has no room for another channel right now. Try again later.",
+  "channel_owner_limit": "You can't host any more channels on this node.",
+  "channel_storage_limit": "You have used all your storage on this node. Free some space there, then try again."
 }

@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "Itatago ng WeTube ang lahat ng video nito sa mga listahan hangga’t hindi hinihiling ng manonood ang mga video na pang-adult.",
   "account_connection_check_unavailable": "Hindi available ngayon ang pagsusuri ng koneksyon. Subukan ulit pagkalipas ng ilang minuto.",
   "account_address_limit_until": "Naabot na ng koneksyong ito ang limitasyon sa mga bagong account. Mag-log in sa account na mayroon ka na, o subukan ulit pagkatapos ng {{date}}.",
-  "channel_daily_limit": "Naabot na ng node na ito ang araw-araw na limitasyon sa mga bagong libreng channel. Subukan ulit pagkatapos ng {{date}}."
+  "channel_daily_limit": "Naabot na ng node na ito ang araw-araw na limitasyon sa mga bagong libreng channel. Subukan ulit pagkatapos ng {{date}}.",
+  "channel_node_full": "Wala nang lugar ang node na ito para sa isa pang channel sa ngayon. Subukan ulit mamaya.",
+  "channel_owner_limit": "Hindi ka na makakapag-host ng iba pang channel sa node na ito.",
+  "channel_storage_limit": "Nagamit mo na ang lahat ng storage mo sa node na ito. Magbakante ng espasyo roon, saka subukan ulit."
 }

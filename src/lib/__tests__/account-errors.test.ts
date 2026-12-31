@@ -63,6 +63,7 @@ describe('a sign-up the service refuses', () => {
 describe('a channel the node refuses', () => {
   // The hooks pass on what pkc-js makes of a JSON-RPC error.
   const refusal = (data: object) => Object.assign(new Error('Conflict'), { code: -32004, data });
+  const denied = (requiredPermission: string) => Object.assign(new Error('Permission denied'), { code: -32001, data: { reason: 'private', requiredPermission } });
 
   it('says when the node has room for free channels again', () => {
     const text = getNodeErrorText(t, refusal({ reason: 'private', limit: 'newFreeCommunitiesPerDay', retryAt: noon }), 'en');
@@ -71,9 +72,20 @@ describe('a channel the node refuses', () => {
     );
   });
 
-  it('leaves every other failure as it was', () => {
-    expect(getNodeErrorText(t, refusal({ reason: 'private', limit: 'maxHostedCommunities' }), 'en')).toBe('Conflict');
-    expect(getNodeErrorText(t, refusal({ reason: 'private', limit: 'newFreeCommunitiesPerDay', retryAt: never }), 'en')).toBe('Conflict');
+  it.each([
+    [refusal({ reason: 'private', limit: 'maxHostedCommunities' }), 'This node has no room for another channel right now. Try again later.'],
+    [refusal({ reason: 'private', limit: 'maxRunningCommunities' }), 'This node has no room for another channel right now. Try again later.'],
+    [refusal({ reason: 'private', limit: 'newFreeCommunitiesPerDay', retryAt: never }), 'This node has no room for another channel right now. Try again later.'],
+    [denied('maxCommunities'), "You can't host any more channels on this node."],
+    [denied('storage.maxTotalSize'), 'You have used all your storage on this node. Free some space there, then try again.'],
+  ])('says which limit it reached: %o', (error, text) => {
+    expect(getNodeErrorText(t, error, 'en')).toBe(text);
+  });
+
+  it('passes on what the node says about anything else', () => {
+    expect(getNodeErrorText(t, refusal({ reason: 'Another community here already uses this name' }), 'en')).toBe('Another community here already uses this name');
+    expect(getNodeErrorText(t, refusal({ reason: 7 }), 'en')).toBe('Conflict');
+    expect(getNodeErrorText(t, new Error('timeout'), 'en')).toBe('timeout');
     expect(getNodeErrorText(t, new Error(''), 'en')).toBe("Couldn't publish. Try again.");
   });
 });

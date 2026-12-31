@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube skjuler alle videoene dens fra lister til en seer ber om videoer for voksne.",
   "account_connection_check_unavailable": "Tilkoblingssjekken er ikke tilgjengelig akkurat nå. Prøv igjen om noen minutter.",
   "account_address_limit_until": "Denne tilkoblingen har nådd grensen for nye kontoer. Logg inn på en konto du allerede har, eller prøv igjen etter {{date}}.",
-  "channel_daily_limit": "Denne noden har nådd den daglige grensen for nye gratis kanaler. Prøv igjen etter {{date}}."
+  "channel_daily_limit": "Denne noden har nådd den daglige grensen for nye gratis kanaler. Prøv igjen etter {{date}}.",
+  "channel_node_full": "Denne noden har ikke plass til flere kanaler akkurat nå. Prøv igjen senere.",
+  "channel_owner_limit": "Du kan ikke ha flere kanaler på denne noden.",
+  "channel_storage_limit": "Du har brukt all lagringsplassen din på denne noden. Frigjør litt plass der, og prøv igjen."
 }

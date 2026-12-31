@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube houdt alle video's van dit kanaal uit lijsten tot een kijker om video's voor volwassenen vraagt.",
   "account_connection_check_unavailable": "De verbindingscontrole is nu niet beschikbaar. Probeer het over een paar minuten opnieuw.",
   "account_address_limit_until": "Voor deze verbinding is het maximale aantal nieuwe accounts bereikt. Log in bij een bestaand account of probeer het opnieuw na {{date}}.",
-  "channel_daily_limit": "Deze node heeft de dagelijkse limiet voor nieuwe gratis kanalen bereikt. Probeer het opnieuw na {{date}}."
+  "channel_daily_limit": "Deze node heeft de dagelijkse limiet voor nieuwe gratis kanalen bereikt. Probeer het opnieuw na {{date}}.",
+  "channel_node_full": "Deze node heeft op dit moment geen plaats voor nog een kanaal. Probeer het later opnieuw.",
+  "channel_owner_limit": "Je kunt op deze node niet meer kanalen hosten.",
+  "channel_storage_limit": "Je hebt al je opslagruimte op deze node gebruikt. Maak daar ruimte vrij en probeer het dan opnieuw."
 }

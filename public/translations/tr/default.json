@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube, izleyici yetişkinlere yönelik videoları görmek isteyene kadar bu kanalın tüm videolarını listelerde gizler.",
   "account_connection_check_unavailable": "Bağlantı denetimi şu anda kullanılamıyor. Birkaç dakika sonra tekrar deneyin.",
   "account_address_limit_until": "Bu bağlantı yeni hesap sınırına ulaştı. Zaten sahip olduğunuz bir hesaba giriş yapın veya {{date}} tarihinden sonra tekrar deneyin.",
-  "channel_daily_limit": "Bu düğüm günlük yeni ücretsiz kanal sınırına ulaştı. {{date}} tarihinden sonra tekrar deneyin."
+  "channel_daily_limit": "Bu düğüm günlük yeni ücretsiz kanal sınırına ulaştı. {{date}} tarihinden sonra tekrar deneyin.",
+  "channel_node_full": "Bu düğümde şu anda başka bir kanal için yer yok. Daha sonra tekrar deneyin.",
+  "channel_owner_limit": "Bu düğümde daha fazla kanal barındıramazsınız.",
+  "channel_storage_limit": "Bu düğümdeki tüm depolama alanınızı kullandınız. Orada biraz yer açıp tekrar deneyin."
 }

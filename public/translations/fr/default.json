@@ -453,5 +453,8 @@
   "mark_channel_adult_note": "WeTube masque toutes ses vidéos dans les listes tant que le spectateur n’a pas demandé à voir les vidéos pour adultes.",
   "account_connection_check_unavailable": "La vérification de la connexion n’est pas disponible pour le moment. Réessayez dans quelques minutes.",
   "account_address_limit_until": "Cette connexion a atteint sa limite de nouveaux comptes. Connectez-vous à un compte existant ou réessayez après le {{date}}.",
-  "channel_daily_limit": "Ce nœud a atteint sa limite quotidienne de nouvelles chaînes gratuites. Réessayez après le {{date}}."
+  "channel_daily_limit": "Ce nœud a atteint sa limite quotidienne de nouvelles chaînes gratuites. Réessayez après le {{date}}.",
+  "channel_node_full": "Ce nœud n'a plus de place pour une autre chaîne pour le moment. Réessayez plus tard.",
+  "channel_owner_limit": "Vous ne pouvez pas héberger d'autres chaînes sur ce nœud.",
+  "channel_storage_limit": "Vous avez utilisé tout votre espace de stockage sur ce nœud. Libérez-y de la place, puis réessayez."
 }
