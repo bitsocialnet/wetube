@@ -429,7 +429,7 @@
   "health_only_source": "Singura sursă: {{source}}",
   "account_service_invalid": "Introdu numele de gazdă al unui serviciu de conturi Bitsocial.",
   "account_disabled": "Serviciul a dezactivat acest cont.",
-  "account_connection_restricted": "Nu se pot crea conturi noi prin VPN, proxy sau releu privat. Dezactivează-l și încearcă din nou. După aceea te poți conecta de la orice conexiune.",
+  "account_connection_restricted": "Nu se pot crea conturi noi prin VPN, proxy, iCloud Private Relay sau o conexiune de centru de date. Dezactivează-l și încearcă din nou; după aceea te poți conecta de la orice conexiune.",
   "account_address_limit": "Această conexiune a atins limita de conturi noi. Conectează-te la un cont pe care îl ai deja sau încearcă din nou mai târziu.",
   "account_unlock_failed": "Contul nu a putut fi deschis. Restaurează în schimb o copie de rezervă a cheii lui.",
   "back_up_channel": "Salvează o copie a canalului",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Oprește nodul sau configurează unul nou.",
   "channel_backup_saved": "Am fișierul",
   "mark_channel_adult": "Acest canal este pentru adulți",
-  "mark_channel_adult_note": "WeTube îi ascunde toate videoclipurile din liste până când cineva cere să vadă videoclipuri pentru adulți."
+  "mark_channel_adult_note": "WeTube îi ascunde toate videoclipurile din liste până când cineva cere să vadă videoclipuri pentru adulți.",
+  "account_connection_check_unavailable": "Verificarea conexiunii nu este disponibilă acum. Încearcă din nou peste câteva minute.",
+  "account_address_limit_until": "Această conexiune a atins limita de conturi noi. Conectează-te la un cont pe care îl ai deja sau încearcă din nou după {{date}}.",
+  "channel_daily_limit": "Acest nod a atins limita zilnică de canale gratuite noi. Încearcă din nou după {{date}}."
 }

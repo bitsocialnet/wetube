@@ -429,7 +429,7 @@
   "health_only_source": "Unica fonte: {{source}}",
   "account_service_invalid": "Inserisci il nome host di un servizio account Bitsocial.",
   "account_disabled": "Il servizio ha disattivato questo account.",
-  "account_connection_restricted": "Non è possibile creare nuovi account tramite VPN, proxy o relay privato. Disattivalo e riprova. In seguito potrai accedere da qualsiasi connessione.",
+  "account_connection_restricted": "Non è possibile creare nuovi account tramite VPN, proxy, Relay privato iCloud o una connessione da datacenter. Disattivalo e riprova; in seguito potrai accedere da qualsiasi connessione.",
   "account_address_limit": "Questa connessione ha raggiunto il limite di nuovi account. Accedi a un account che hai già o riprova più tardi.",
   "account_unlock_failed": "Impossibile aprire l’account. Ripristina invece un backup della sua chiave.",
   "back_up_channel": "Esegui backup del canale",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Ferma il nodo oppure configurane uno nuovo.",
   "channel_backup_saved": "Ho il file",
   "mark_channel_adult": "Questo canale è per adulti",
-  "mark_channel_adult_note": "WeTube nasconde tutti i suoi video dagli elenchi finché chi guarda non chiede di vedere i video per adulti."
+  "mark_channel_adult_note": "WeTube nasconde tutti i suoi video dagli elenchi finché chi guarda non chiede di vedere i video per adulti.",
+  "account_connection_check_unavailable": "Il controllo della connessione non è disponibile in questo momento. Riprova tra qualche minuto.",
+  "account_address_limit_until": "Questa connessione ha raggiunto il limite di nuovi account. Accedi a un account che hai già o riprova dopo il {{date}}.",
+  "channel_daily_limit": "Questo nodo ha raggiunto il limite giornaliero di nuovi canali gratuiti. Riprova dopo il {{date}}."
 }

@@ -429,7 +429,7 @@
   "health_only_source": "Tek kaynak: {{source}}",
   "account_service_invalid": "Bir Bitsocial hesap hizmetinin ana makine adını girin.",
   "account_disabled": "Hizmet bu hesabı devre dışı bıraktı.",
-  "account_connection_restricted": "VPN, proxy veya özel geçiş üzerinden yeni hesap oluşturulamaz. Kapatıp tekrar deneyin. Sonrasında herhangi bir bağlantıdan giriş yapabilirsiniz.",
+  "account_connection_restricted": "VPN, proxy, iCloud Private Relay veya veri merkezi bağlantısı üzerinden yeni hesap oluşturulamaz. Kapatıp tekrar deneyin; sonrasında herhangi bir bağlantıdan giriş yapabilirsiniz.",
   "account_address_limit": "Bu bağlantı yeni hesap sınırına ulaştı. Zaten sahip olduğunuz bir hesaba giriş yapın veya daha sonra tekrar deneyin.",
   "account_unlock_failed": "Hesap açılamadı. Bunun yerine anahtarının yedeğini geri yükleyin.",
   "back_up_channel": "Kanalı yedekle",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Düğümü durdurun ya da yeni bir tane kurun.",
   "channel_backup_saved": "Dosya bende",
   "mark_channel_adult": "Bu kanal yetişkinler için",
-  "mark_channel_adult_note": "WeTube, izleyici yetişkinlere yönelik videoları görmek isteyene kadar bu kanalın tüm videolarını listelerde gizler."
+  "mark_channel_adult_note": "WeTube, izleyici yetişkinlere yönelik videoları görmek isteyene kadar bu kanalın tüm videolarını listelerde gizler.",
+  "account_connection_check_unavailable": "Bağlantı denetimi şu anda kullanılamıyor. Birkaç dakika sonra tekrar deneyin.",
+  "account_address_limit_until": "Bu bağlantı yeni hesap sınırına ulaştı. Zaten sahip olduğunuz bir hesaba giriş yapın veya {{date}} tarihinden sonra tekrar deneyin.",
+  "channel_daily_limit": "Bu düğüm günlük yeni ücretsiz kanal sınırına ulaştı. {{date}} tarihinden sonra tekrar deneyin."
 }

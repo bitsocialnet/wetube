@@ -429,7 +429,7 @@
   "health_only_source": "Egyetlen forrás: {{source}}",
   "account_service_invalid": "Add meg egy Bitsocial-fiókszolgáltatás gazdagépnevét.",
   "account_disabled": "A szolgáltatás letiltotta ezt a fiókot.",
-  "account_connection_restricted": "VPN-en, proxyn vagy privát átjátszón keresztül nem hozható létre új fiók. Kapcsold ki, és próbáld újra. Utána bármilyen kapcsolatról bejelentkezhetsz.",
+  "account_connection_restricted": "VPN-en, proxyn, iCloud Private Relayen vagy adatközponti kapcsolaton keresztül nem hozható létre új fiók. Kapcsold ki, és próbáld újra; utána bármilyen kapcsolatról bejelentkezhetsz.",
   "account_address_limit": "Erről a kapcsolatról már nem hozható létre több új fiók. Jelentkezz be egy meglévő fiókodba, vagy próbáld újra később.",
   "account_unlock_failed": "A fiókot nem sikerült megnyitni. Állítsd vissza inkább a kulcsa biztonsági mentését.",
   "back_up_channel": "Csatorna mentése",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Állítsd le a csomópontot, vagy állíts be egy újat.",
   "channel_backup_saved": "Megvan a fájl",
   "mark_channel_adult": "Ez a csatorna felnőtteknek szól",
-  "mark_channel_adult_note": "A WeTube az összes videóját elrejti a listákból, amíg a néző nem kéri a felnőtteknek szóló videókat."
+  "mark_channel_adult_note": "A WeTube az összes videóját elrejti a listákból, amíg a néző nem kéri a felnőtteknek szóló videókat.",
+  "account_connection_check_unavailable": "A kapcsolat ellenőrzése most nem érhető el. Próbáld újra néhány perc múlva.",
+  "account_address_limit_until": "Erről a kapcsolatról már nem hozható létre több új fiók. Jelentkezz be egy meglévő fiókodba, vagy próbáld újra {{date}} után.",
+  "channel_daily_limit": "Ez a csomópont elérte az új ingyenes csatornák napi korlátját. Próbáld újra {{date}} után."
 }

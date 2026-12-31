@@ -429,7 +429,7 @@
   "health_only_source": "Jediný zdroj: {{source}}",
   "account_service_invalid": "Zadejte název hostitele služby účtů Bitsocial.",
   "account_disabled": "Služba tento účet deaktivovala.",
-  "account_connection_restricted": "Přes VPN, proxy ani soukromý přenos nelze vytvářet nové účty. Vypněte je a zkuste to znovu. Potom se můžete přihlásit z jakéhokoli připojení.",
+  "account_connection_restricted": "Přes VPN, proxy, iCloud Private Relay ani připojení z datacentra nelze vytvářet nové účty. Vypněte je a zkuste to znovu; potom se můžete přihlásit z jakéhokoli připojení.",
   "account_address_limit": "Toto připojení dosáhlo limitu nových účtů. Přihlaste se k účtu, který už máte, nebo to zkuste později.",
   "account_unlock_failed": "Účet se nepodařilo otevřít. Obnovte místo toho zálohu jeho klíče.",
   "back_up_channel": "Zálohovat kanál",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Zastavte uzel, nebo si připravte nový.",
   "channel_backup_saved": "Soubor mám",
   "mark_channel_adult": "Tento kanál je pro dospělé",
-  "mark_channel_adult_note": "WeTube všechna jeho videa v seznamech skryje, dokud si divák videa pro dospělé nevyžádá."
+  "mark_channel_adult_note": "WeTube všechna jeho videa v seznamech skryje, dokud si divák videa pro dospělé nevyžádá.",
+  "account_connection_check_unavailable": "Kontrola připojení teď není dostupná. Zkuste to znovu za pár minut.",
+  "account_address_limit_until": "Toto připojení dosáhlo limitu nových účtů. Přihlaste se k účtu, který už máte, nebo to zkuste znovu po {{date}}.",
+  "channel_daily_limit": "Tento uzel dosáhl denního limitu nových bezplatných kanálů. Zkuste to znovu po {{date}}."
 }

@@ -429,7 +429,7 @@
   "health_only_source": "唯一のソース: {{source}}",
   "account_service_invalid": "Bitsocial アカウントサービスのホスト名を入力してください。",
   "account_disabled": "このアカウントはサービス側で無効にされています。",
-  "account_connection_restricted": "VPN、プロキシ、プライベートリレーを使った接続では、新しいアカウントを作成できません。オフにしてもう一度試してください。作成後は、どの接続からでもログインできます。",
+  "account_connection_restricted": "VPN、プロキシ、iCloudプライベートリレー、データセンター経由の接続では、新しいアカウントを作成できません。オフにしてもう一度試してください。作成後は、どの接続からでもログインできます。",
   "account_address_limit": "この接続から作成できる新規アカウント数の上限に達しました。お持ちのアカウントでログインするか、時間をおいてもう一度試してください。",
   "account_unlock_failed": "アカウントを開けませんでした。代わりに鍵のバックアップを復元してください。",
   "back_up_channel": "チャンネルをバックアップ",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "ノードを停止するか、新しいノードを用意します。",
   "channel_backup_saved": "ファイルを保存しました",
   "mark_channel_adult": "このチャンネルは成人向けです",
-  "mark_channel_adult_note": "視聴者が成人向け動画の表示を選ぶまで、WeTube はこのチャンネルのすべての動画を一覧に表示しません。"
+  "mark_channel_adult_note": "視聴者が成人向け動画の表示を選ぶまで、WeTube はこのチャンネルのすべての動画を一覧に表示しません。",
+  "account_connection_check_unavailable": "現在、接続の確認を利用できません。数分後にもう一度試してください。",
+  "account_address_limit_until": "この接続から作成できる新規アカウント数の上限に達しました。お持ちのアカウントでログインするか、{{date}}より後にもう一度試してください。",
+  "channel_daily_limit": "このノードは、1日に作成できる新しい無料チャンネル数の上限に達しました。{{date}}より後にもう一度試してください。"
 }

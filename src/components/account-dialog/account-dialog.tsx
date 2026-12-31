@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { getForgeAccountErrorCode, normalizeEmail } from '@bitsocial/account-client';
 import { useAccount, useAccounts, type Account } from '@bitsocial/bitsocial-react-hooks';
-import type { TFunction } from 'i18next';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans } from 'react-i18next';
+import { useFormat } from '../../hooks/use-format';
 import { getAccessByAddress } from '../../lib/account-access';
+import { getErrorText, PASSWORD_MIN_LENGTH } from '../../lib/account-errors';
 import { getAccountServiceHost } from '../../lib/account-service';
 import {
   AccountKeyChanged,
@@ -21,49 +22,12 @@ import { useAccountDialogStore, type AccountDialogMode } from '../../stores/use-
 import { AppDialog, ui } from '../ui';
 import styles from './account-dialog.module.css';
 
-const PASSWORD_MIN_LENGTH = 8;
 const MAX_NAME_LENGTH = 50;
-
-const getErrorText = (t: TFunction, code: string) => {
-  switch (code) {
-    case 'invalid_email':
-      return t('invalid_email');
-    case 'invalid_password':
-      return t('password_min_length', { count: PASSWORD_MIN_LENGTH });
-    case 'invalid_login':
-      return t('invalid_login');
-    case 'email_taken':
-      return t('email_taken');
-    case 'key_taken':
-      return t('account_key_taken');
-    case 'email_unverified':
-      return t('email_unverified');
-    case 'invalid_code':
-    case 'invalid_mfa':
-      return t('invalid_mfa');
-    case 'antispam_failed':
-      return t('bot_check_failed');
-    case 'rate_limited':
-      return t('too_many_attempts');
-    case 'invalid_service':
-      return t('account_service_invalid');
-    case 'account_disabled':
-      return t('account_disabled');
-    case 'unlock_failed':
-      return t('account_unlock_failed');
-    case 'connection_restricted':
-      return t('account_connection_restricted');
-    case 'address_limit':
-      return t('account_address_limit');
-    default:
-      return t('account_service_unavailable');
-  }
-};
 
 type Step = 'form' | 'code' | 'mfa' | 'save-key';
 
 const AccountForm = ({ mode, account, setMode }: { mode: AccountDialogMode; account: Account; setMode: (mode: AccountDialogMode | undefined) => void }) => {
-  const { t } = useTranslation();
+  const { t, language } = useFormat();
   const { accounts } = useAccounts();
   // A sign-up that waits for its code goes on where it stopped, also after a reload.
   const [pending] = useState(() => {
@@ -168,7 +132,7 @@ const AccountForm = ({ mode, account, setMode }: { mode: AccountDialogMode; acco
         setChanged(failure);
       } else if (isSignUp && code === 'email_unverified') setStep('code');
       else if (!isSignUp && code === 'mfa_required') setStep('mfa');
-      else setError(getErrorText(t, code));
+      else setError(getErrorText(t, failure, language));
     }
     setBusy(undefined);
   };

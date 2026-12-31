@@ -429,7 +429,7 @@
   "health_only_source": "Enda källan: {{source}}",
   "account_service_invalid": "Ange värdnamnet för en Bitsocial-kontotjänst.",
   "account_disabled": "Tjänsten har inaktiverat det här kontot.",
-  "account_connection_restricted": "Nya konton kan inte skapas via VPN, proxy eller privat relä. Stäng av det och försök igen. Därefter kan du logga in från vilken anslutning som helst.",
+  "account_connection_restricted": "Nya konton kan inte skapas via VPN, proxy, iCloud Private Relay eller en datacenteranslutning. Stäng av det och försök igen; därefter kan du logga in från vilken anslutning som helst.",
   "account_address_limit": "Den här anslutningen har nått gränsen för nya konton. Logga in på ett konto du redan har, eller försök igen senare.",
   "account_unlock_failed": "Kontot kunde inte öppnas. Återställ en säkerhetskopia av dess nyckel i stället.",
   "back_up_channel": "Säkerhetskopiera kanalen",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Stoppa noden eller sätt upp en ny.",
   "channel_backup_saved": "Jag har filen",
   "mark_channel_adult": "Kanalen är för vuxna",
-  "mark_channel_adult_note": "WeTube döljer alla dess videor i listor tills tittaren väljer att visa videor för vuxna."
+  "mark_channel_adult_note": "WeTube döljer alla dess videor i listor tills tittaren väljer att visa videor för vuxna.",
+  "account_connection_check_unavailable": "Anslutningskontrollen är inte tillgänglig just nu. Försök igen om några minuter.",
+  "account_address_limit_until": "Den här anslutningen har nått gränsen för nya konton. Logga in på ett konto du redan har, eller försök igen efter {{date}}.",
+  "channel_daily_limit": "Den här noden har nått sin dagliga gräns för nya gratiskanaler. Försök igen efter {{date}}."
 }

@@ -429,7 +429,7 @@
   "health_only_source": "Ainoa lähde: {{source}}",
   "account_service_invalid": "Anna Bitsocial-tilipalvelun isäntänimi.",
   "account_disabled": "Palvelu on poistanut tämän tilin käytöstä.",
-  "account_connection_restricted": "Uusia tilejä ei voi luoda VPN:n, välityspalvelimen tai yksityisen välityksen kautta. Poista se käytöstä ja yritä uudelleen. Sen jälkeen voit kirjautua sisään mistä tahansa yhteydestä.",
+  "account_connection_restricted": "Uusia tilejä ei voi luoda VPN:n, välityspalvelimen, iCloud Private Relayn tai datakeskusyhteyden kautta. Poista se käytöstä ja yritä uudelleen; sen jälkeen voit kirjautua sisään mistä tahansa yhteydestä.",
   "account_address_limit": "Tämän yhteyden uusien tilien raja on täynnä. Kirjaudu tilille, joka sinulla jo on, tai yritä myöhemmin uudelleen.",
   "account_unlock_failed": "Tiliä ei voitu avata. Palauta sen sijaan sen avaimen varmuuskopio.",
   "back_up_channel": "Varmuuskopioi kanava",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Pysäytä solmu tai ota käyttöön uusi.",
   "channel_backup_saved": "Minulla on tiedosto",
   "mark_channel_adult": "Tämä kanava on aikuisille",
-  "mark_channel_adult_note": "WeTube piilottaa kaikki sen videot luetteloista, kunnes katsoja haluaa nähdä aikuisille tarkoitettuja videoita."
+  "mark_channel_adult_note": "WeTube piilottaa kaikki sen videot luetteloista, kunnes katsoja haluaa nähdä aikuisille tarkoitettuja videoita.",
+  "account_connection_check_unavailable": "Yhteyden tarkistus ei ole juuri nyt käytettävissä. Yritä uudelleen muutaman minuutin kuluttua.",
+  "account_address_limit_until": "Tämän yhteyden uusien tilien raja on täynnä. Kirjaudu tilille, joka sinulla jo on, tai yritä uudelleen {{date}} jälkeen.",
+  "channel_daily_limit": "Tämä solmu on saavuttanut uusien ilmaisten kanavien päivärajan. Yritä uudelleen {{date}} jälkeen."
 }

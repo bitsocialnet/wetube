@@ -429,7 +429,7 @@
   "health_only_source": "Eneste kilde: {{source}}",
   "account_service_invalid": "Indtast værtsnavnet på en Bitsocial-kontotjeneste.",
   "account_disabled": "Tjenesten har deaktiveret denne konto.",
-  "account_connection_restricted": "Der kan ikke oprettes nye konti via VPN, proxy eller privat relæ. Slå det fra, og prøv igen. Bagefter kan du logge ind fra enhver forbindelse.",
+  "account_connection_restricted": "Der kan ikke oprettes nye konti via VPN, proxy, iCloud Private Relay eller en datacenterforbindelse. Slå det fra, og prøv igen; bagefter kan du logge ind fra enhver forbindelse.",
   "account_address_limit": "Denne forbindelse har nået grænsen for nye konti. Log ind på en konto, du allerede har, eller prøv igen senere.",
   "account_unlock_failed": "Kontoen kunne ikke åbnes. Gendan en sikkerhedskopi af dens nøgle i stedet.",
   "back_up_channel": "Sikkerhedskopiér kanalen",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Stop noden, eller sæt en ny op.",
   "channel_backup_saved": "Jeg har filen",
   "mark_channel_adult": "Denne kanal er for voksne",
-  "mark_channel_adult_note": "WeTube skjuler alle dens videoer på lister, indtil en seer beder om at se videoer for voksne."
+  "mark_channel_adult_note": "WeTube skjuler alle dens videoer på lister, indtil en seer beder om at se videoer for voksne.",
+  "account_connection_check_unavailable": "Forbindelsestjekket er ikke tilgængeligt lige nu. Prøv igen om et par minutter.",
+  "account_address_limit_until": "Denne forbindelse har nået grænsen for nye konti. Log ind på en konto, du allerede har, eller prøv igen efter {{date}}.",
+  "channel_daily_limit": "Denne node har nået sin daglige grænse for nye gratis kanaler. Prøv igen efter {{date}}."
 }

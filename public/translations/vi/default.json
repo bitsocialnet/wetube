@@ -429,7 +429,7 @@
   "health_only_source": "Nguồn duy nhất: {{source}}",
   "account_service_invalid": "Nhập tên máy chủ của một dịch vụ tài khoản Bitsocial.",
   "account_disabled": "Dịch vụ đã vô hiệu hóa tài khoản này.",
-  "account_connection_restricted": "Không thể tạo tài khoản mới qua VPN, proxy hoặc chuyển tiếp riêng tư. Hãy tắt đi rồi thử lại. Sau đó bạn có thể đăng nhập từ bất kỳ kết nối nào.",
+  "account_connection_restricted": "Không thể tạo tài khoản mới qua VPN, proxy, iCloud Private Relay hoặc kết nối từ trung tâm dữ liệu. Hãy tắt đi rồi thử lại; sau đó bạn có thể đăng nhập từ bất kỳ kết nối nào.",
   "account_address_limit": "Kết nối này đã đạt giới hạn tài khoản mới. Hãy đăng nhập vào tài khoản bạn đã có hoặc thử lại sau.",
   "account_unlock_failed": "Không thể mở tài khoản. Thay vào đó, hãy khôi phục bản sao lưu khóa của tài khoản.",
   "back_up_channel": "Sao lưu kênh",
@@ -450,5 +450,8 @@
   "channel_restore_stop": "Dừng nút, hoặc thiết lập một nút mới.",
   "channel_backup_saved": "Tôi đã có tệp",
   "mark_channel_adult": "Kênh này dành cho người lớn",
-  "mark_channel_adult_note": "WeTube ẩn tất cả video của kênh khỏi các danh sách cho đến khi người xem chọn hiển thị video dành cho người lớn."
+  "mark_channel_adult_note": "WeTube ẩn tất cả video của kênh khỏi các danh sách cho đến khi người xem chọn hiển thị video dành cho người lớn.",
+  "account_connection_check_unavailable": "Hiện chưa thể kiểm tra kết nối. Hãy thử lại sau vài phút.",
+  "account_address_limit_until": "Kết nối này đã đạt giới hạn tài khoản mới. Hãy đăng nhập vào tài khoản bạn đã có hoặc thử lại sau ngày {{date}}.",
+  "channel_daily_limit": "Nút này đã đạt giới hạn kênh miễn phí mới trong ngày. Hãy thử lại sau {{date}}."
 }

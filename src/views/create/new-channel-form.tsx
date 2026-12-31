@@ -1,19 +1,20 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCreateCommunity, usePkcRpcSettings, type Account } from '@bitsocial/bitsocial-react-hooks';
-import { useTranslation } from 'react-i18next';
 import { ui } from '../../components/ui';
+import { useFormat } from '../../hooks/use-format';
 import { useIsMounted } from '../../hooks/use-is-mounted';
 import { useRenderedAction } from '../../hooks/use-rendered-action';
 import { channelPath } from '../../lib/channels';
 import { getNewChannelOptions, type NewChannel } from '../../lib/new-channel';
+import { getNodeErrorText } from '../../lib/node-errors';
 
 /**
  * Creates a channel on the node the viewer connected, with the settings every WeTube channel has. A channel
  * publishes nothing until it is started, so that happens here too, even if the page is left before the node answers.
  */
 export const NewChannelForm = ({ account }: { account: Account }) => {
-  const { t } = useTranslation();
+  const { t, language } = useFormat();
   const navigate = useNavigate();
   const mounted = useIsMounted();
   const { state, pkcRpcSettings } = usePkcRpcSettings();
@@ -24,7 +25,7 @@ export const NewChannelForm = ({ account }: { account: Account }) => {
 
   const showError = (failure: Error) => {
     console.warn('Could not create a channel', failure);
-    setError(failure.message || t('publish_failed'));
+    setError(getNodeErrorText(t, failure, language));
     setCreating(false);
   };
   const { createdCommunity, createCommunity } = useCreateCommunity(
